@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  If you use this work, please cite it as below. No preprint or DOI exists
+  yet; cite the public repository at the tagged version.
+type: software
+title: >-
+  Record Forward, Verify Backward: automatic provenance capture and
+  claim-level verification for computational research
+authors:
+  - given-names: Yusuke
+    family-names: Watanabe
+    affiliation: >-
+      NeuroEngineering Research Laboratory, Department of Biomedical
+      Engineering, The University of Melbourne
+  - given-names: David B.
+    family-names: Grayden
+    affiliation: >-
+      NeuroEngineering Research Laboratory, Department of Biomedical
+      Engineering, The University of Melbourne
+repository-code: "https://github.com/scitex-ai/paper-scitex-clew-public"
+url: "https://github.com/scitex-ai/paper-scitex-clew-public"
+license:
+  - AGPL-3.0-only
+  - CC-BY-4.0
+version: paper-v0.1
+date-released: "2026-12-03"
+keywords:
+  - provenance
+  - reproducibility
+  - claim verification
+  - computational research
