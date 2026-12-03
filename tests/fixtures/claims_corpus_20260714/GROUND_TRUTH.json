@@ -1,0 +1,115 @@
+{
+  "purpose": "Adversarial validation corpus for scitex-clew export_manuscript_hints. Frozen BEFORE repair, at scitex-clew's request, so a repaired paper cannot yield a false green.",
+  "frozen_at_commit": "4d94b3e70b02f63d96e49cfd7395370e3908f691",
+  "frozen_by": "paper-scitex-clew",
+  "date": "2026-07-14",
+  "total_claims": 49,
+  "expected_hints": {
+    "missing_output_file__expect_severity_error": {
+      "count": 24,
+      "claim_ids": [
+        "bix6_q1_answer",
+        "bix6_q5_answer",
+        "bixbench_convert_success",
+        "bixbench_lint_clean_rate",
+        "bixbench_n_notebooks",
+        "bixbench_residual_violations",
+        "cohort_a_easy_c_pass",
+        "cohort_a_easy_launched",
+        "cohort_a_easy_q_pass",
+        "cohort_a_easy_q_total",
+        "cohort_a_medium_c_attempted",
+        "cohort_a_medium_c_pass",
+        "cohort_a_medium_q_pass",
+        "cohort_a_medium_q_total",
+        "cohort_a_n_size",
+        "cohort_a_v0_scored_files",
+        "cohort_b_n_size",
+        "cohort_c_dataset_gb",
+        "cohort_c_n_size",
+        "corebench_mean_violations",
+        "corebench_n_capsules",
+        "corebench_top_rule_count",
+        "corebench_total_violations",
+        "figrecipe_n_styles"
+      ]
+    },
+    "sourced_from_gitignored__expect_warning_or_worse": {
+      "count": 9,
+      "claim_ids": [
+        "cohort_a_easy_c_pass",
+        "cohort_a_easy_launched",
+        "cohort_a_easy_q_pass",
+        "cohort_a_easy_q_total",
+        "cohort_a_medium_c_attempted",
+        "cohort_a_medium_c_pass",
+        "cohort_a_medium_q_pass",
+        "cohort_a_medium_q_total",
+        "cohort_a_v0_scored_files"
+      ]
+    },
+    "no_session_chain__expect_unlinked_or_unverified": {
+      "count": 33,
+      "claim_ids": [
+        "bixbench_convert_success",
+        "bixbench_lint_clean_rate",
+        "bixbench_n_notebooks",
+        "bixbench_residual_violations",
+        "cohort_a_easy_c_pass",
+        "cohort_a_easy_launched",
+        "cohort_a_easy_q_pass",
+        "cohort_a_easy_q_total",
+        "cohort_a_medium_c_attempted",
+        "cohort_a_medium_c_pass",
+        "cohort_a_medium_q_pass",
+        "cohort_a_medium_q_total",
+        "cohort_a_n_size",
+        "cohort_a_v0_scored_files",
+        "cohort_b_n_size",
+        "cohort_c_dataset_gb",
+        "cohort_c_n_size",
+        "corebench_mean_violations",
+        "corebench_n_capsules",
+        "corebench_top_rule_count",
+        "corebench_total_violations",
+        "crossref_n_records",
+        "figrecipe_n_styles",
+        "n_mcp_tools",
+        "n_tamper_types",
+        "n_verification_levels",
+        "n_workflow_stages",
+        "refs_contradicted",
+        "refs_total",
+        "refs_unverifiable",
+        "refs_verified",
+        "tamper_accuracy",
+        "tamper_total_trials"
+      ]
+    },
+    "has_real_session_chain__expect_silent_or_verified": {
+      "count": 16,
+      "claim_ids": [
+        "bix6_q1_answer",
+        "bix6_q5_answer",
+        "grouper_compression",
+        "grouper_n_files",
+        "grouper_n_nodes",
+        "n_both_formats",
+        "n_format_exts",
+        "n_linter_categories",
+        "n_linter_rules",
+        "n_load_formats",
+        "n_roundtrip_pass",
+        "n_roundtrip_total",
+        "n_save_formats",
+        "n_session_patterns",
+        "n_session_runs",
+        "n_session_structure_ok"
+      ]
+    }
+  },
+  "notes": [
+    "The buckets OVERLAP. missing_output_file and sourced_from_gitignored are subsets of no_session_chain. Do NOT sum them.",
+    "Every missing-output claim currently reports has_provenance=True. That flag is bool(session_id or output_file): it tests whether a STRING IS SET, never whether the FILE EXISTS. Closing that hole is the point of the missing->error mapping."
+  ]
+}

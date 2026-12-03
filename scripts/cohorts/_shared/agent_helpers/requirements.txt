@@ -1,0 +1,12 @@
+# Optional agent-side dependencies for cohort-A figure-Q closure.
+#
+# Install into the solver-agent venv when the harness needs the
+# CPU-only OCR fallback documented in
+# scripts/cohorts/_shared/agent_helpers/figure_ocr.py + the Step 3a
+# rule in CLEW_EVAL_ADAPTER.md.
+#
+# Both deps are pure-Python wrappers around CPU-only native code
+# (libtesseract for pytesseract, libjpeg/libpng/zlib for Pillow). NO
+# GPU dep, NO CUDA, NO torch.
+pytesseract>=0.3.10
+Pillow>=10.0

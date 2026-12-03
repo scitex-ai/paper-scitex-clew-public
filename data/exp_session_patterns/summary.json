@@ -1,0 +1,217 @@
+{
+    "experiment": "exp_session_patterns",
+    "description": "Six @stx.session patterns \u00d7 3 repeats; verify directory structure and exit code",
+    "n_patterns": 6,
+    "n_repeats": 3,
+    "n_total_runs": 18,
+    "n_structure_ok": 18,
+    "n_structure_fail": 0,
+    "pattern_names": [
+        "P1_basic",
+        "P2_config_injection",
+        "P3_cli_args",
+        "P4_figure",
+        "P5_error_handling",
+        "P6_nested_session"
+    ],
+    "per_run": [
+        {
+            "pattern": "P1_basic",
+            "repeat": 0,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P1_basic_0_i5nss_9b/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h14m43s_jj5E-main"
+        },
+        {
+            "pattern": "P1_basic",
+            "repeat": 1,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P1_basic_1_dg9z_jhg/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h15m03s_XxR3-main"
+        },
+        {
+            "pattern": "P1_basic",
+            "repeat": 2,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P1_basic_2_85b8qz6a/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h15m26s_aZBM-main"
+        },
+        {
+            "pattern": "P2_config_injection",
+            "repeat": 0,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P2_config_injection_0_qci_fn8o/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h15m47s_6HZ8-main"
+        },
+        {
+            "pattern": "P2_config_injection",
+            "repeat": 1,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P2_config_injection_1_j9_aoukm/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h16m06s_efMe-main"
+        },
+        {
+            "pattern": "P2_config_injection",
+            "repeat": 2,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P2_config_injection_2_9_vfx7ib/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h16m27s_49YY-main"
+        },
+        {
+            "pattern": "P3_cli_args",
+            "repeat": 0,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P3_cli_args_0_mq4a57xd/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h16m48s_FCu0-main"
+        },
+        {
+            "pattern": "P3_cli_args",
+            "repeat": 1,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P3_cli_args_1_8jleplq2/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h17m06s_KT1i-main"
+        },
+        {
+            "pattern": "P3_cli_args",
+            "repeat": 2,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P3_cli_args_2_oehmm7_d/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h17m26s_ea4x-main"
+        },
+        {
+            "pattern": "P4_figure",
+            "repeat": 0,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P4_figure_0_hi1038_u/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h17m54s_6CyD-main"
+        },
+        {
+            "pattern": "P4_figure",
+            "repeat": 1,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P4_figure_1_gc0j0uzb/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h18m21s_rk43-main"
+        },
+        {
+            "pattern": "P4_figure",
+            "repeat": 2,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P4_figure_2_b6iuy7ox/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h18m44s_dfFx-main"
+        },
+        {
+            "pattern": "P5_error_handling",
+            "repeat": 0,
+            "exit_code": 1,
+            "expected_success": false,
+            "has_output_dir": true,
+            "has_success_dir": false,
+            "has_failure_dir": true,
+            "structure_ok": true,
+            "stderr_tail": "ValueError: deliberate error"
+        },
+        {
+            "pattern": "P5_error_handling",
+            "repeat": 1,
+            "exit_code": 1,
+            "expected_success": false,
+            "has_output_dir": true,
+            "has_success_dir": false,
+            "has_failure_dir": true,
+            "structure_ok": true,
+            "stderr_tail": "ValueError: deliberate error"
+        },
+        {
+            "pattern": "P5_error_handling",
+            "repeat": 2,
+            "exit_code": 1,
+            "expected_success": false,
+            "has_output_dir": true,
+            "has_success_dir": false,
+            "has_failure_dir": true,
+            "structure_ok": true,
+            "stderr_tail": "ValueError: deliberate error"
+        },
+        {
+            "pattern": "P6_nested_session",
+            "repeat": 0,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P6_nested_session_0_uyogacyn/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h20m16s_sd9w-main"
+        },
+        {
+            "pattern": "P6_nested_session",
+            "repeat": 1,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P6_nested_session_1_c2tkyht1/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h20m44s_hDlj-main"
+        },
+        {
+            "pattern": "P6_nested_session",
+            "repeat": 2,
+            "exit_code": 0,
+            "expected_success": true,
+            "has_output_dir": true,
+            "has_success_dir": true,
+            "has_failure_dir": false,
+            "structure_ok": true,
+            "stderr_tail": "SUCC: Congratulations! The script completed: /home/ywatanabe/.cache/tmp/sp_P6_nested_session_2_qrpja29g/runner_out/FINISHED_SUCCESS/2026Y-04M-18D-03h21m10s_NyTD-main"
+        }
+    ]
+}

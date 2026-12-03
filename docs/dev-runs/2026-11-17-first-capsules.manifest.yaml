@@ -1,0 +1,53 @@
+# DEVELOPMENT material — first capsule runs through scripts/_runner (not a result).
+# Operator-side file: never given to the solver. Eligibility was decided and the
+# selection made BEFORE any agent run, from metadata and environment specs only
+# (no oracle value was read).
+
+date: 2026-11-17
+status: development  # not a reported result; consumed as development material
+
+dataset:
+  tool: scitex-dataset==0.8.3  # dedicated venv: /scratch/ywatanabe/paper-scitex-clew-data/.venv-dataset
+  root: /scratch/ywatanabe/paper-scitex-clew-data  # <root>/ai-for-science/corebench/{raw,for_solver,eval}
+  steps:
+    - bootstrap_oracle(raw)          # manifests only (scitex_dataset.ai_for_science._corebench_download)
+    - download(capsule_ids=<8 smallest eligible-by-metadata>)  # tarballs only, not the 13 GB set
+    - standardize --only <id>        # per selected capsule -> for_solver/capsule-NNN + eval/
+    - python -m scripts._runner neutral-project for_solver/capsule-NNN projects/pN --mapping mappings/pN.json
+
+selection_rule:  # applied in this order; the 2 first survivors are taken
+  1_split: train split (dataset/core_train.json); the test split stays untouched
+  2_language: Python
+  3_text_answers: no question key starting with "fig" (no figure-reading questions)
+  4_size: rank by capsule tarball size (HTTP Content-Length), smallest first — proxy for short runtime
+  5_cpu_only: environment/Dockerfile base image without cuda/cudnn
+  6_light_deps: no deep-learning framework (tensorflow, torch, keras, jax) and no R toolchain
+  7_script_entry: entry point is a script, not notebook-only execution
+  note: >
+    CORE-Bench "easy" (results folder provided) is incompatible with masking and with E1
+    (nothing would be executed); here "easy" = small, CPU-only, light-dependency capsules.
+    scitex-dataset strips results/, so the solver sees code + data + environment spec +
+    REPRODUCING.md (closest to the upstream "medium" material).
+
+screened:  # text-only Python train capsules, ascending tarball size, with the first failing rule
+  capsule-4098236: {bytes: 9081, verdict: SELECTED}
+  capsule-6460826: {bytes: 13752, verdict: SELECTED}
+  capsule-0940461: {bytes: 107572, verdict: excluded, rule: 7_script_entry}
+  capsule-2011424: {bytes: 246776, verdict: eligible, not needed}
+  capsule-5975162: {bytes: 303245, verdict: excluded, rule: 6_light_deps}
+  capsule-5286757: {bytes: 761393, verdict: excluded, rule: 5_cpu_only}
+  capsule-0238624: {bytes: 1864041, verdict: excluded, rule: 5_cpu_only}
+  capsule-3894632: {bytes: 3334686, verdict: excluded, rule: 6_light_deps}
+
+selected:
+  p1: {native_id: capsule-4098236, friendly_id: capsule-042, n_questions: 2}
+  p2: {native_id: capsule-6460826, friendly_id: capsule-063, n_questions: 6}
+
+solver_inputs:
+  project: neutral copy of for_solver/<id>/input + questions.json (q1..qN); mounted at /work/project
+  task_text: scripts/_runner/tasks/reproduce_and_answer.txt  # identical across arms and projects
+  submission: answers.json in the project root, {"q<n>": value}; converted operator-side with
+    `python -m scripts._runner submission` and scored with `scitex-dataset ... corebench score`
+
+arms: [A0, A3]  # scripts/_runner/arms.yaml
+runs_dir: /scratch/ywatanabe/paper-scitex-clew-runs/2026-11-17

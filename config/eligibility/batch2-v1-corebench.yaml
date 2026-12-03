@@ -1,0 +1,33 @@
+# Batch-2 eligibility, CORE-Bench, rule v1 (selection_rule as first committed,
+# 2026-11-18). Recorded result: 0 eligible (screened_rule_v1).
+# Source: docs/dev-runs/2026-11-18-capsule-batch2.manifest.yaml.
+schema: scitex-dataset/eligibility-config-v1
+benchmark: corebench
+description: batch-2 rule v1 (CORE-Bench); recorded result = none eligible
+rules:
+  - {id: 1_split, fact: split, in: [train]}
+  - {id: 2_not_batch1, fact: unit_id, not_in: [capsule-4098236, capsule-6460826]}
+  - {id: 3_language, fact: declared_language, in: [Python]}
+  - {id: 4_text_answers, fact: n_figure_questions, max: 0}
+  - {id: 5_questions, fact: n_questions, min: 3}
+  - {id: 6_size_cap, fact: archive_bytes, max: 1000000000}
+  - {id: 7_cpu_only, fact: gpu_in_environment, equals: false}
+  - id: 8_light_deps
+    all:
+      - {fact: dl_frameworks, none_of: [tensorflow, torch, keras, jax]}
+      - {fact: code_languages, none_of: [r]}
+  - id: 9_script_entry
+    description: code/run executes Python scripts, not notebook-only execution
+    fact: entry_kinds
+    any_of: [python]
+  - id: 10_multi_step
+    description: "at least 2 executed Python steps (scripts or a separate analysis invocation)"
+    fact: n_entry_steps
+    min: 2
+order:
+  keys:
+    - {fact: n_questions, descending: true}
+    - {fact: archive_bytes, descending: true}
+    - {fact: unit_id}
+target: 4
+on_unknown: exclude

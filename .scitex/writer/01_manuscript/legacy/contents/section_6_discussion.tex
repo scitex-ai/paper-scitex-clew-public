@@ -1,0 +1,69 @@
+%% -*- coding: utf-8 -*-
+%% File: section_6_discussion.tex
+%% Drafted 2026-06-08 per lead provenance-not-correctness pivot directive
+%% + 4-bullet future work. Drop-in to manuscript.tex via \input{...}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The matched-intersection result}
+\label{sec:disc_intersection}
+
+On the 26-capsule intersection (cohort-A capsules that both the scitex arm and the plain arm completed scorable runs for), the two arms are tied across all strata: all-Q \vclaim{cohorta_inter_allq} (\vclaim{cohorta_inter_allq_rate}), text-Q \vclaim{cohorta_inter_textq} (\vclaim{cohorta_inter_textq_rate}), figure-Q \vclaim{cohorta_inter_figq} (\vclaim{cohorta_inter_figq_rate}). Per-cap PASS/FAIL patterns were identical for all 26 capsules; the single figure-Q failure is \texttt{capsule-1900704} on both arms (Figure~\ref{fig:cohort_a_apples_to_apples}).
+
+\subsection{Honest reading}
+\label{sec:disc_honest_reading}
+
+The cohort-A external-benchmark comparison does not show an accuracy uplift from the Clew/scitex harness on the matched-intersection set. This finding is consistent with two non-exclusive hypotheses.
+
+\textbf{(H1) CORE-Bench easy/medium difficulty.} The easy and medium tiers of CORE-Bench are largely solvable by a sufficiently-capable language agent without external scaffolding; the agent's bottleneck is not source-tracing or upstream-provenance recall but task execution. Under this hypothesis the DAG feedback that Clew provides has no decision-relevant signal at this difficulty---the agent does not need the upstream view to answer correctly.
+
+\textbf{(H2) Provenance is a discipline, not a reasoning aid.} Even when the agent could in principle use the DAG, the Clew harness emits provenance as a \emph{by-product} of execution (every save is hash-linked, every claim is sha256-anchored)---it does not feed the DAG back into the agent's reasoning loop during the task. Under this hypothesis the harness can only \emph{enforce} a structural property of the output; it cannot lift the agent's per-question accuracy.
+
+Both readings imply the same load-bearing conclusion: the cohort-A equivalence is the \emph{accuracy-neutral baseline}, not a null result for the contribution.
+
+\subsection{Why this remains the paper's contribution}
+\label{sec:disc_contribution}
+
+The contribution sits \emph{upstream} of accuracy.
+
+\textbf{(1) DAG-expressibility.} We show that every numeric claim in a research project can be packaged as a hash-chain DAG terminating in source data (Methods §\ref{sec:forward}, §\ref{sec:reverse}). The matched-intersection result certifies that this packaging is achievable end-to-end without degrading task accuracy on an external benchmark---a necessary \emph{no-harm} property for the discipline to be adoptable.
+
+\textbf{(2) Deterministic provenance.} Each value-grounded claim's source-file SHA-256 is fixed at registration and verifiable at any later time. The verifier separately confirms that all eight of \texttt{capsule-0201225}'s claims (a representative minimal-mode run) are anchored to the same source file \texttt{capsule\_output.txt} with hash \texttt{cfbf859d\ldots}; the structural property holds independent of arm.
+
+\textbf{(3) Meta-demonstration.} The manuscript itself uses Clew to verify its own claims; the paper-scope verification DAG shows VERIFIED/PARTIAL/MISSING status per experiment and is regenerated on each manuscript build. The paper \emph{is} a working Clew artefact.
+
+The cohort-A external-benchmark comparison is therefore evidence that the harness preserves the agent's task-answer accuracy while adding provenance discipline---a non-negative result, not a positive uplift.
+
+\subsection{Limitations}
+\label{sec:disc_limitations}
+
+\textbf{Clew guarantees provenance, not answer-correctness or scientific validity.} A passing Clew chain does not mean the answer is right; it means the result demonstrably came from the stated code and data. This separation is intentional. Forcing the agent to back-anchor every claim to a source file eliminates one class of hallucination---\emph{citation-without-source}---without claiming to fix model-side reasoning errors.
+
+\textbf{CORE-Bench easy/medium may not be the right substrate} for testing whether DAG feedback aids correctness. Harder tiers (CORE-Bench hard, chained-reasoning benchmarks, multi-stage analyses) are needed to test whether provenance-as-signal helps an agent whose bottleneck is source-tracing rather than task execution.
+
+\textbf{Cohort-A capsules ran in MINIMAL mode} (Methods §\ref{sec:forward}, Two-I/O-modes discussion): the \texttt{runs} and \texttt{file\_hashes} tables are empty but \texttt{claims} is populated, so per-claim \texttt{source\_verified} = True while the full \texttt{chain\_verified} = False. The abstract's claim (``every claim links to source data through SHA-256'') is satisfied by \texttt{source\_verified}; full \texttt{chain\_verified} is reserved for the manuscript meta-demonstration and a future targeted showcase (§\ref{sec:disc_future_work} bullet 4).
+
+\textbf{Plain arm and scitex arm both ran on the same Qwen-3.6 35B-A3B endpoint}, so any model-side capability difference is removed. The figure does \emph{not} claim plain is ``untrained''; it shows that \emph{for this model on this benchmark difficulty}, the harness adds no per-question accuracy signal beyond what the model already has.
+
+\textbf{Benchmark contamination.} CORE-Bench is a public corpus; the capsule directories, REPRODUCING.md files, and per-task question schemas have been on GitHub since the benchmark's publication~\citep{Siegel2024_CoreBench}. We cannot guarantee that the underlying model has not seen capsule contents during training. We mitigate this risk by (i) masking the capsule identifier and task framing in the per-capsule prompt so the agent does not learn the cohort source from its own input, and (ii) preferring a model whose training-data cutoff predates the benchmark's publication where possible; both mitigations reduce but do not eliminate the risk. For Qwen-3.6 35B-A3B the training cutoff overlaps CORE-Bench's window, so cohort-A results should be read as ``what the harness produces on a model that may have seen the capsules,'' not as a clean held-out generalisation claim. A clean-cutoff replication on a model trained strictly before the benchmark date (or on cohort B/C/D substrates that postdate the model's cutoff) is queued as part of future work (§\ref{sec:disc_future_work}).
+
+\textbf{Single-run measurement.} The v1 cohort-A numbers reported here are from a \emph{single} pass through the 47-capsule cohort per arm; we do not yet have the 3$\times$ aggregation that CORE-Bench's own reference protocol (and our own multi-run future work, §\ref{sec:disc_future_work}) uses to derive 95\% prediction intervals. A single-run estimate can hide per-run variance from non-deterministic sampling, latent state, or stochastic agent control flow; some of the matched-cap PASS/PASS or FAIL/FAIL agreements in the apples-to-apples result may reflect single-run agreement rather than stable per-cap reproducibility. The v1 figure carries Wilson 95\% CIs as binomial error bars but these capture sampling variance \emph{across capsules}, not variance \emph{within} a single capsule across re-runs. The multi-run extension (§\ref{sec:disc_future_work} bullet 1) is the appropriate measurement to tighten this claim.
+
+\subsection{Future work}
+\label{sec:disc_future_work}
+
+\textbf{(1) Reproducibility / multi-run.} Re-run the same cohort-A capsules $N$ times under the same harness to characterise PASS/FAIL variance per cap. The current apples-to-apples tie is a single-run observation that may hide per-run variance; an $N$-run variance estimate would let us put a confidence band on the equivalence rather than a point estimate.
+
+\textbf{(2) Accuracy-on-long-tasks hypothesis.} Test whether Clew DAG feedback aids accuracy on chained-reasoning tasks where the agent must trace through multi-stage pipelines and explicitly consume upstream provenance (CORE-Bench hard tier, BixBench notebook-evidence cohort, custom long-task substrates). This is the right experiment to falsify or confirm the ``simple problems'' reading of the cohort-A tie (H1).
+
+\textbf{(3) Other cohorts B / C / D.} Replicate the apples-to-apples comparison on BixBench (Cohort B, notebook-evidence) and BioMysteryBench (Cohort C, rubric scoring)---both staged. A fourth cohort spanning a new domain (Cohort D, candidate: a graph-of-thought benchmark with explicit multi-step provenance) would test whether the cohort-A equivalence is universal or substrate-dependent.
+
+\textbf{(4) Model-capability sweep.} Vary the underlying model (Qwen-3.6 35B-A3B vs Claude Sonnet-4 vs a small-open model) to characterise whether the equivalence shifts with model capability. Hypothesis: a weaker model benefits more from harness scaffolding because its self-organised reasoning is less reliable; a strong model may show identical performance with and without the harness because it already does the right thing internally.
+
+\subsection{Summary}
+\label{sec:disc_summary}
+
+The cohort-A apples-to-apples equivalence is the \emph{accuracy-neutral baseline} result: the Clew/scitex harness adds DAG-expressibility, deterministic provenance, and meta-demonstrable self-verification without degrading task-answer accuracy. The contribution is the discipline itself; the cohort comparison is supporting evidence that the discipline is adoptable end-to-end on an external benchmark. Future work (§\ref{sec:disc_future_work}) tests whether the provenance signal aids accuracy on harder substrates, with other models, across other cohorts, and at multiple runs.
+
+%%%% EOF

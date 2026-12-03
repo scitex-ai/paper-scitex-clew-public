@@ -1,0 +1,38 @@
+%%{init: {"theme": "default"}}%%
+flowchart TB
+    subgraph MCP["Model Context Protocol Server<br/>110+ Tools"]
+        direction TB
+
+        subgraph Lit["Literature<br/>20 tools"]
+            scholar["scholar_*"]
+            crossref["crossref_*"]
+            openalex["openalex_*"]
+        end
+
+        subgraph Analysis["Analysis<br/>35 tools"]
+            stats["stats_*<br/>23 tests"]
+            plt["plt_*<br/>figures"]
+            dsp["dsp_*"]
+        end
+
+        subgraph Data["Data<br/>25 tools"]
+            io["io_*<br/>30+ formats"]
+            dataset["dataset_*"]
+            verify["verify_*"]
+        end
+
+        subgraph Write["Writing<br/>30 tools"]
+            writer["writer_*"]
+            diagram["diagram_*"]
+            template["template_*"]
+        end
+    end
+
+    AI["AI Agent<br/>(Claude, GPT, etc.)"]
+    AI --> MCP
+
+    style MCP fill:#E6F3FF,stroke:#4A90D9
+    style Lit fill:#FFE6E6,stroke:#D94A4A
+    style Analysis fill:#E6FFE6,stroke:#4AD94A
+    style Data fill:#FFF2E6,stroke:#D99A4A
+    style Write fill:#F2E6FF,stroke:#9A4AD9

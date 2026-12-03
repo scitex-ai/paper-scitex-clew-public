@@ -1,0 +1,62 @@
+{
+  "chain": [
+    {
+      "step": "step1_generate",
+      "inputs": {},
+      "outputs": {
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0"
+      }
+    },
+    {
+      "step": "step2_process",
+      "inputs": {
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0"
+      },
+      "outputs": {
+        "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc",
+        "stats.json": "b5f73cedcf2e4e6c514974825e628d4f"
+      }
+    },
+    {
+      "step": "step3_visualize",
+      "inputs": {
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+        "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc"
+      },
+      "outputs": {
+        "pipeline_output.png": "d61fff5e0c764462921654053008e334"
+      }
+    }
+  ],
+  "chain_valid": true,
+  "n_steps": 3,
+  "n_files": 11,
+  "all_hashes": {
+    "pipeline_output.csv": "13362cc351e5f97a3d661e70a8ccfa9a",
+    "pipeline_output.json": "81a41e147649896a258496fc180f36a8",
+    "pipeline_output.png": "d61fff5e0c764462921654053008e334",
+    "pipeline_output_hitmap.png": "4251b395d8a4a0d0e28feffe50178940",
+    "plot_000_x.csv": "b118774d8b2a4a7e2ce96d25bc58fbaf",
+    "plot_000_y.csv": "cd101eb54672dd93f4553f22bcf3ad52",
+    "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc",
+    "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+    "scatter_000_x.csv": "2e9d31cd9f3758aab41deefc86621672",
+    "scatter_000_y.csv": "7b06f7f97197ed0b8ed778fdf45970f2",
+    "stats.json": "b5f73cedcf2e4e6c514974825e628d4f"
+  },
+  "clew_status": {
+    "verified_count": 1,
+    "mismatch_count": 0,
+    "missing_count": 0,
+    "mismatched": [],
+    "missing": []
+  },
+  "clew_stats": {
+    "total_runs": 1,
+    "success_runs": 1,
+    "failed_runs": 0,
+    "total_file_records": 1,
+    "unique_files": 1,
+    "db_path": "/home/ywatanabe/proj/scitex-paper-1st/scitex/clew.db"
+  }
+}

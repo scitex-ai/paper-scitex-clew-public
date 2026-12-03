@@ -1,0 +1,232 @@
+{
+    "experiment": "paper_e5_cost",
+    "material": "development",
+    "provenance": {
+        "overhead_run_dir": "/scratch/ywatanabe/paper-scitex-clew-runs/e5-cost-clew031/overhead",
+        "verify_run_dir": "/scratch/ywatanabe/paper-scitex-clew-runs/e5-cost/verify",
+        "overhead_inputs": 708,
+        "verify_inputs": 35,
+        "instrument": [
+            "scripts._cost_eval._report.pooled_values",
+            "scripts._cost_eval._report.group_units",
+            "scripts._cost_eval._report.checks",
+            "scripts._cost_eval._report.verify_rows",
+            "scripts._cost_eval._overhead.collect",
+            "scripts._cost_eval._verify.collect"
+        ],
+        "new_computation": "scripts/paper/summarise_e5_cost.py:fit_per_input_cost",
+        "dev_run_docs": [
+            "docs/dev-runs/2026-11-19-rebuild-clew031.md",
+            "docs/dev-runs/2026-11-18-e5-cost.md"
+        ],
+        "clew_version_overhead": "0.31.0",
+        "clew_version_verify": "0.26.0",
+        "producer_versions": {
+            "scitex": "2.30.8",
+            "scitex_clew": "0.38.1"
+        }
+    },
+    "target_overhead_wall_max": 0.1,
+    "target_overhead_wall_max_pct": 10.0,
+    "overhead_checks": {
+        "units": 590,
+        "container_failures": 0,
+        "rc_parity_violations": 5,
+        "noclew_units": 170,
+        "noclew_units_with_recording_rows": 0,
+        "noclew_units_with_claim_rows": 110,
+        "noclewstub_units": 40,
+        "noclewstub_units_with_store_rows": 0
+    },
+    "by_material": {
+        "synth": {
+            "workloads": 8,
+            "clew_wall_overhead_pct": [
+                26.829835015454336,
+                35.207844417260134,
+                53.10013011232853
+            ],
+            "clew_cpu_overhead_pct": [
+                9.015859935247562,
+                9.724607454267787,
+                13.908285475391324
+            ],
+            "delta_wall_per_session_s": [
+                0.6912366652395576,
+                0.7829684559255838,
+                1.3371942818630487
+            ],
+            "clewoff_wall_per_session_s": [
+                2.3844883744922383,
+                2.5024171508848667,
+                2.5858440647134557
+            ]
+        },
+        "probe": {
+            "workloads": 14,
+            "clew_wall_overhead_pct": [
+                9.409853938003293,
+                16.53637664365759,
+                23.600900436604505
+            ],
+            "clew_cpu_overhead_pct": [
+                3.5644983331352242,
+                7.096858851688181,
+                10.273513970387127
+            ],
+            "delta_wall_per_session_s": [
+                0.38578247267287225,
+                0.7294598373118788,
+                1.1131817495916039
+            ],
+            "clewoff_wall_per_session_s": [
+                3.5701776577625424,
+                3.7832604316063225,
+                5.219896224793047
+            ]
+        },
+        "run": {
+            "workloads": 12,
+            "clew_wall_overhead_pct": [
+                8.427975182207742,
+                18.318738425598,
+                23.46799158653989
+            ],
+            "clew_cpu_overhead_pct": [
+                4.436270323730913,
+                7.019845009869352,
+                8.559808881049364
+            ],
+            "delta_wall_per_session_s": [
+                0.3680732993913504,
+                0.7632351567236972,
+                1.0889929585973732
+            ],
+            "clewoff_wall_per_session_s": [
+                3.695429771595324,
+                4.662542782906842,
+                4.83132078970084
+            ]
+        }
+    },
+    "delta_wall_per_session_s_min": 0.7294598373118788,
+    "delta_wall_per_session_s_max": 0.7829684559255838,
+    "clew_wall_overhead_pct_min": 16.53637664365759,
+    "clew_wall_overhead_pct_max": 35.207844417260134,
+    "clewoff_wall_per_session_s_min": 2.5024171508848667,
+    "clewoff_wall_per_session_s_max": 4.662542782906842,
+    "overhead_target_met": false,
+    "repeats_per_condition": 5,
+    "per_input": {
+        "small": {
+            "slope_s": 0.004210692262123894,
+            "se_s": 0.003382455855814673,
+            "ci_lo_s": -0.0017382499503861503,
+            "ci_hi_s": 0.012054371786152655,
+            "b1_s": 2.3635940084802223,
+            "n_units": 30,
+            "dof": 26,
+            "n_inputs_levels": [
+                10,
+                100,
+                1000
+            ],
+            "units_per_cell": {
+                "N10/noclew": 5,
+                "N10/full": 5,
+                "N100/noclew": 5,
+                "N100/full": 5,
+                "N1000/noclew": 5,
+                "N1000/full": 5
+            },
+            "bootstrap_reps": 10000,
+            "bootstrap_seed": 20261118,
+            "ci_level_pct": 95,
+            "endpoint_medians_s": 0.0019392055449913247,
+            "payload_bytes": 1024,
+            "slope_ms": 4.210692262123894,
+            "ci_lo_ms": -1.7382499503861504,
+            "ci_hi_ms": 12.054371786152654,
+            "payload_kib": 1.0,
+            "payload_mib": 0.0009765625
+        },
+        "large": {
+            "slope_s": 0.004304350695668077,
+            "se_s": 0.0011127634332408173,
+            "ci_lo_s": 0.0026829097480949625,
+            "ci_hi_s": 0.006012851755359342,
+            "b1_s": 0.26486542318532724,
+            "n_units": 30,
+            "dof": 26,
+            "n_inputs_levels": [
+                10,
+                100,
+                1000
+            ],
+            "units_per_cell": {
+                "N10/noclew": 5,
+                "N10/full": 5,
+                "N100/noclew": 5,
+                "N100/full": 5,
+                "N1000/noclew": 5,
+                "N1000/full": 5
+            },
+            "bootstrap_reps": 10000,
+            "bootstrap_seed": 20261118,
+            "ci_level_pct": 95,
+            "endpoint_medians_s": 0.00357168365006495,
+            "payload_bytes": 1048576,
+            "slope_ms": 4.304350695668077,
+            "ci_lo_ms": 2.6829097480949624,
+            "ci_hi_ms": 6.012851755359343,
+            "payload_kib": 1024.0,
+            "payload_mib": 1.0
+        }
+    },
+    "verify": {
+        "claims_timed": 61,
+        "claims_errored": 0,
+        "projects_excluded": [
+            "probe_external_missing",
+            "run_a3_p1_r1",
+            "run_a3_p1_r2"
+        ],
+        "real_claims": 43,
+        "real_projects": 23,
+        "real_verify_strict_s_min": 0.40219425735995173,
+        "real_verify_strict_s_max": 0.5233358889818192,
+        "real_strict_minus_floor_s_min": 0.2476077452301979,
+        "real_strict_minus_floor_s_max": 0.36859183479100466,
+        "slowest": {
+            "project": "synth_n1000_k100_small",
+            "claim_id": "total",
+            "strict_minus_floor_s": 21.909431159030646,
+            "verify_strict_s": 22.057154078036547,
+            "slice_runs": 101,
+            "slice_files": 1101
+        },
+        "matched_slices": {
+            "nodes_tol": 0.2,
+            "n_claims": 5,
+            "nodes_min": 1002,
+            "nodes_max": 1202,
+            "runs_min": 1,
+            "runs_max": 101,
+            "fastest": {
+                "project": "synth_n1000_k1_small",
+                "claim_id": "part_0000",
+                "slice_runs": 1,
+                "slice_nodes": 1002,
+                "strict_minus_floor_s": 0.5722772907465696
+            },
+            "slowest": {
+                "project": "synth_n1000_k100_small",
+                "claim_id": "total",
+                "slice_runs": 101,
+                "slice_nodes": 1202,
+                "strict_minus_floor_s": 21.909431159030646
+            },
+            "slowest_over_fastest": 38.284641926728376
+        }
+    }
+}

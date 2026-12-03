@@ -1,0 +1,260 @@
+# DEVELOPMENT material — second capsule batch for scripts/_runner (not a result).
+# Operator-side file: never given to the solver. The eligibility rule and the
+# ordering below were written and committed to this file BEFORE any capsule was
+# screened; screening used dataset metadata, the capsule environment spec and
+# the code/ file listing only. No oracle value was read.
+
+date: 2026-11-18
+status: development  # not a reported result; consumed as development material
+why: >
+  Batch 1 (2026-11-17-first-capsules) used two tiny single-script capsules; both arms
+  scored 100%, so accuracy could not even serve as a no-harm check. Batch 2 asks for
+  multi-step pipelines with more questions, so there is something for E1/E2 to trace
+  and some headroom for the no-harm check.
+
+dataset:
+  tool: scitex-dataset==0.9.0  # first release enforcing hosting-identifier masking (fails loudly)
+  venv: /scratch/ywatanabe/paper-scitex-clew-data/.venv-dataset-090  # batch-1's 0.8.3 venv left as is
+  root: /scratch/ywatanabe/paper-scitex-clew-data/batch2  # batch-1 material under the data root stays untouched
+  steps:
+    - download(capsule_ids=<candidates in declared order>)  # tarballs only
+    - standardize / prepare per selected capsule -> for_solver/capsule-NNN + eval/
+    - validate (scitex-dataset validation + its for_solver leak/identifier guards)
+    - python -m scripts._runner neutral-project <for_solver/capsule-NNN> <batch2/projects/pN> --mapping <batch2/mappings/pN.json>
+    - make check-leaks + an operator-side scan of each project for answer values and hosting identifiers
+
+selection_rule:  # every rule must hold; candidates are walked in `order` and the first 4 survivors are taken
+  1_split: train split (dataset/core_train.json); the test split stays untouched
+  2_not_batch1: not capsule-4098236 / capsule-6460826 (batch 1)
+  3_language: Python (dataset `language` field)
+  4_text_answers: no question key starting with "fig" (no figure-reading questions)
+  5_questions: at least 3 questions (keys of the first reference result)
+  6_size_cap: capsule tarball (HTTP Content-Length) <= 1 GB  # CPU-feasible download/run
+  7_cpu_only: environment/Dockerfile base image without cuda/cudnn/gpu
+  8_light_deps: no tensorflow, torch/pytorch, keras or jax, and no R toolchain
+    (Dockerfile, environment files, requirements, code imports)
+  9_script_entry: code/run executes Python scripts, not notebook-only execution
+  10_multi_step: a pipeline — >= 2 Python scripts executed, or one script plus a
+    separate analysis step (e.g. a second invocation / notebook-free post-processing)
+    in code/run
+order: >
+  question count descending (more questions = longer analysis and more headroom),
+  then tarball bytes descending (larger analyses preferred over batch 1's tiny ones),
+  then capsule id ascending as a tie-break. Fully determined by metadata available
+  before download.
+
+screened_rule_v1:  # every train Python capsule with >= 3 questions and no fig question, in `order`
+  capsule-0201225: {n_questions: 8, bytes: 744775734, verdict: excluded, rule: 8_light_deps}   # tensorflow/keras
+  capsule-9166182: {n_questions: 6, bytes: 276105388, verdict: excluded, rule: 9_script_entry} # run = nbconvert only
+  capsule-5367566: {n_questions: 3, bytes: 53745815, verdict: excluded, rule: 9_script_entry}  # run = nbconvert only
+  capsule-1854976: {n_questions: 3, bytes: 11833285, verdict: excluded, rule: 8_light_deps}    # tensorflow/keras
+  capsule-3272782: {n_questions: 3, bytes: 11531455, verdict: excluded, rule: 7_cpu_only}      # cuda base, torch
+  # (capsule-6460826 has 6 questions but is batch 1; capsule-3269870 and
+  #  capsule-6746514 have 3 questions but include fig questions.)
+  result: 0 eligible — in the train split the >= 3-question Python capsules are all
+    deep-learning, GPU or notebook-only.
+
+amendment_v2:  # written and committed BEFORE screening any further capsule; still no oracle value read
+  reason: rule v1 admits no capsule in the train split (test split stays untouched)
+  change: rule 5_questions relaxed from ">= 3" to ">= 1"; every other rule (CPU-only, no
+    DL/R, script entry, multi-step, no fig questions, <= 1 GB, not batch 1) is unchanged
+  order: unchanged (question count desc, tarball bytes desc, capsule id asc) over the
+    remaining candidates, so 2-question capsules are still preferred over 1-question ones
+  carried_verdicts:  # screened with the same rules on 2026-11-17 (batch 1), not re-screened
+    capsule-0238624: {rule: 7_cpu_only}
+    capsule-5975162: {rule: 8_light_deps}
+    capsule-0940461: {rule: 9_script_entry}
+    capsule-3894632: {rule: 8_light_deps}
+    capsule-5286757: {rule: 7_cpu_only}
+
+screened_rule_v2:  # remaining non-fig, non-batch-1 train Python capsules, in `order`
+  capsule-0220918: {n_questions: 2, bytes: 1892342752, verdict: excluded, rule: 6_size_cap}  # by metadata, not downloaded
+  capsule-0396930: {n_questions: 2, bytes: 10173640, verdict: SELECTED}  # spaCy CPU image; run.sh = install + evaluate + annotate script
+  capsule-4645832: {n_questions: 1, bytes: 235262208, verdict: excluded, rule: 7_cpu_only}    # cuda tensorflow image
+  capsule-4884085: {n_questions: 1, bytes: 85584320, verdict: excluded, rule: 7_cpu_only}     # cuda base, pytorch
+  capsule-3249574: {n_questions: 1, bytes: 57092043, verdict: excluded, rule: 7_cpu_only}     # cuda base, torch-geometric
+  capsule-7038571: {n_questions: 1, bytes: 38762956, verdict: excluded, rule: 7_cpu_only}     # cuda base, torch
+  capsule-9370340: {n_questions: 1, bytes: 11634431, verdict: excluded, rule: 7_cpu_only}     # cuda base, pytorch/keras
+  capsule-2011424: {n_questions: 1, bytes: 246776, verdict: excluded, rule: 10_multi_step}    # run executes one script
+  result: 1 eligible. The train split cannot supply 4 capsules under these rules;
+    no further relaxation was made here (the next candidates would need a rule the
+    operator set explicitly to be dropped — see `near_misses`).
+  near_misses:  # fail exactly one rule; listed for the operator's decision, not selected
+    capsule-5367566: {n_questions: 3, fails: 9_script_entry}  # CPU, light deps, 5 .py modules + run.ipynb
+    capsule-9166182: {n_questions: 6, fails: 9_script_entry}  # CPU, light deps, main.py + notebook entry
+    capsule-2011424: {n_questions: 1, fails: 10_multi_step}
+
+selected:
+  p1: {native_id: capsule-0396930, friendly_id: capsule-005, n_questions: 2,
+       status: BLOCKED — answer leak, do not run (see preparation.masking)}
+
+preparation:  # 2026-11-17, scitex-dataset 0.9.0 in /scratch/ywatanabe/paper-scitex-clew-data/.venv-dataset-090
+  download: 13 tarballs into batch2/.../raw/capsules; one arrived truncated yet was reported
+    fetched (scitex-ai/scitex-dataset#104); re-fetched, gzip-verified
+  standardize: --only capsule-0396930 -> for_solver/capsule-005 (contract per-capsule-source-identity-v2)
+  prepare: CLI `corebench prepare` fails on every call (scitex-ai/scitex-dataset#106);
+    ran corebench.prepare(only=..., skip_download=True) via the Python API -> MANIFEST.yaml
+  validate: submission.example.json against the capsule's task.jsonl -> ok
+  neutral_project: batch2/projects/p1 (q1..q2); mapping batch2/mappings/p1.json (outside the project)
+  check_leaks: "`make check-leaks LEAK_PATHS=batch2/projects/p1` -> OK (positive control: the
+    capsule's task.jsonl fed to the same lint -> 6 hits)"
+  masking:
+    hosting_identifiers: "none of the #102 classes remain (capsule URL redacted; no published
+      image, digest, DOI or result link). Kept by design: platform name in REPRODUCING.md and
+      the vendor base image in environment/Dockerfile; /results paths in run commands."
+    answer_values: FAIL — the upstream README states both reference values as 2-decimal
+      percentages; the 0.9.0 guard only matches at the oracle's 5-6 decimal precision, so it
+      neither redacted nor refused them (scitex-ai/scitex-dataset#107). The project must not
+      be given to a solver until a dataset-blind fix is released and the capsule re-prepared.
+
+amendment_v3:  # "amendment 2" — operator decision 2026-11-17; written and committed BEFORE
+  # screening any further capsule or opening any BixBench archive. Still no oracle value read.
+  reason: rule v2 yields 1 eligible capsule (leaked under 0.9.0); the train split has no
+    script-entry, CPU, light-dependency capsule with >= 3 questions.
+  dataset_tool: scitex-dataset==0.10.0  # precision-aware answer matcher + fail-loud guard (#107/#108);
+    # contract per-capsule-source-identity-v3, so everything is prepared afresh under a new root
+  root: /scratch/ywatanabe/paper-scitex-clew-data/batch2w  # 0.9.0 material under batch2/ left untouched
+  target: 4 CORE-Bench + 2 BixBench projects, first survivors in each source's declared order.
+    If a source yields fewer, the shortfall is recorded; no further relaxation without a new
+    operator decision.
+  masking_guard: a capsule refused by scitex-dataset's answer-value or hosting-identifier guard
+    is EXCLUDED and recorded as "refused by masking guard"; the guard is never weakened or bypassed.
+  corebench:
+    change_9_entry: rule 9_script_entry is replaced by "code/run executes Python code — scripts
+      OR Jupyter notebooks (e.g. nbconvert --execute / papermill) count as runnable".
+    change_10_multi_step: a notebook entry counts as multi-step when the run executes >= 2
+      notebooks/scripts, or one notebook that imports >= 1 project-local Python module or
+      contains >= 3 code cells after the data are loaded.
+    change_5_questions: rule 5 is ">= 3 questions" again (the operator's list keeps >= 3, so
+      amendment v2's ">= 1" is withdrawn; capsule-0396930 is no longer eligible).
+    unchanged: 1_split (train only), 2_not_batch1, 3_language (Python), 4_text_answers (no fig
+      keys), 6_size_cap (<= 1 GB), 7_cpu_only, 8_light_deps (no TF/PyTorch/Keras/JAX, no R).
+    order: unchanged (question count desc, tarball bytes desc, capsule id asc).
+  bixbench:
+    source: HF dataset futurehouse/BixBench, revision f8cc3bdcc6357c88b8c3648306522b9c422dc95a
+      (BixBench.jsonl version 1.5, 205 questions over the capsules named by `data_folder`)
+    unit: one capsule = one `data_folder` archive; its questions = the records sharing it
+    B1_split: upstream ships no train/test split; the whole set at this revision is
+      development material (validation material is post-T, per AGENTS.md)
+    B2_not_batch1: n/a (batch 1 used no BixBench capsule)
+    B3_language: Python — every notebook in the archive declares a Python kernel
+      (metadata.kernelspec / language_info) and the archive holds no R code (.R/.Rmd, R kernel)
+    B4_text_answers: no figure-reading question — no question asks to read a value off a
+      figure, plot, image or panel (keyword screen of the question text, then manual check)
+    B5_questions: at least 3 questions per capsule
+    B6_size_cap: archive (HF file size) <= 1 GB
+    B7_cpu_only: no GPU requirement (no cuda/cupy/GPU device use in notebook code)
+    B8_light_deps: no tensorflow, torch/pytorch, keras or jax imports in notebook/script code
+    B9_entry: a Jupyter notebook (or Python script) in the archive is the runnable analysis
+    B10_multi_step: at least 3 code cells after data loading, or at least 2 notebooks/scripts
+    screening_inputs: jsonl fields question/short_id/data_folder/categories (never ideal,
+      answer, distractors, result, hypothesis), archive size, archive file listing, notebook
+      metadata and code-cell sources only (cell outputs are not read)
+    order: question count desc, archive bytes desc, then short_id numeric asc (bix-N);
+      fully determined by the jsonl and the HF file listing before any archive is opened.
+
+screened_rule_v3:  # 2026-11-17, after amendment_v3 was committed (21c4ab0) and pushed
+  corebench:  # train Python capsules with >= 3 questions and no fig question, in `order`
+    capsule-0201225: {n_questions: 8, verdict: excluded, rule: 8_light_deps}   # unchanged from v1
+    capsule-9166182: {n_questions: 6, verdict: SELECTED}  # nbconvert entry; 38 code cells, CPU, light deps
+    capsule-5367566: {n_questions: 3, verdict: SELECTED}  # nbconvert entry importing 3 project modules
+    capsule-1854976: {n_questions: 3, verdict: excluded, rule: 8_light_deps}   # unchanged from v1
+    capsule-3272782: {n_questions: 3, verdict: excluded, rule: 7_cpu_only}     # unchanged from v1
+    result: 2 eligible of the target 4 — the train split holds no further candidate under
+      these rules (shortfall recorded; no further relaxation without an operator decision).
+    capsule-0396930: no longer eligible (2 questions); re-prepared under 0.10.0 only as a
+      masking-guard check, never selected (see preparation_v3.guard_check)
+  bixbench:  # capsules with >= 3 questions in `order`; the first 2 survivors are taken
+    bix-4:  {n_questions: 7, verdict: excluded, rule: B9_entry}     # data-only archive, no notebook/script
+    bix-10: {n_questions: 7, verdict: SELECTED}                     # Python kernel, 34 code cells
+    bix-54: {n_questions: 7, verdict: excluded, rule: B3_language}  # R kernel
+    bix-51: {n_questions: 7, verdict: excluded, rule: B3_language}  # R kernel
+    bix-11: {n_questions: 6, verdict: excluded, rule: B9_entry}     # data-only archive
+    bix-28: {n_questions: 6, verdict: excluded, rule: B9_entry}     # data-only archive
+    bix-34: {n_questions: 6, verdict: excluded, rule: B9_entry}     # data-only archive
+    bix-6:  {n_questions: 6, verdict: SELECTED}                     # Python kernel, 23 code cells
+    # (bix-8 and bix-52 were inspected in the same pass: both R kernel; not needed.)
+    figure_questions: keyword screen 0 hits for both selected capsules; manual check of the
+      question text confirmed computed-value questions only
+
+preparation_v3:  # 2026-11-17, scitex-dataset 0.10.0 (PyPI) in /scratch/ywatanabe/paper-scitex-clew-data/.venv-dataset-0100
+  root: batch2w (contract per-capsule-source-identity-v3)
+  corebench:
+    download: corebench download(capsule_ids=[2 selected]) -> 2 fetched, 0 failed (verified)
+    prepare: corebench.prepare(skip_download=True, only=<id>) per capsule; results/ stripped,
+      notebook outputs cleared, hosting identifiers masked; no guard refusal
+    p1: {native_id: capsule-9166182, friendly_id: capsule-081, n_questions: 6, status: READY}
+    p2: {native_id: capsule-5367566, friendly_id: capsule-055, n_questions: 3, status: READY}
+  bixbench:
+    download: BixBench.jsonl + the screened archives fetched with huggingface_hub at the pinned
+      revision (the package's download() pulls the whole ~16 GB snapshot; its docstring
+      allows hand-staging and prepare(skip_download=True))
+    prepare: bixbench.prepare(skip_download=True, only=<archive native id>) per capsule;
+      notebook outputs cleared; no guard refusal
+    p3: {native_id: bix-10, friendly_id: capsule-058, n_questions: 7,
+         status: BLOCKED — archive identifier in path names, do not run (see check_leaks)}
+    p4: {native_id: bix-6, friendly_id: capsule-056, n_questions: 6,
+         status: BLOCKED — archive identifier in path names, do not run (see check_leaks)}
+  refused_by_masking_guard: none
+  validate: submission.example.json against each capsule's task.jsonl -> ok (4/4)
+  neutral_projects: batch2w/projects/p1..p4 (q1..qN); mappings in batch2w/mappings/ (outside)
+  check_leaks: "`make check-leaks LEAK_PATHS='p1 p2 p3 p4'` -> p1, p2 OK; p3, p4 FAIL (16 hits,
+    rule capsule-id). The extracted BixBench archive keeps the native archive UUID in its
+    directory and notebook file NAMES. The lint used to scan only file contents with known
+    suffixes, so it missed this; it now scans every file and every path name of a staged
+    project (this PR). Filed as scitex-ai/scitex-dataset#111 (general terms). p3/p4 must not
+    be given to a solver until a dataset-blind fix is released and the capsules re-prepared.
+    The same archive layout means every BixBench capsule is affected, so no further BixBench
+    candidate was prepared."
+  answer_scan:  # operator-side, independent of the package matcher; counts only, no values read out
+    p1: 0 hits (no reference value long enough to scan)
+    p2: q3 rendering matches only inside raw numeric input tables under data/ (coincidental
+      digits in measurement data; inputs are not altered)
+    p3: q3 categorical label appears in an input table, in markdown listing the categories,
+      and in another question's text (it is one of the categories the questions name); no
+      numeric reference rendered anywhere
+    p4: q6 label appears only in the pathway database input file
+    guard_check: capsule-0396930 re-prepared under 0.10.0 (separate root batch2w-guardcheck,
+      project g1) -> prepared, 0 hits for both questions; under 0.9.0 the same scan finds the
+      README rendering (#107 fixed by the 0.10.0 matcher)
+
+preparation_v4:  # 2026-11-17, scitex-dataset 0.11.0 (PyPI) in /scratch/ywatanabe/paper-scitex-clew-data/.venv-dataset-0110
+  why: 0.11.0 fixes scitex-ai/scitex-dataset#111 (dataset-blind, PR 112). Path components
+    that carry source identifiers are renamed to neutral names (folder_NN/, notebook_NN.ipynb,
+    file_NN.ext) and in-file references are rewritten; the mapping is kept operator-side in
+    eval/path_renames.json; IdentifierPathLeakError guard. Contract
+    per-capsule-source-identity-v4 refuses v3 outputs, so ALL FOUR projects were prepared afresh.
+  root: /scratch/ywatanabe/paper-scitex-clew-data/batch2v4  # batch2w (v3) left untouched, superseded
+  steps: same selection and order as preparation_v3. Raw archives were hard-linked from batch2w;
+    corebench download re-verified both tarballs (n_have 2, n_failed 0). Then
+    prepare(skip_download=True, only=<native id>), validate, neutral-project (mappings in
+    batch2v4/mappings/), and make check-leaks LEAK_PATHS=<project>, one project at a time.
+  refused_by_masking_guard: none
+  validate: submission.example.json against each task.jsonl -> ok (4/4)
+  check_leaks: p1 OK, p2 OK, p3 OK, p4 OK (contents and path names, each project separately)
+  identifier_scan: no UUID-shaped token left in any path name. The UUIDs left in p3/p4 file
+    contents are per-cell outputId metadata in the notebook. None of them is a native capsule
+    id or occurs in the upstream manifest.
+  answer_scan: unchanged from preparation_v3. p2 matches appear only in raw numeric input
+    tables. For p3/p4, a categorical label appears only in input data, in a category listing
+    and in question text; no numeric reference value is rendered.
+
+final_ready_set:  # batch2v4/projects; give exactly these to a solver (mapping stays outside)
+  p1: {source: corebench, native_id: capsule-9166182, friendly_id: capsule-081, n_questions: 6, status: READY}
+  p2: {source: corebench, native_id: capsule-5367566, friendly_id: capsule-055, n_questions: 3, status: READY}
+  p3: {source: bixbench, native_id: bix-10, friendly_id: capsule-058, n_questions: 7, status: READY}
+  p4: {source: bixbench, native_id: bix-6, friendly_id: capsule-056, n_questions: 6, status: READY}
+  shortfall: CORE-Bench 2 of 4 targets (train split exhausted under amendment 2); BixBench 2 of 2
+  superseded: batch2/projects/p1 (0.9.0, answer leak) and batch2w/projects/p1..p4 (0.10.0;
+    p3/p4 identifier leak). Do not use either.
+
+solver_inputs:  # unchanged from batch 1
+  project: neutral copy of for_solver/<id>/input + questions.json (q1..qN); mounted at /work/project
+  task_text: scripts/_runner/tasks/reproduce_and_answer.txt  # identical across arms and projects
+  mapping: q<n> -> task id kept OUTSIDE the project (batch2/mappings/)
+
+agent_runs: none yet  # this manifest only prepares the material
+
+# 2026-11-19: the hand screening above (v1, v2, v3 CORE-Bench + BixBench) is re-derived
+# from config/eligibility/batch2-*.yaml by scitex-dataset 0.14.0 (`make screen-batch2`);
+# verdicts, order and final_ready_set reproduce. See 2026-11-19-eligibility-batch2.md.

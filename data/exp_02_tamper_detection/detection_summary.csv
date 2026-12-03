@@ -1,0 +1,8 @@
+tamper_type,expected,n_trials,n_detected_as_tampered,n_detected_as_clean,detection_rate,accuracy,avg_detection_time_s
+data_1byte,tamper,5,5,0,1.0,1.0,1.6309869976044866
+data_1value,tamper,5,5,0,1.0,1.0,1.7237186456011842
+swap_file,tamper,5,5,0,1.0,1.0,1.6376030340004946
+code_modify,tamper,5,5,0,1.0,1.0,1.573312518800958
+seed_change,tamper,5,5,0,1.0,1.0,1.6063977812009398
+env_version,tamper,5,5,0,1.0,1.0,1.5713756448007188
+no_tamper,clean,5,0,5,0.0,1.0,1.471501216996694

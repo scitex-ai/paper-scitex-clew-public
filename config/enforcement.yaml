@@ -1,0 +1,48 @@
+# Enforcement levels for `python -m scripts._enforce <check>` (docs/ENFORCEMENT.md).
+#
+#   error   : the check exits 1 on any finding, so `make check` and CI fail.
+#   warning : the check prints every finding and exits 0.
+#
+# To flip a rule, change its value here in a reviewed PR. A one-off local run
+# can override one rule with ENFORCE_<RULE>=error, e.g.
+#   ENFORCE_NUMBERS_IN_PROSE=error make check-numbers
+#
+# Rules the current repository already violates start at `warning`; each
+# comment names the condition for flipping it to `error`.
+
+# Incident 1. Flip once the manuscript rewrite lands and every result number
+# is a \vclaim (or the remaining literals are reviewed and allowed).
+numbers_in_prose: warning
+
+# Incident 4. Flip once every claims.json output_file has a producer, a
+# recorded session, or a reasoned entry in config/evidence_allowlist.yaml.
+evidence_provenance: warning
+
+# Incident 5. Flip once the development scripts listed by the report no
+# longer reference held-out material (or are moved to the post-freeze runner).
+heldout_references: warning
+
+# Incident 6. Flip once scitex-writer stops rewriting claims.json during the
+# compile (scitex-writer issue #516).
+build_mutation: warning
+
+# Incident 6 (PDF). Flip once the rewrite leaves no [TODO] and no ?? marks.
+pdf_placeholders: warning
+
+# Incident 3. Python entry points that open a clew/writer store without the
+# private-store guard. Flip once each is guarded or allowlisted with a reason.
+store_entrypoints: warning
+
+# Incident 9. Relative links in tracked Markdown. Flip once the one broken
+# link (docs/dev-runs/2026-11-25-claim-chain-repair.md -> the S2 coverage
+# report, not yet on develop) resolves.
+docs_links: warning
+
+# Incident 7. Passes today, so it is an error from the start.
+engine_drift: error
+
+# Incident 11. A tracked compile output (flattened manuscript, clew_rendered,
+# latexdiff output, template inputs) names a build-host path. Fixed at the
+# producer (scitex-writer 2.46.1) and recompiled, so it is an error from the
+# start.
+local_paths: error

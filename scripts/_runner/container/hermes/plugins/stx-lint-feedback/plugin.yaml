@@ -1,0 +1,5 @@
+name: stx-lint-feedback
+version: "1.0"
+description: "Appends SciTeX lint findings (scitex-dev linter) for changed scripts to the result of the tool call that changed them. Non-blocking; the blocking gates are shell hooks running the same stx_gate.py."
+provides_hooks:
+  - transform_tool_result

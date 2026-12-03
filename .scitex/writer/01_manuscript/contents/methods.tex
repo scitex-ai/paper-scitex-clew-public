@@ -1,0 +1,141 @@
+%% -*- coding: utf-8 -*-
+%% File: methods.tex
+%%
+%% Section-to-file map (2026-11-25 rewrite; base.tex is engine-vendored and
+%% inputs introduction -> methods -> results -> discussion in that order):
+%%   introduction.tex  section 1  Introduction
+%%   methods.tex       sections 2-4  Clew in one example, Design, Evaluation protocol
+%%   results.tex       section 5  Results (E1-E5, no-harm check)
+%%   discussion.tex    section 6  Discussion, then the Methods end matter
+%% Outline and one message per section: docs/manuscript-revision-plan.md 2.3.
+%% No number in this file is typed: sections 2-4 state no results.
+
+\section{Clew in one example}
+\label{sec:example}
+
+We illustrate Clew with one number reported in this paper. Section~\ref{sec:e3} reports the number of claims, among those reached by a planted fault, that Clew reported in the correct state. That number is registered as the claim \texttt{e3\_reached\_correct}, and we use it as a running example.
+
+\noindent\textbf{What was recorded.} The number was produced by a short analysis script. The script read the archived per-claim summary of the planted-fault experiment and wrote two files: a table with one row per fault class, and a summary of the counts that the text reports. It ran as a \emph{session}, that is, a script whose entry point carries the \texttt{@stx.session} decorator. While a session runs, every file that it reads or writes is recorded together with a SHA-256 hash of the file's content. The script contained no explicit recording call. The record of this run is a \emph{triplet}: its input files, the program that ran (the script, together with the project code it imported), and its output files.
+
+\noindent\textbf{What the claim adds.} Registering the number as a claim adds to the record the file that holds the number, the hash of that file, and the value as stated in the text. A claim can also name where the value sits inside the file, for example a row and a column of the table; verification then re-reads the value there (Section~\ref{sec:design_claims}).
+
+\noindent\textbf{Three questions and three operations.} A reader who wishes to check the number may ask where it originated, whether it is still the value that was computed, and whether it can be recomputed. Clew answers each question with one command.
+\begin{enumerate}
+\item \emph{Origin.} \texttt{clew slice e3\_reached\_correct} returns the \emph{slice} of the claim: only the runs and files that lie on a path from the claim back to its sources. All other material in the project is omitted.
+\item \emph{Integrity.} \texttt{clew verify} re-hashes every file in the slice, re-reads the value at the registered location, compares it with the value in the text, and reports one outcome for the claim.
+\item \emph{Recomputation.} \texttt{clew rerun} re-executes only the runs of the slice in a sandbox and compares their outputs with the recorded hashes.
+\end{enumerate}
+Fig.~\ref{fig:running_example} shows the slice of \texttt{e3\_reached\_correct} next to the material it replaces. At level~1 the slice holds \vclaim{slice_example_runs_l1} run and \vclaim{slice_example_files_l1} files: the table the number was read from, \vclaim{slice_example_config_l1} configuration files, \vclaim{slice_example_code_l1} project modules that the script imported, and \vclaim{slice_example_external_l1} archived input files from outside the project, which the slice identifies by their hashes but cannot include. Together these files take \vclaim{slice_example_mb_l1}~MB. The archived run directory of the planted-fault experiment, which a reader would otherwise have to search, holds \vclaim{slice_example_raw_files} files and \vclaim{slice_example_raw_mb}~MB. At level~0 the slice adds back the run's other output, a summary file that does not lead to the claim (\vclaim{slice_example_runs_l0} run, \vclaim{slice_example_files_l0} files). The claim is registered with the row and the columns of the table that hold its numbers, so \texttt{clew verify} re-reads them there. Box~1 lists the commands with which a reader can repeat the check on this paper.
+
+\begin{tcolorbox}[breakable, colback=white, colframe=black!60, boxrule=0.4pt, arc=0pt, left=4pt, right=4pt, top=3pt, bottom=3pt, title={\textbf{Box 1. Verifying the claims of this paper}}, coltitle=black, colbacktitle=black!8]
+\small
+The commands are run from the root of the repository, with access to the paper's record store. Each command prints its outcome by name, so no exit code needs to be inspected. Because the record belongs to one copy of the repository and names files by absolute path, a freshly cloned copy first requires \texttt{make paper-evidence}, which re-runs the scripts that produce the paper's evidence from the archived development runs (no experiment is repeated) and registers the claims.
+\begin{description}
+\item[\texttt{clew slice e3\_reached\_correct}] prints the level-1 slice: the recorded run of \texttt{scripts/paper/summarise\_e3\_claims.py}, each of its input files, the kept output \texttt{e3\_claim\_states.csv}, the dropped output, and the archived inputs under \texttt{REQUIRED BUT NOT BUNDLED} with their hashes.
+\item[\texttt{clew slice e3\_reached\_correct -{}-compare}] prints the runs, files, nodes and edges of the slice at levels 0, 1 and 2 (Fig.~\ref{fig:running_example}B).
+\item[\texttt{clew verify -{}-strict -{}-json}] reports one outcome per claim, and every claim of the paper reads \texttt{OK} (\texttt{make verify-paper} runs the same check and prints the count of each outcome). For \texttt{e3\_reached\_correct} this means that the table is unchanged, the run that wrote it is recorded, and both numbers sit at the registered row and columns.
+\item[Tamper with one cell] \texttt{sed -i \textquotesingle s/\textasciicircum all fault classes/all fault class/\textquotesingle} \texttt{data/paper\_e3\_faults/e3\_claim\_states.csv} renames the row that holds the value. \texttt{clew verify -{}-strict -{}-json} then reports \texttt{HASH\_MISMATCH} for \texttt{e3\_reached\_correct}.
+\item[Restore] \texttt{git checkout -{}- data/paper\_e3\_faults/e3\_claim\_states.csv}, then \texttt{clew verify -{}-strict -{}-json} reports \texttt{OK} for the claim again.
+\item[Without the store] \texttt{clew bundle verify} \texttt{.scitex/\allowbreak clew/\allowbreak evidence-bundle.json} checks the evidence bundle that ships with the repository (written by \texttt{clew bundle export}) against the checkout: its schema, its signature if it has one, and the hash of every input, output and script that its runs recorded. It reports \texttt{OK}. The bundle of this version is not signed.
+\end{description}
+\end{tcolorbox}
+
+\noindent\textbf{What the slice does not establish.} The slice shows that this number was read from this table, that this script wrote the table from these inputs, and that none of these files has changed since. It does not show that the planted-fault experiment was well designed, or that the script summarises it correctly. This boundary, provenance and not correctness, applies to every claim in this paper.
+
+\section{Design}
+\label{sec:design}
+
+Clew rests on one division of labour. Recording is automatic and continuous: the SciTeX tools record each step as it runs. Slicing and verification run only on request, for one claim at a time, when a reader wishes to check that claim. The forward path from a question to a result may therefore be exploratory, for example when an AI agent writes the analysis, while the backward path from a result to its sources is checked deterministically.
+
+\subsection{Recording triplets through the SciTeX tools}
+\label{sec:design_capture}
+
+Recording is a side effect of four mechanisms in the SciTeX tools. Clew provides the record store and the verification logic, and the tools supply the records.
+\begin{itemize}
+\item \textbf{Session boundaries.} \texttt{@stx.session} opens a run when a script starts and closes it when the script ends. A run terminated before it closes is recovered from a per-run journal.
+\item \textbf{Explicit input and output.} \texttt{stx.io.load} and \texttt{stx.io.save} record each file that they read or write. FigRecipe and \texttt{stx.io.save} can also declare which inputs an output was derived from.
+\item \textbf{Any other file access.} A Python audit hook on the built-in \texttt{open} function records files that any library reads or writes inside the project, for example through \texttt{pandas.read\_csv}. Project modules that the script imports are recorded as code inputs.
+\item \textbf{Files outside the project.} A file read from outside the project directory, for example a shared dataset, is recorded as an \emph{external input}, with its path and hash. Because a slice cannot include such a file, Clew lists it as required but not bundled.
+\end{itemize}
+An input of a run is linked to the run that wrote it when the two recorded hashes are identical. The resulting chain of runs and files upstream of a file is its \emph{lineage}. Two kinds of access are not observed: files opened by compiled code that bypasses Python's \texttt{open}, and files touched by subprocesses that are spawned rather than forked.
+
+\subsection{Slices, computed on request}
+\label{sec:design_slice}
+
+A slice is computed from the record only when \texttt{clew slice} is called; neither registering nor verifying a claim stores a slice. Slices are defined at three levels:
+\begin{itemize}
+\item \textbf{Level 0, run closure:} every run upstream of the claim, with all of its inputs and outputs.
+\item \textbf{Level 1, path-pruned:} only the runs and files on a path that ends at the claim. Outputs of a retained run that do not lead to the claim are dropped, together with the runs that consume them. Because Clew cannot observe the internals of a run, every input of a retained run is kept.
+\item \textbf{Level 2, declared inputs:} as level 1, but an output pulls in only the inputs it was declared to derive from. A run with no declarations falls back to level 1, so without declarations level 2 equals level 1.
+\end{itemize}
+Claim verification always uses the level-1 slice, so a change to an unrelated output of the same run does not affect the claim.
+
+\subsection{Claims and the value-versus-source check}
+\label{sec:design_claims}
+
+A matching hash shows that a file is unchanged. It does not show that the number in the manuscript equals the number in the file. A claim therefore records the location of its value: a JSON pointer, or a row and a column of a table. Verification re-reads the value at that location and compares it with the registered value, within a tolerance that is either declared or implied by the precision of the written value. The text must state the registered value. In this paper, every number that the study produced is rendered into the text at compile time from the registered claims (\texttt{\textbackslash vclaim\{id\}}) rather than typed by hand, and an automated check fails when the text cites a claim that is not registered.
+
+\subsection{Outcomes}
+\label{sec:design_outcomes}
+
+\texttt{clew verify} reports one outcome per claim. Table~\ref{tab:outcomes} defines the outcomes used in this paper. \texttt{NO\_LINEAGE} and \texttt{VALUE\_UNCHECKED} are warnings by default and errors under \texttt{clew verify -{}-strict}; every other outcome except \texttt{OK} fails the check. A claim in any failing or warning state is \emph{not supported} and is never reported as supported.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Claim outcomes reported by \texttt{clew verify}.} Only \texttt{OK} denotes a supported claim. ``Warning'' outcomes become errors under \texttt{-{}-strict}.}
+\label{tab:outcomes}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Outcome} & \textbf{Meaning} & \textbf{Default level} \\
+\midrule
+\texttt{OK} & The source is unchanged, its lineage holds, and the value matches (supported). & pass \\
+\texttt{HASH\_MISMATCH} & The claim's source file changed after registration. & error \\
+\texttt{SOURCE\_MISSING} & The claim's source file is absent. & error \\
+\texttt{STALE\_LINEAGE} & The source is unchanged, but an upstream input, script or imported module changed, or a run in the lineage failed. & error \\
+\texttt{EXTERNAL\_MISSING} & The lineage reads a file from outside the project that is absent on this machine. & error \\
+\texttt{VALUE\_MISMATCH} & The value at the registered location, or the value stated in the text, disagrees with the registered value. & error \\
+\texttt{NO\_LINEAGE} & The source has no recorded producing run, as for a hand-written file. & warning \\
+\texttt{VALUE\_UNCHECKED} & The claim has no registered location, and a search of the source did not find the value at exactly one place. & warning \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Terms used in this paper}
+\label{sec:glossary}
+
+\begin{description}
+\item[Claim] a number in the manuscript, registered with the file it was read from and the location of the value in that file.
+\item[Run] one execution of a program, recorded automatically.
+\item[Triplet] the record of one run: input files $\rightarrow$ program $\rightarrow$ output files, each file identified by the hash of its content.
+\item[Lineage] the chain of runs and files recorded upstream of a file.
+\item[Slice] the minimal DAG of runs and files in the record that connects a claim to its sources, computed on request at level 0, 1 or 2 (Section~\ref{sec:design_slice}).
+\item[Verify] re-hashing the files of the slice and re-reading the claimed value; the result is one outcome (Section~\ref{sec:design_outcomes}).
+\item[Provenance] the property that a number came from this code and these data, unchanged. \emph{Correctness}, that the analysis is right, is not claimed.
+\item[Planted fault] a deliberate change of a known class, made to a copy of a finished project.
+\item[Development value] a value measured while the tools were still under revision (Section~\ref{sec:protocol}); every value in Section~\ref{sec:results} is one.
+\end{description}
+
+\section{Evaluation protocol}
+\label{sec:protocol}
+
+\noindent\textbf{Five experiments.} We address five research questions, one experiment each (summarised in Table~\ref{tab:experiments}).
+\begin{description}
+\item[E1, capture.] Whether the inputs and outputs of each run are recorded without explicit recording calls. Clew's record is compared, per script, with an independent system-call trace of the same run (\texttt{strace}), and scored as recall and precision.
+\item[E2, slices.] Whether a claim's slice is sufficient and minimal. A slice is sufficient when re-executing only the slice reproduces the claim, and minimal when removing any single node of the slice breaks the reproduction. We also report the size of the slice relative to the project material. Size is the per-claim median, at level~1, of the number of the slice's files as a fraction of the project files a reviewer would open: the code, configurations, outputs and documents, excluding session run directories and input data. This comparison set is the same for every claim of a project, rather than the files needed to check that particular claim. Size has no threshold; byte ratios are reported alongside it. Confidence intervals for the minimality fraction and the size medians are percentile bootstrap intervals with claims as the resampling unit (\vclaim{e2_ci_n_resamples} resamples, fixed seed); for minimality, each claim's counts of necessary and tested nodes are resampled together. Claims from the same run or project are not independent, so these intervals are likely too narrow.
+\item[E3, faults.] Whether the trace remains faithful when a fault is present. Faults of known classes are planted into copies of finished projects, and we check that every claim that a fault reaches is reported in a not-supported state and that every claim it does not reach keeps its state.
+\item[E4, readability.] Whether the slice helps a reviewer to locate a fault, compared with the raw logs and files (results pending; Section~\ref{sec:e4}).
+\item[E5, cost.] The cost of recording and verification. Recording cost is reported as a fixed cost per run plus a cost per recorded input, and verification cost as the time per claim in relation to the size of its slice.
+\end{description}
+
+\noindent\textbf{Material.} The projects are analyses written by an AI agent. The agent was given published computational capsules (the code and data of a published study, packaged together with questions about its results) and asked to answer the questions again, in a sandboxed container, under two conditions (arms): a plain arm, without SciTeX, and a SciTeX arm, with the SciTeX tools together with a brief project instruction requesting their use. Two further arms, a placebo arm with a project instruction of matched length and a SciTeX arm without Clew, are specified for the confirmatory study but were not run during development. E1--E3 and E5 use the projects of the SciTeX arm, replayed on the versions of the tools current at the time of writing, together with small synthetic probe projects, each of which exercises one recording path.
+
+\noindent\textbf{Manipulation check.} A comparison between arms is uninformative unless the agent in the treated arm actually used the tools. For every run in both arms, we therefore checked whether the agent wrote session-based code that saved its outputs through \texttt{stx.io} and was recorded.
+
+\noindent\textbf{No-harm check.} Answer accuracy on the capsules' questions is not the quantity that Clew is designed to improve. We report it per arm only to check that the tools do not reduce accuracy, and we do not interpret it further.
+
+\noindent\textbf{Development, then a time-split test.} We improved the SciTeX packages and conducted these experiments concurrently, because the experiments are the means by which failures are identified. Every fix was required to be general and was tested within its own package, without the benchmark material. Every value in Section~\ref{sec:results} is therefore a \emph{development} value, measured on material that may have influenced the fixes. The confirmatory test will be a time split: at a freeze date, every package version, rule, instrument, metric and threshold will be released and fixed, and the test will then use only projects and capsules published after that date. The claim identifiers will remain unchanged; only their values will be updated. The targets stated next to the development values were set before the runs but have not yet been frozen; the primary E2 size measure has none and is reported descriptively.
+
+\noindent\textbf{Post-freeze material.} Every public benchmark that we considered was released before the freeze, so none of them can itself serve as post-freeze material; benchmark tasks may also have influenced both the fixes and the agents' training data. The test set will therefore be enumerated, before any run, from units first made public after the freeze date: capsules built with the construction method of CORE-Bench~\citep{Siegel2024_CoreBench} from studies published after that date, items that benchmarks with dated releases add after it, published papers with replication packages, and research projects started after it. Units that are missing or fail will be counted rather than dropped. The faults of E3 are planted mechanically. Reproducibility failures documented in published reproduction reports, as collected by REPRO-Bench~\citep{Hu2025_REPROBench} and PaperRepro~\citep{Zhang2026_PaperRepro}, provide natural faults with independently established ground truth, and they can complement the planted faults.
+
+%%%% EOF

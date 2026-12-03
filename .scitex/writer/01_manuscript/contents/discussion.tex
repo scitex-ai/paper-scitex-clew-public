@@ -1,0 +1,76 @@
+%% -*- coding: utf-8 -*-
+%% File: discussion.tex
+%% Section 6 (Discussion), then the Methods end matter. See methods.tex for
+%% the section-to-file map.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\noindent\textbf{What a slice establishes.} When a claim's slice verifies, three facts hold: the number in the text is the number at the registered place in its source file, that file was written by the recorded run, and nothing upstream in the slice has changed since. In the development runs, the record covered most of the files that the scripts read and wrote (Section~\ref{sec:e1}), the slice of every replayable claim sufficed to reproduce it (Section~\ref{sec:e2}), and every scored claim that a planted fault reached was reported as not supported (Section~\ref{sec:e3}). These results suggest that claim-level provenance can be obtained without explicit recording calls, but they were obtained on development material and remain to be confirmed by the time-split test. A verified slice does not establish that the analysis is correct, that the data were genuine before they were first hashed, or that no fault preserving every hash is present.
+
+\noindent\textbf{Limitations.} Several limitations follow from the design and from the material.
+\begin{itemize}
+\item \emph{Inside a run.} Clew cannot observe which input of a run produced which output. Without declarations, every input of a retained run remains in the slice, which accounts for the unnecessary slice nodes in E2; level-2 slices require tools that declare, for each output, the inputs from which it was derived.
+\item \emph{Reads by the tools.} Reads that the SciTeX tools make for their own purposes, such as a verification step re-reading its inputs, appear in the system-call trace and count as misses in E1.
+\item \emph{Blind spots.} Files opened by compiled code that bypasses Python's \texttt{open}, and files touched by spawned subprocesses, are not recorded. Inputs from outside the project are hashed but cannot be included in a slice.
+\item \emph{Size and cost.} A slice is small in files but not in bytes, because a claim's own input data dominate its size; the file-based measure was defined, and adopted without a threshold, only after the bytes target was missed. For short sessions, the fixed cost per run dominates, and a percentage overhead then reflects session length.
+\item \emph{Reviewers.} The AI-agent reviewers planned for E4 use the same language model as the agent that wrote the projects, so a bias shared through that model is not controlled.
+\item \emph{Material.} Every value is a development value, obtained from runs conducted while the tools were under revision, on projects written by a single AI agent. The time-split test on post-freeze material has not yet been performed, E4 has no results, and the implementation currently supports Python only.
+\item \emph{Threat model.} Clew is designed to detect unintentional error and drift. It does not detect deliberate fabrication that occurs before data are first hashed, or a fault that preserves every hash.
+\end{itemize}
+
+\noindent\textbf{The manuscript as a graph of checkable claims.} In this paper, every number produced by the study is a claim with a producing script, an evidence file and a slice. Confidence can then be assessed claim by claim rather than for the document as a whole: a reader can check one number without relying on the rest, and a number that is not registered can be identified as such. We offer this as a proposal for the unit of accountability in a scientific paper, implemented here for one paper and evaluated on development material; whether the approach holds on post-freeze material will be determined by the time-split test.
+
+\subsection{Relation to prior work}
+\label{sec:prior_work}
+
+Table~\ref{tab:related} contrasts Clew with representative provenance and timestamping approaches along three dimensions: the primary unit that each approach records, how its records are created, and whether tracing a manuscript claim back to its sources is a native operation.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Qualitative comparison with related provenance approaches.} The entries describe the primary design focus of each approach as discussed in the text; they are not a benchmark, and several approaches can be extended or combined to cover more.}
+\label{tab:related}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Approach} & \textbf{Primary recorded unit} & \textbf{How records are created} & \textbf{Claim-to-source trace} \\
+\midrule
+PROV~\citep{Moreau2013_PROV} & Provenance description of entities, activities and agents & Written by the producing system or the author & Not a native operation \\
+RO-Crate~\citep{Soiland-Reyes2022_ROCrate} & Packaged research object with metadata & Assembled by the author or a packaging tool & Not a native operation \\
+DVC & Versioned files and pipeline stages at repository granularity & Explicit tracking by the author & Not a native operation \\
+bloxberg~\citep{Wittek2020_bloxberg} & Timestamped hash of a registered artifact & Separate registration step & Not a native operation \\
+Clew (this work) & Manuscript claim with its source file and value location & Side effect of existing analysis tools & Native (\texttt{clew slice}, \texttt{clew verify}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Provenance tooling.} Established provenance standards and data-version tools --- PROV~\citep{Moreau2013_PROV}, RO-Crate~\citep{Soiland-Reyes2022_ROCrate}, and DVC --- document what a researcher claims to have done, or version files at repository granularity. Clew is complementary and narrower in scope: it does not replace these standards, but ties each \emph{manuscript claim} to the specific recorded steps that produced it, so that tracing a claim back to its source data is a native operation.
+
+\noindent\textbf{Blockchain timestamping.} Blockchain-based systems for cryptographic proof of computational results~\citep{Wittek2020_bloxberg, Wittek2021_ROCL, Dai2018_TrialChain} require explicit registration of artifacts as a step outside the research workflow. Clew records as a side effect of calls to the SciTeX analysis tools and therefore requires no separate registration step.
+
+\noindent\textbf{AI reproducibility benchmarks.} CORE-Bench~\citep{Siegel2024_CoreBench} and PaperBench~\citep{Starace2025_PaperBench} measure how well autonomous agents can reproduce published computational results; both report that the best agents evaluated reproduced only a minority of the results. ScienceAgentBench~\citep{Chen2025_ScienceAgentBench} asks agents to write programs for data-driven discovery tasks taken from peer-reviewed publications. More recent benchmarks broaden the domains and the grading. AutoMat~\citep{Huang2026_AutoMat} tests the reproduction of individual claims in computational materials science. PaperBenchX~\citep{Wu2026_PaperBenchX} replays every submission from scratch and scores only the evidence it regenerates. FrontierChallenge~\citep{Su2026_FrontierChallenge} evaluates end-to-end scientific workflows and reports that agents frequently claimed completion on runs that had failed. AgentActionBench~\citep{Hong2026_AgentActionBench} records the agent's actions during reproduction and scores these traces against paper-specific rubrics. REPRO-Bench~\citep{Hu2025_REPROBench} asks agents to judge whether a published social-science result can be reproduced from its replication package. These benchmarks quantify how difficult reproduction remains, and they score either the outcome of an agent's work or its process against a rubric. None of them measures whether the input $\rightarrow$ program $\rightarrow$ output record of an analysis is captured completely, or whether a manuscript claim can be traced back to the computation that produced it. Clew addresses a complementary aspect of the same problem: rather than improving the agent, it supplies the record and the claim slices that make claim-level checking tractable.
+
+\noindent\textbf{DAG-based academic frameworks.} Recent work has articulated directed acyclic graphs of research artifacts as a unit of accountability~\citep{Balan2025_DAG, AIBOM2026, DeScAI2025}. These proposals converge on a data model similar to that of Clew but, to our knowledge, have largely remained at the architectural level. Clew contributes an implementation that applies to Python scripts written with the SciTeX tools.
+
+\noindent\textbf{Conclusion.} Recording input $\rightarrow$ program $\rightarrow$ output triplets as a side effect of the SciTeX analysis tools, and slicing the record on request into the minimal DAG behind each claim, makes individual manuscript numbers checkable without requiring the reader to inspect the whole project. In development runs, slices were sufficient to reproduce every replayable claim, and every scored claim that a planted fault reached was reported as not supported; slices were not small in bytes, and recording overhead was dominated by a fixed per-session cost. Clew establishes provenance, not correctness, and the confirmatory time-split test remains to be performed.
+
+\section{Methods}
+\label{sec:methods}
+
+All values in this section and in Section~\ref{sec:results} are development values; the post-freeze runs will use the same instruments.
+
+\noindent\textbf{Runner and material.} The agent worked in a sandboxed container with a pinned image, a network allowlist (the model endpoint and the Python package index) and a private record store; because the agent executed commands without human approval, it was never run directly on the host machine. Benchmark names, capsule identifiers and text resembling answers were removed from the material given to the agent, and an automated check scanned this material for such terms. The projects of the SciTeX arm were subsequently replayed from their recorded inputs on the versions of the tools current at the time of writing, so that E1--E3 measure the current tools on the same analyses. Each synthetic probe project exercised one recording path (for example, a notebook, a run terminated before completion, or an input outside the project).
+
+\noindent\textbf{E1 instrument.} Each replayed run was traced with \texttt{strace}, which records the files that the run's processes open, read and write, independently of Clew. A file counted as an input or output of a script when the trace attributed it to that script; Clew's record of the same run was then scored against the trace, per script, as recall (the fraction of traced files that Clew recorded) and precision (the fraction of recorded files that the trace observed).
+
+\noindent\textbf{E2 instrument.} For each claim and slice level, the slice was obtained with \texttt{clew slice -{}-json}. Sufficiency: only the slice's runs were re-executed, in a sandbox, from the slice's files, and the claim's source had to be reproduced. Minimality: each node of the slice was removed in turn and the re-execution repeated; a node was necessary when its removal broke the reproduction. Files that the slice's own runs produce were re-produced rather than removed, and nodes beyond a per-claim limit on the number of ablations were listed but not ablated. Size: the files and bytes of the slice were compared with four views of the project (all files; without session run directories; without input data; without both).
+
+\noindent\textbf{E3 instrument.} Each fault was planted into its own copy of a finished, verified project, selected at random for each class with a fixed seed (\vclaim{e3_seed}). The copy was verified with \texttt{clew verify}, and every registered claim of the copy was scored: a claim that the fault reached had to end in a not-supported state, and a claim that it did not reach had to keep the state it had in the unmodified project. The controls were unmodified copies and copies whose file modification times were changed without changing their content.
+
+\noindent\textbf{E4 instrument.} Each reviewer will be given one faulted or control project per item, either as Clew's evidence report, accessed through dedicated review tools, or as the raw project files. The reviewer will be asked which claims, if any, the project's fault affects, and accuracy, time and false alarms will be scored against the planted fault. The protocol, the number of items and the thresholds will be fixed at the freeze; no result is reported here.
+
+\noindent\textbf{E5 instrument.} The same workloads were run \vclaim{e5_n_repeats} times each with recording switched on and switched off (\texttt{SCITEX\_CLEW\_CAPTURE=0}), each condition after an untimed warm-up run. The fixed cost per run was the difference in wall time per session; the cost per input was the slope of that difference against the number of recorded inputs, with a stratified bootstrap interval. Verification time was measured per claim with \texttt{clew verify -{}-strict}.
+
+\noindent\textbf{Software.} The archived runs record the versions of the packages that they used, and the scripts that produce this paper's claims record their package versions in each evidence file.
+
+%%%% EOF

@@ -1,0 +1,495 @@
+{
+  "version": "1.0",
+  "claims": {
+    "n_format_exts": {
+      "type": "value",
+      "value": "56",
+      "context": "[exp_package_stats] Total unique format extensions in scitex-io",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": true
+    },
+    "n_both_formats": {
+      "type": "value",
+      "value": "27",
+      "context": "[exp_package_stats] Format extensions supporting both load and save",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": true
+    },
+    "n_save_formats": {
+      "type": "value",
+      "value": "36",
+      "context": "[exp_package_stats] Format extensions with a registered saver",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": false
+    },
+    "n_load_formats": {
+      "type": "value",
+      "value": "47",
+      "context": "[exp_package_stats] Format extensions with a registered loader",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": false
+    },
+    "n_linter_rules": {
+      "type": "value",
+      "value": "47",
+      "context": "[exp_package_stats] AST rules in scitex-linter",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": true
+    },
+    "n_linter_categories": {
+      "type": "value",
+      "value": "7",
+      "context": "[exp_package_stats] Rule categories in scitex-linter",
+      "session_id": "2026Y-04M-18D-02h57m11s_6qto",
+      "output_file": "data/exp_package_stats/summary.json",
+      "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+      "test": "exp_package_stats",
+      "whitelist": true
+    },
+    "n_roundtrip_pass": {
+      "type": "value",
+      "value": "19",
+      "context": "[exp_round_trip_io] Extensions passing strict round-trip (19/27)",
+      "session_id": "2026Y-04M-18D-03h03m44s_GMMT",
+      "output_file": "data/exp_round_trip_io/summary.json",
+      "output_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+      "test": "exp_round_trip_io",
+      "whitelist": false
+    },
+    "n_roundtrip_total": {
+      "type": "value",
+      "value": "27",
+      "context": "[exp_round_trip_io] Total both-load+save extensions tested",
+      "session_id": "2026Y-04M-18D-03h03m44s_GMMT",
+      "output_file": "data/exp_round_trip_io/summary.json",
+      "output_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+      "test": "exp_round_trip_io",
+      "whitelist": false
+    },
+    "n_session_patterns": {
+      "type": "value",
+      "value": "6",
+      "context": "[exp_session_patterns] Session decorator usage patterns tested",
+      "session_id": "2026Y-04M-18D-03h14m25s_cet2",
+      "output_file": "data/exp_session_patterns/summary.json",
+      "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+      "test": "exp_session_patterns",
+      "whitelist": false
+    },
+    "n_session_runs": {
+      "type": "value",
+      "value": "18",
+      "context": "[exp_session_patterns] Total session pattern runs (6×3)",
+      "session_id": "2026Y-04M-18D-03h14m25s_cet2",
+      "output_file": "data/exp_session_patterns/summary.json",
+      "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+      "test": "exp_session_patterns",
+      "whitelist": false
+    },
+    "n_session_structure_ok": {
+      "type": "value",
+      "value": "18",
+      "context": "[exp_session_patterns] Runs with expected directory structure",
+      "session_id": "2026Y-04M-18D-03h14m25s_cet2",
+      "output_file": "data/exp_session_patterns/summary.json",
+      "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+      "test": "exp_session_patterns",
+      "whitelist": false
+    },
+    "tamper_total_trials": {
+      "type": "value",
+      "value": "35",
+      "context": "[exp_02_tamper_detection] Total tamper detection trials",
+      "session_id": null,
+      "output_file": "data/exp_02_tamper_detection/summary.json",
+      "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+      "test": "exp_02_tamper_detection",
+      "whitelist": true
+    },
+    "tamper_accuracy": {
+      "type": "statistic",
+      "value": "1.00",
+      "context": "[exp_02_tamper_detection] Tamper classification accuracy (30 TP + 5 TN out of 35)",
+      "session_id": null,
+      "output_file": "data/exp_02_tamper_detection/summary.json",
+      "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+      "test": "exp_02_tamper_detection",
+      "whitelist": true
+    },
+    "n_tamper_types": {
+      "type": "value",
+      "value": "7",
+      "context": "[exp_02_tamper_detection] Tamper categories tested",
+      "session_id": null,
+      "output_file": "data/exp_02_tamper_detection/summary.json",
+      "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+      "test": "exp_02_tamper_detection",
+      "whitelist": false
+    },
+    "figrecipe_n_styles": {
+      "type": "value",
+      "value": "3",
+      "context": "[exp_06_figrecipe_separation] Distinct style renderings of the same data",
+      "session_id": null,
+      "output_file": "scripts/exp_06_figrecipe_separation_out/data/exp_06_figrecipe_separation/summary.json",
+      "output_hash": "bbc0b763f230b275748291737b5a0fb1e8a80c0da267668ea299415554de7e5d",
+      "test": "exp_06_figrecipe_separation",
+      "whitelist": true
+    },
+    "grouper_n_files": {
+      "type": "value",
+      "value": "60",
+      "context": "[exp_07_grouper_dedup] Per-patient files before grouping",
+      "session_id": "2026Y-04M-18D-03h08m33s_G2zC",
+      "output_file": "data/exp_07_grouper_dedup/summary.json",
+      "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+      "test": "exp_07_grouper_dedup",
+      "whitelist": true
+    },
+    "grouper_n_nodes": {
+      "type": "value",
+      "value": "3",
+      "context": "[exp_07_grouper_dedup] DAG nodes after pattern grouping",
+      "session_id": "2026Y-04M-18D-03h08m33s_G2zC",
+      "output_file": "data/exp_07_grouper_dedup/summary.json",
+      "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+      "test": "exp_07_grouper_dedup",
+      "whitelist": true
+    },
+    "grouper_compression": {
+      "type": "statistic",
+      "value": "20.0",
+      "context": "[exp_07_grouper_dedup] Compression ratio for pattern-grouped DAG",
+      "session_id": "2026Y-04M-18D-03h08m33s_G2zC",
+      "output_file": "data/exp_07_grouper_dedup/summary.json",
+      "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+      "test": "exp_07_grouper_dedup",
+      "whitelist": true
+    },
+    "n_mcp_tools": {
+      "type": "value",
+      "value": "311",
+      "context": "[exp_08_mcp_coverage] Total MCP tools across scitex ecosystem",
+      "session_id": null,
+      "output_file": "data/exp_08_mcp_coverage/summary.json",
+      "output_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+      "test": "exp_08_mcp_coverage",
+      "whitelist": true
+    },
+    "n_workflow_stages": {
+      "type": "value",
+      "value": "N/A",
+      "context": "[exp_08_mcp_coverage] Research workflow stages covered",
+      "session_id": null,
+      "output_file": "data/exp_08_mcp_coverage/summary.json",
+      "output_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+      "test": "exp_08_mcp_coverage",
+      "whitelist": true
+    },
+    "n_verification_levels": {
+      "type": "value",
+      "value": "3",
+      "context": "[exp_09_clew_levels] Clew verification levels (L1 cache, L2 sandbox, L3 registry)",
+      "session_id": null,
+      "output_file": "data/exp_09_clew_levels/summary.json",
+      "output_hash": "6b9477f136b2e4d5dc07fb4e93240322bf1d14bcc948d9ffcf39a4bf1cdbd8d6",
+      "test": "exp_09_clew_levels",
+      "whitelist": true
+    },
+    "refs_total": {
+      "type": "value",
+      "value": "225",
+      "context": "[exp_scholar_citations] Total \\citep{} entries in bibliography",
+      "session_id": null,
+      "output_file": "data/exp_scholar_citations/summary.json",
+      "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+      "test": "exp_scholar_citations",
+      "whitelist": true
+    },
+    "refs_verified": {
+      "type": "value",
+      "value": "170",
+      "context": "[exp_scholar_citations] References resolved in CrossRef-local with no bib-vs-canonical disagreement",
+      "session_id": null,
+      "output_file": "data/exp_scholar_citations/summary.json",
+      "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+      "test": "exp_scholar_citations",
+      "whitelist": true
+    },
+    "refs_unverifiable": {
+      "type": "value",
+      "value": "55",
+      "context": "[exp_scholar_citations] References not in CrossRef-local (preprints, editorials, chapters) — absence ≠ fabrication",
+      "session_id": null,
+      "output_file": "data/exp_scholar_citations/summary.json",
+      "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+      "test": "exp_scholar_citations",
+      "whitelist": true
+    },
+    "refs_contradicted": {
+      "type": "value",
+      "value": "0",
+      "context": "[exp_scholar_citations] References with bib entry actively disagreeing with canonical record",
+      "session_id": null,
+      "output_file": "data/exp_scholar_citations/summary.json",
+      "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+      "test": "exp_scholar_citations",
+      "whitelist": true
+    },
+    "crossref_n_records": {
+      "type": "value",
+      "value": "167M",
+      "context": "[exp_scholar_citations] Size of CrossRef-local snapshot",
+      "session_id": null,
+      "output_file": "data/exp_scholar_citations/summary.json",
+      "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+      "test": "exp_scholar_citations",
+      "whitelist": true
+    },
+    "bix6_q1_answer": {
+      "type": "value",
+      "value": "chronic round 2",
+      "context": "[bix-06] bix-06-q1 re-execution answer (ref='chronic round 2', match=True)",
+      "session_id": "2026Y-05M-03D-08h50m11s_1DcE-main",
+      "output_file": "data/cohort_b_bixbench/bix-06/summary.json",
+      "output_hash": "f5a79f20d347cba854c7cf2b8fb6758c546b5a80f771918b042088dab4017715",
+      "test": "cohort_b/bix-06",
+      "whitelist": false
+    },
+    "bix6_q5_answer": {
+      "type": "value",
+      "value": "25%",
+      "context": "[bix-06] bix-06-q5 re-execution answer (ref='25%', match=True)",
+      "session_id": "2026Y-05M-03D-08h50m11s_1DcE-main",
+      "output_file": "data/cohort_b_bixbench/bix-06/summary.json",
+      "output_hash": "f5a79f20d347cba854c7cf2b8fb6758c546b5a80f771918b042088dab4017715",
+      "test": "cohort_b/bix-06",
+      "whitelist": false
+    },
+    "corebench_n_capsules": {
+      "type": "value",
+      "value": "90",
+      "context": "[cohort_a_lint_full] CORE-Bench capsules scanned with scitex-linter on a Spartan compute node",
+      "session_id": null,
+      "output_file": "data/cohort_a_lint_full/summary.json",
+      "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+      "test": "cohort_a_lint_full",
+      "whitelist": false
+    },
+    "corebench_total_violations": {
+      "type": "value",
+      "value": "2899",
+      "context": "[cohort_a_lint_full] Total scitex-linter violations across 90 capsules",
+      "session_id": null,
+      "output_file": "data/cohort_a_lint_full/summary.json",
+      "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+      "test": "cohort_a_lint_full",
+      "whitelist": false
+    },
+    "corebench_mean_violations": {
+      "type": "statistic",
+      "value": "32.2",
+      "context": "[cohort_a_lint_full] Mean violations per CORE-Bench capsule (cohort A)",
+      "session_id": null,
+      "output_file": "data/cohort_a_lint_full/summary.json",
+      "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+      "test": "cohort_a_lint_full",
+      "whitelist": false
+    },
+    "corebench_top_rule_count": {
+      "type": "value",
+      "value": "387",
+      "context": "[cohort_a_lint_full] Count of STX-IO003 violations across cohort A",
+      "session_id": null,
+      "output_file": "data/cohort_a_lint_full/summary.json",
+      "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+      "test": "cohort_a_lint_full",
+      "whitelist": false
+    },
+    "bixbench_n_notebooks": {
+      "type": "value",
+      "value": "49",
+      "context": "[cohort_b_notebook_convert] BixBench Jupyter notebooks processed via scitex.notebook.convert_notebook",
+      "session_id": null,
+      "output_file": "data/cohort_b_notebook_convert/summary.json",
+      "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+      "test": "cohort_b_notebook_convert",
+      "whitelist": false
+    },
+    "bixbench_convert_success": {
+      "type": "value",
+      "value": "49",
+      "context": "[cohort_b_notebook_convert] Notebooks successfully converted to SciTeX Python (49/49)",
+      "session_id": null,
+      "output_file": "data/cohort_b_notebook_convert/summary.json",
+      "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+      "test": "cohort_b_notebook_convert",
+      "whitelist": false
+    },
+    "bixbench_lint_clean_rate": {
+      "type": "statistic",
+      "value": "69%",
+      "context": "[cohort_b_notebook_convert] Fraction of converted BixBench notebooks immediately scitex-linter clean (34/49)",
+      "session_id": null,
+      "output_file": "data/cohort_b_notebook_convert/summary.json",
+      "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+      "test": "cohort_b_notebook_convert",
+      "whitelist": false
+    },
+    "bixbench_residual_violations": {
+      "type": "value",
+      "value": "1006",
+      "context": "[cohort_b_notebook_convert] Residual lint violations across the 15 non-clean converted notebooks",
+      "session_id": null,
+      "output_file": "data/cohort_b_notebook_convert/summary.json",
+      "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+      "test": "cohort_b_notebook_convert",
+      "whitelist": false
+    },
+    "cohort_a_n_size": {
+      "type": "value",
+      "value": "49",
+      "context": "[cohort_scope] Cohort A (CORE-Bench, python-easy) capsule count",
+      "session_id": null,
+      "output_file": "data/cohort_scope/summary.json",
+      "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+      "test": "cohort_scope",
+      "whitelist": false
+    },
+    "cohort_b_n_size": {
+      "type": "value",
+      "value": "16",
+      "context": "[cohort_scope] Cohort B (BixBench, python+jupyter (subset of 54 total problems)) capsule count",
+      "session_id": null,
+      "output_file": "data/cohort_scope/summary.json",
+      "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+      "test": "cohort_scope",
+      "whitelist": false
+    },
+    "cohort_c_n_size": {
+      "type": "value",
+      "value": "99",
+      "context": "[cohort_scope] Cohort C (BioMysteryBench-full, gated open-ended discovery) problem count",
+      "session_id": null,
+      "output_file": "data/cohort_scope/summary.json",
+      "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+      "test": "cohort_scope",
+      "whitelist": false
+    },
+    "cohort_c_dataset_gb": {
+      "type": "value",
+      "value": "159",
+      "context": "[cohort_scope] Cohort C dataset size on disk (GB), staged on Spartan project FS",
+      "session_id": null,
+      "output_file": "data/cohort_scope/summary.json",
+      "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+      "test": "cohort_scope",
+      "whitelist": false
+    },
+    "cohort_a_easy_launched": {
+      "type": "value",
+      "value": "46",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_easy_c_pass": {
+      "type": "value",
+      "value": "45",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_easy_q_pass": {
+      "type": "value",
+      "value": "96",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_easy_q_total": {
+      "type": "value",
+      "value": "97",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_medium_c_attempted": {
+      "type": "value",
+      "value": "23",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_medium_c_pass": {
+      "type": "value",
+      "value": "21",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_medium_q_pass": {
+      "type": "value",
+      "value": "45",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_medium_q_total": {
+      "type": "value",
+      "value": "50",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    },
+    "cohort_a_v0_scored_files": {
+      "type": "value",
+      "value": "78",
+      "context": "[cohort_a_v0_pilot] Cohort A v0 pilot (honor-system masking; rerun queued)",
+      "session_id": null,
+      "output_file": "GITIGNORED/cohort_a_v0_pilot.txt",
+      "output_hash": "honor-system-masking",
+      "test": "cohort_a_v0_pilot",
+      "whitelist": false
+    }
+  }
+}

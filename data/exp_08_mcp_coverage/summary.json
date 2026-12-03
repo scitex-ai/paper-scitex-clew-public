@@ -1,0 +1,65 @@
+{
+  "experiment": "exp_08_mcp_coverage",
+  "total_tools": 311,
+  "n_domains": 23,
+  "n_workflow_stages": 8,
+  "n_stages_covered": 8,
+  "coverage_pct": 100.0,
+  "domain_distribution": {
+    "Visualization": 73,
+    "Cloud Platform": 55,
+    "Manuscript": 40,
+    "Literature": 22,
+    "Citations": 19,
+    "Development": 13,
+    "Introspection": 12,
+    "Statistics": 12,
+    "Provenance (CLEW)": 9,
+    "Data Acquisition": 8,
+    "Data I/O": 7,
+    "Project Management": 6,
+    "Code Quality": 5,
+    "Notification": 5,
+    "Documentation": 4,
+    "UI / Frontend": 4,
+    "Templates": 4,
+    "Networking": 3,
+    "Social Media": 3,
+    "Skills System": 2,
+    "Browser": 2,
+    "Usage Tracking": 2,
+    "Audio": 1
+  },
+  "workflow_stage_distribution": {
+    "Visualization": 73,
+    "Collaboration & Deployment": 66,
+    "Manuscript Preparation": 48,
+    "Literature Review": 41,
+    "Project & Workflow": 30,
+    "Analysis & Computation": 24,
+    "Data Acquisition": 15,
+    "Reproducibility & Provenance": 14
+  },
+  "top_domains": [
+    {
+      "domain": "Visualization",
+      "count": 73
+    },
+    {
+      "domain": "Cloud Platform",
+      "count": 55
+    },
+    {
+      "domain": "Manuscript",
+      "count": 40
+    },
+    {
+      "domain": "Literature",
+      "count": 22
+    },
+    {
+      "domain": "Citations",
+      "count": 19
+    }
+  ]
+}

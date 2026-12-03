@@ -1,0 +1,16 @@
+{
+ "purpose": "inputs opened through a relative dir link, an absolute file link, a symlinked dir by relative path, and a chain",
+ "links": [
+  ["alias", "data"],
+  ["c.yaml", "/work/project/config/c.yaml"],
+  ["sub/config", "../config"],
+  ["a", "b"],
+  ["b", "data"]
+ ],
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"links_include": ["a", "alias", "b", "c.yaml", "sub/config"]}
+ }
+}

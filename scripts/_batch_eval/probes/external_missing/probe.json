@@ -1,0 +1,13 @@
+{
+ "purpose": "the outside-project input is gone at verify time: clew verify --strict must exit 22 (EXTERNAL_MISSING)",
+ "externals": {"/home/agent/shared/table.csv": "external/table.csv"},
+ "steps": [
+  {"argv": ["scripts/run.py"], "cwd": "/work/project"},
+  {"argv": ["-c", "import os; os.remove('/home/agent/shared/table.csv')"], "cwd": "/work/project", "session": false}
+ ],
+ "expect": {
+  "verify_strict_rc": 22,
+  "sufficient": false,
+  "slice": {"required_not_bundled_min": 1}
+ }
+}

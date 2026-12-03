@@ -1,0 +1,62 @@
+{
+ "expected": {
+  "MEAN": 10.167,
+  "N": 49
+ },
+ "rows": [
+  {
+   "agent_wall_s": 251.2,
+   "all_scripts_session": false,
+   "answer": "MEAN=10.167 N=49",
+   "arm": "A0",
+   "claims_registered": 0,
+   "completion": {
+    "reason": "done",
+    "t_done_s": 35.0
+   },
+   "correct": true,
+   "run_id": "r9569461ae998",
+   "token_totals": {
+    "cache_read_tokens": 75317,
+    "cache_write_tokens": 0,
+    "input_tokens": 16644,
+    "output_tokens": 1476,
+    "reasoning_tokens": 768
+   },
+   "undelivered_factors": {},
+   "verify_strict_exit": 20
+  },
+  {
+   "agent_wall_s": 341.1,
+   "all_scripts_session": true,
+   "answer": "MEAN=10.167 N=49",
+   "arm": "A3",
+   "claims_registered": 1,
+   "completion": {
+    "reason": "done",
+    "t_done_s": 95.0
+   },
+   "correct": true,
+   "run_id": "r8db57396a4ab",
+   "token_totals": {
+    "cache_read_tokens": 350284,
+    "cache_write_tokens": 0,
+    "input_tokens": 82357,
+    "output_tokens": 4322,
+    "reasoning_tokens": 2151
+   },
+   "undelivered_factors": {
+    "agent": {
+     "max_verify_nudges": 5
+    },
+    "plugins": {
+     "enabled": [
+      "stx-lint-feedback"
+     ],
+     "hook_callback_timeout": 300
+    }
+   },
+   "verify_strict_exit": 0
+  }
+ ]
+}

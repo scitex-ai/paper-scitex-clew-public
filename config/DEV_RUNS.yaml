@@ -1,0 +1,50 @@
+# Timestamp: "2026-11-25"
+# File: ./config/DEV_RUNS.yaml
+#
+# Archived DEVELOPMENT runs that the manuscript's E1-E5 numbers are read from.
+# Auto-loaded into CONFIG.DEV_RUNS by @stx.session (sibling of PATH.yaml).
+#
+# These are development material, made while the tools were being fixed
+# (docs/study-plans/e2-e5-and-evaluation-protocol.md, section 6). The
+# manuscript labels every value read from them "development". After the freeze
+# at date T, the post-freeze runs replace these paths; the claim ids and the
+# producers under scripts/paper/ stay the same.
+#
+# Each entry names the run directory (outputs of `make e2-batch2`,
+# `make e3-faults`, `make e5-cost`, the batch-2 capsule runs) and the dev-run
+# record that documents it.
+
+DEV_RUNS:
+
+  ROOT: "/scratch/ywatanabe/paper-scitex-clew-runs"
+
+  ## E1 capture and E2 slices: batch-2 A3 replay on clew 0.30.0
+  ## docs/dev-runs/2026-11-19-rebuild-clew030.md ("E1 / E2 on the batch-2 A3 replay")
+  ## docs/dev-runs/2026-11-19-rebuild-clew031.md ("E2 size against raw views")
+  E2_BATCH2: "/scratch/ywatanabe/paper-scitex-clew-runs/e2-minimality-batch2-clew030"
+
+  ## E1 misses inspected in detail (read attribution): the archived pilot
+  ## replays whose missed files were traced back through the syscall order.
+  ## They are pilot replays, not part of E2_BATCH2.
+  ## docs/dev-runs/2026-11-20-e1-read-attribution.md (the inspection)
+  ## docs/dev-runs/2026-11-19-live-pilot-2.md (the replays)
+  E1_INSPECTED:
+    - "/scratch/ywatanabe/paper-scitex-clew-runs/2026-11-19-live-pilot-2/solver/replay/p2d-A3-p2-r1-fixed"
+    - "/scratch/ywatanabe/paper-scitex-clew-runs/2026-11-19-live-pilot-2/e1-rescore/inputtree2-A3-p3-r1"
+  E1_INSPECTION_DOC: "docs/dev-runs/2026-11-20-e1-read-attribution.md"
+
+  ## E3 planted faults on clew 0.34.0
+  ## docs/dev-runs/2026-11-19-e3-rerun-clew034.md
+  E3_FAULTS: "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034"
+
+  ## E5 recording cost on clew 0.31.0, verify cost on clew 0.26.0
+  ## docs/dev-runs/2026-11-19-rebuild-clew031.md ("E5 overhead on 0.31.0")
+  ## docs/dev-runs/2026-11-18-e5-cost.md (verify cost)
+  E5_OVERHEAD: "/scratch/ywatanabe/paper-scitex-clew-runs/e5-cost-clew031/overhead"
+  E5_VERIFY: "/scratch/ywatanabe/paper-scitex-clew-runs/e5-cost/verify"
+
+  ## No-harm check and manipulation check: batch-2 capsule runs (A0 vs A3)
+  ## docs/dev-runs/2026-11-18-capsule-batch2.md
+  BATCH2_RUNS: "/scratch/ywatanabe/paper-scitex-clew-runs/2026-11-18-batch2"
+
+# EOF

@@ -1,0 +1,9 @@
+{
+ "purpose": "a computation through third-party packages (numpy, yaml); the slice names the distributions",
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"packages": ["numpy", "pyyaml"]}
+ }
+}

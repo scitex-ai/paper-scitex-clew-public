@@ -1,0 +1,189 @@
+%% -*- coding: utf-8 -*-
+%% Supplementary Methods — Clew paper
+
+%% Note: \section header provided by base.tex; do not duplicate here.
+
+This section provides detailed technical specifications and implementation details for the Clew verification system and the three structural conditions on which it depends.
+
+%% ============================================================
+%% CLEW VERIFICATION SYSTEM — DETAILED DESCRIPTIONS
+%% ============================================================
+
+\subsection*{Unified I/O (\texttt{scitex.io}) --- Detailed Description}
+
+The unified \texttt{scitex.io} module provides a single API for loading and saving across 60 format handlers spanning 33 save modules and 27 load modules, from standard data formats (CSV, NumPy arrays, HDF5, JSON, YAML, Excel, MATLAB) to domain-specific formats (EEG recordings, PyTorch models, CatBoost models, Zarr arrays, Optuna studies). By routing all file operations through this interface, verification hooks automatically record SHA-256 hashes at every input and output operation. When a session saves a file, the hash and session metadata are recorded to a local SQLite database (\texttt{clew.db}); when a session loads a file, the hook identifies which prior session produced that file, enabling dependency DAG reconstruction post hoc without explicit user annotation. This transparent instrumentation requires researchers only to replace raw I/O calls with the unified interface (\texttt{scitex.io.save(obj, path)} and \texttt{scitex.io.load(path)}) --- a change that also simplifies code by eliminating format-specific API calls. A plugin registry enables researchers to add custom format handlers for domain-specific file types without modifying the library, extending verification coverage to any data format.
+
+\subsection*{The \texttt{@scitex.session} Decorator --- Detailed Description}
+
+The \texttt{@scitex.session} decorator transforms Python functions into complete research units with automatic (i)~output organization, (ii)~CLI generation, and (iii)~dependency injection. When applied to a function, parameters with type hints automatically become command-line arguments:
+
+\begin{verbatim}
+@scitex.session
+def analyze_signals(
+    data_file: str,
+    lowcut: float = 1.0,
+    highcut: float = 30.0,
+    CONFIG=scitex.INJECTED,
+    plt=scitex.INJECTED,
+    logger=scitex.INJECTED,
+):
+    """Analyze neural signals."""
+    return 0
+\end{verbatim}
+
+The decorator injects five objects into the function's global namespace: \texttt{CONFIG}, a centralized configuration loaded from YAML files that eliminates hardcoded parameters (unique ID, timestamp, output paths, user-defined parameters); \texttt{plt}, a pre-configured drop-in replacement for \texttt{matplotlib.pyplot} with data-style separation and colorblind-accessible palettes; \texttt{COLORS}, a \texttt{CustomColors} palette object for consistent figure styling; \texttt{rngg}, a \texttt{RandomStateManager} that fixes global random seeds derived from the session ID and creates named sub-generators via \texttt{rngg("name")}; and \texttt{logger}, a session-aware logger. Session outputs are automatically organized under:
+
+\begin{verbatim}
+./analyze_signals_out/
+    FINISHED_SUCCESS/
+        2026Y-02M-21D-10h30m00s_AbCd-main/
+            CONFIGS/           # session metadata and parameters
+            logs/              # stdout and stderr
+            results.csv        # saved artifacts
+\end{verbatim}
+
+If the script raises an exception, the directory is placed under \texttt{FINISHED\_FAILURE/} instead, preserving partial outputs for debugging.
+
+\subsection*{FigRecipe --- Detailed Description}
+
+Figures are traditionally where verification chains break. Researchers routinely adjust figures manually --- tweaking colors, repositioning labels, cropping whitespace --- in external tools. Each manual edit severs the link between source data and published visual, creating an unverifiable gap in the computational record.
+
+FigRecipe (\texttt{scitex.plt}) was built to close this gap through strict separation of scientific data from presentation style: the data layer (what the results are) is kept independent from the style layer (how they appear), enabling the same underlying data to be rendered with different styles while preserving scientific rigor.
+
+Every figure is recorded as a YAML recipe capturing all styling decisions --- colors, font sizes, line widths, and layout parameters --- while data is stored as co-located CSV files containing the plotted numerical values. When tracked axis methods such as \texttt{ax.stx\_line()} and \texttt{ax.stx\_scatter()} are used, the plotted data is automatically saved as co-located CSV simultaneously with the figure --- researchers never need to export data separately, and every published figure carries its own machine-readable data. The \texttt{plt\_reproduce} tool regenerates any figure from its recipe, and \texttt{plt\_validate} verifies reproduction fidelity via pixel-level MSE comparison.
+
+Because FigRecipe separates data from style, Clew can verify figure integrity even after manual restyling: the data hash remains unchanged while only the style layer is modified, preserving scientific rigor without constraining aesthetic choices. FigRecipe also generates a co-located hitmap image that maps pixel regions to figure elements, enabling a GUI editor in which researchers can click and adjust individual elements visually while maintaining the reproducible YAML recipe.
+
+FigRecipe is extended beyond data plots to schematic diagrams --- flowcharts, architecture diagrams, and pipeline visualizations --- through a constraint-satisfaction approach. Fully automatic layout engines such as Mermaid and Graphviz remove layout errors but sacrifice user control; manual tools offer control but no constraint checking. FigRecipe's diagram module bridges this gap: users specify element positions relative to each other, while nine geometric rules (R1--R9) enforce quality constraints programmatically --- covering container enclosure, overlap prevention, text margin requirements, arrow visibility, and canvas bounds. An \texttt{auto\_fix} solver iteratively resolves violations, converging in $O(k)$ passes where $k$ is the number of active constraint types. All layouts are serialized as YAML recipes, enabling reproducibility and iterative refinement.
+
+\subsection*{Clew Backward Verification --- Detailed Description}
+
+While the three forward components build verification chains as research proceeds --- \texttt{scitex.io} capturing hashes at I/O boundaries, \texttt{@scitex.session} structuring research into discrete units, and FigRecipe ensuring figures remain verifiable --- Clew was designed to operate in the reverse direction, named after the ball of thread Ariadne gave Theseus to trace his path back through the labyrinth. Clew resolves each manuscript claim (a statistic, figure, or table) to its source data via the shortest DAG path, silently discarding exploratory branches, abandoned analyses, and intermediate iterations. What remains is the minimal computational logic of the published work --- only the steps that actually produced the final manuscript. The DAG visualization uses color coding: green nodes indicate verified steps where current hashes match stored records, red nodes flag integrity breaks where files have been modified, and orange nodes mark steps downstream of a failure. Each node displays the file name, truncated session ID, and SHA-256 hash.
+
+Clew's practical operation depends on the three infrastructure components working in concert. The \texttt{@scitex.session} decorator organizes research into discrete units with co-located inputs, code, and outputs, providing the structured provenance that hash chains require. The unified \texttt{scitex.io} interface routes all file operations through a single API, capturing input and output hashes automatically at every load and save operation. FigRecipe's data-style separation ensures that figure verification remains valid even after aesthetic adjustments, because only the data hash --- not the style layer --- enters the verification chain. Without any one of these three components, hash-based verification would require manual instrumentation at every step, a burden that has prevented adoption of conceptually similar approaches~\cite{Wittek2020_bloxberg}.
+
+\subsection*{Clew Registry and Verification Badges --- Detailed Description}
+
+The Clew Registry is a Django REST API that stores SHA-256 hashes with server-side timestamps, providing independent temporal proof of when computational results were produced. Three endpoints compose the public interface: \texttt{POST /clew/register/} records a hash with source metadata; \texttt{GET /clew/verify/\{hash\}/} checks registration status; and \texttt{GET /clew/badge/\{hash\}/} returns an SVG verification badge. Badges are color-coded by level: blue for L1 (by cache), orange for L2 (by re-run), and green for L3 (by registry). These badges can be embedded in manuscripts, README files, and figures via a standard URL pattern, enabling reviewers and readers to verify computational claims with a single click.
+
+Registration can be triggered explicitly via the CLI (\texttt{scitex clew verify output.csv --register}), programmatically via the \texttt{ClewRegistry} Python client, or automatically on session close when the \texttt{SCITEX\_AUTO\_REGISTER} environment variable is set. The \texttt{HashRegistration} model stores the hash, timestamp, user identity, source type (session, file, stamp, or manual), and arbitrary JSON metadata, with a unique constraint per user-hash pair.
+
+Because the Registry shares cryptographic principles with blockchain-based approaches --- hash chains for tamper detection, timestamped records for temporal proof --- but operates through a trusted-server model rather than distributed consensus, it avoids the operational complexity that has limited adoption of blockchain-based research verification systems such as bloxberg~\cite{Wittek2020_bloxberg}.
+
+\subsection*{Migration Tools (\texttt{scitex-linter}) --- Detailed Description}
+
+Adopting a new research framework typically requires rewriting existing code --- a barrier that discourages adoption regardless of the framework's merits. This is addressed through \texttt{scitex-linter}, an AST-based Python linter that enforces the three structural conditions and provides automated migration from standard Python scripts.
+
+The linter implements 45 rules across seven categories: structure (S: ensuring \texttt{@scitex.session} decorators, proper entry points, and enforcing centralized YAML configuration over hardcoded parameters), imports (I: guiding replacement of raw library calls with SciTeX equivalents), I/O operations (IO: enforcing \texttt{scitex.io} for provenance tracking), plotting (P: flagging non-tracked axis methods), statistics (ST: ensuring complete reporting with effect sizes and confidence intervals), paths (PA: enforcing relative paths for portability), and figure metrics (FM: enforcing mm-based layout control and reproducible save methods). Each violation includes a concrete suggestion for correction.
+
+Three levels of integration are provided. First, \texttt{scitex-linter check} identifies violations with severity-ranked diagnostics. Second, \texttt{scitex-linter format} auto-fixes common issues in place, transforming standard Python idioms into verification-compatible patterns. Third, \texttt{scitex-linter python} combines linting with execution, optionally aborting on rule violations in strict mode. The linter also operates as an MCP server, exposing three tools (\texttt{linter\_check}, \texttt{linter\_list\_rules}, \texttt{linter\_check\_source}) so that AI coding agents can self-correct against the same rules.
+
+%% ============================================================
+%% CASE STUDY: COMPLETE VERIFICATION CHAIN
+%% ============================================================
+
+\subsection*{Case Study: EEG Signal Analysis Pipeline}
+
+To demonstrate Clew's verification capabilities on a realistic neuroscience workflow, a complete EEG sharp-wave-ripple (SWR) analysis pipeline was implemented. The analysis consists of five stages: (1) data simulation, (2) bandpass filtering, (3) event detection, (4) statistical analysis, and (5) figure generation.
+
+\subsubsection*{Data Simulation}
+
+The pipeline generates synthetic EEG data containing embedded sharp wave ripples, a neural phenomenon associated with memory consolidation in the hippocampus~\cite{Buzsaki2015}. For each of 4 channels sampled at 1000~Hz for 10~s:
+\begin{itemize}
+\item Background activity: 1/f noise simulating broadband neural activity
+\item Alpha rhythm: 10~Hz sinusoidal oscillations (10~$\mu$V amplitude)
+\item Sharp wave ripples: 80--120~Hz oscillations windowed by Gaussian envelopes (50--100~ms duration)
+\end{itemize}
+
+\subsubsection*{Signal Processing}
+
+Bandpass filtering (1--300~Hz) is applied using a 4th-order Butterworth filter with zero-phase forward--backward filtering (\texttt{scipy.signal.filtfilt}). Ripple detection uses a narrowband filter (80--120~Hz), Hilbert transform for envelope extraction, and amplitude thresholding (mean $+ 3\sigma$).
+
+\subsubsection*{Session Tracking}
+
+The entire analysis is wrapped with the \texttt{@stx.session} decorator:
+\begin{verbatim}
+@stx.session
+def main(
+    duration: float = 10.0,
+    n_channels: int = 4,
+    threshold: float = 3.0,
+    seed: int = 42,
+    CONFIG=stx.INJECTED,
+    plt=stx.INJECTED,
+    logger=stx.INJECTED,
+):
+\end{verbatim}
+
+This decorator automatically: (1)~creates a unique session ID, (2)~captures all parameters, (3)~organizes outputs into timestamped directories, (4)~logs execution metadata, and (5)~generates cryptographic hashes for verification.
+
+\subsubsection*{Output Structure}
+
+The session produces a complete audit trail:
+\begin{verbatim}
+eeg_analysis_out/
+  01_raw_data.npy           # 320 KB
+  02_filtered_data.npy      # 320 KB
+  03_detected_events.csv    # Event metadata
+  04_statistics.csv         # Summary statistics
+  05_signal_comparison.jpg  # Figure S1
+  06_ripple_distributions.jpg # Figure S3
+  FINISHED_SUCCESS/
+    2026Y-02M-04D-11h01m54s_p4MF-main/
+      CONFIGS/
+        CONFIG.yaml         # Session parameters
+        CONFIG.pkl          # Binary config
+\end{verbatim}
+
+The analysis detected 37 ripple events (3.7 events/s) with mean duration $36.7 \pm 8.8$~ms and mean amplitude $37.1 \pm 5.9$ arbitrary units. These values reflect the simulation parameters, chosen to approximate physiological SWR characteristics~\cite{Buzsaki2015}; the case study demonstrates Clew's provenance tracking capabilities rather than providing biological validation.
+
+\subsubsection*{Verification Bundle}
+
+The complete verification record for this case study is included as supplementary data in the \texttt{case\_study/} directory. The session configuration (\texttt{CONFIG.yaml}) records all execution parameters:
+
+\begin{verbatim}
+ID: 2026Y-02M-04D-11h01m54s_p4MF
+ARGS:
+    duration: 10.0
+    n_channels: 4
+    threshold: 3.0
+    seed: 42
+EXIT_STATUS: 0
+RUN_DURATION: 00:00:11
+\end{verbatim}
+
+SHA-256 hashes for all pipeline files are provided below. Independent verification requires: (1)~installing SciTeX (\texttt{pip install scitex}), (2)~executing \texttt{python eeg\_analysis.py} with the parameters above, and (3)~comparing output hashes against this record.
+
+\begin{verbatim}
+# Script
+469edf61...d7773e6a  eeg_analysis.py
+
+# Outputs
+8808b8c9...c1415a54  01_raw_data.npy
+8ee8e091...c533db67  02_filtered_data.npy
+9d5609eb...1a055c09  03_detected_events.csv
+0aa22b2a...d0bca48c  04_statistics.csv
+a464ee22...03597d0b  05_signal_comparison.jpg
+e3a8b1f9...93971305  06_ripple_distributions.jpg
+\end{verbatim}
+
+Exact hash reproduction requires matching the Python version (3.10+), NumPy, SciPy, and matplotlib versions captured in the session environment fingerprint. Platform-specific floating-point differences may produce different hashes across operating systems or hardware architectures, as discussed in the main text.
+
+\subsection{Ethical Considerations}
+
+Hash-based verification confirms computational integrity but cannot validate the scientific merit of inputs or the correctness of interpretations; fabricated data, once hashed, would be recorded as verified. The AGPL-3.0 license ensures that the verification substrate remains open and auditable, and local deployment enables compliance with institutional data-governance policies for sensitive domains.
+
+\subsection{Cohort-A Solver Prompts}
+\label{sec:supp_prompts}
+
+The main text describes the agent/verifier split (§\ref{sec:translation_playbook}) and the four-stage scitexification pipeline at a structural level. The full prompt text used to drive each per-capsule SAC agent run is deliberately kept out of the main text and archived here so that the methodology section remains readable while the prompts remain auditable.
+
+\paragraph{Canonical files.} The scitex-arm solver prompt for cohort A lives in the project repository at \texttt{scripts/cohorts/\_shared/prompts/PROMPT\_SCITEX\_TRANSLATION\_FOR\_CLEW.md} (the canonical scitexification template) plus the companion file \texttt{scripts/cohorts/\_shared/prompts/FIGURE\_Q\_SOURCE\_TRACE.md} (the source-tracing extension for figure-typed questions; see~\ref{sec:apptainer_isolation}). The plain-arm baseline solver prompt lives at \texttt{scripts/cohorts/\_shared/prompts/prompt\_plain.tmpl}. Both files are tracked under the project's reproducibility repository at the commit-hash referenced in the COI statement (§\ref{sec:declaration_of_interest}); the canonical SHA-256 of each prompt file at submission time is recorded in \texttt{data/exp\_cohort\_a\_v1/prompt\_hashes.json}.
+
+\paragraph{Structural overview.} The scitex-arm prompt is organised as eight numbered steps mirroring the four-stage pipeline: Step~0a preflight (decide full vs minimal scitex-io mode at scaffold time, before stage 1 runs), Step~0 identify inputs, Step~1 pre-flight (the SciTeX-rules checklist that the AST linter §\ref{sec:linter} encodes), Step~2 scaffold (the canonical directory layout under \texttt{\$WORKDIR}), Step~3 implement + iterate (max 3 iterations per stage), Step~3a figure-Q source-tracing (the closure-by-construction rule for figure-typed questions: read the generating plotting code + its underlying data table, not the rendered pixels), Step~3b the honest-grounding submission contract (\texttt{answer:null} + \texttt{reason} preserves the agent's epistemic state instead of silent omission), Step~4 validity gate (the agent runs Clew at its own runtime and notices failures itself --- fail loud, fail early --- rather than deferring to the launcher). The plain-arm prompt removes Step~0a, Step~1, Step~3a, and the FigRecipe / scitex-io guidance, leaving the agent with a task-only framing of the four-stage pipeline and no harness-specific scaffolding.
+
+\paragraph{Why both prompts are necessary for the apples-to-apples comparison.} The scitex-vs-plain comparison in §\ref{sec:results_cohort_a} compares two prompts, two solver harnesses, and one (identical) model endpoint + container image (§\ref{sec:apptainer_isolation}). Holding the model and the isolation substrate fixed isolates the contribution of the harness itself from any model-side or environment-side confound. A reviewer who wants to reproduce either arm pulls the matching prompt file at the commit referenced above, runs it inside the same digest-pinned \texttt{sac-base.sif}, and the output is bit-equivalent up to the agent's internal sampling stochasticity (§\ref{sec:disc_limitations}, single-run caveat).
+
+\paragraph{Prompt-engineering policy.} We did not iterate the prompts during the v1 measurement window: the canonical files referenced above are the same versions used for the cohort-A scitex and plain arms. Prompt revisions (e.g., the figure-Q source-tracing extension landed during the figure-Q closure work) are tracked as separate file versions and are not retroactively applied to prior runs; the apples-to-apples figure (Figure~\ref{fig:cohort_a_apples_to_apples}) uses the prompt versions in effect at run time per arm.
+
+%%%% EOF

@@ -1,0 +1,101 @@
+{
+    "experiment": "exp_07_grouper_dedup",
+    "description": "Merkle-root grouping for DAG visual dedup with preserved verification",
+    "n_patients": 20,
+    "n_metrics": 3,
+    "n_files_before": 60,
+    "n_dag_nodes_after": 3,
+    "n_groups": 3,
+    "n_singletons": 0,
+    "compression_ratio": 20.0,
+    "properties": {
+        "order_independent_merkle": true,
+        "tamper_detected_via_root": true,
+        "no_information_loss": true,
+        "total_member_hashes": 60
+    },
+    "groups": [
+        {
+            "label": "{X}_alpha.csv (\u00d720)",
+            "root_hash": "3fadc2d67250ef1f95684ba655e2a783114c312f1860b442122e27d6ccb41bbc",
+            "n_members": 20,
+            "member_hashes": [
+                "dc8de158d4f7690520fff0441c41ee6d26b703ddad6db6561ae3bea35e7bda57",
+                "c6d698e1239dc3fc1232fda99587e63f5d1db131189f84ec1d9b94bafdfee8b7",
+                "24b747bf05038ccee31f037b2249fb3262b5b7d46e3b631a63f15c110c0d11c5",
+                "39f4a0bedf35f199f541ab8339e7aa10c003679b32dee55564b5f3946c1c859c",
+                "9134eb51c39cd949a3ddfff608f36ce9945f79d2decee95f620b47604b484ea1",
+                "818b7764af7ffc7f1239e96e28281f2bc1c34229e19245ff84a1489a8136c944",
+                "ce4aac9055d1b8b63f75e835b0b5a30b72bc425ca878e11a4c7c8571947d80c0",
+                "b6912d49891cf0c573c430c6881bb2b9b70ba31e8d8b9b38596015a33e5c7e20",
+                "c39bf3f016f38931a572d6802d525ab6c9b053049486afca8de2e81910fe716e",
+                "410cde99f410802701822da9b1853e3fc2e3c4c81e81cf5afe572c0379623b23",
+                "7c8b8f8778327d48ddd3263bb3771579bab3f137a1a0739c19a893c6a6fa2dcc",
+                "e7b2e40f86dd6913a5e0344f292e9a189b4923614b5c88b34fa2761d86faf52a",
+                "2a7bec685744295fe33782adb55027760cfce9cbb28b9be927ba982297d2628c",
+                "cf0a879e45564de27bf96e2d89ae19a0b82df8c74c63d433c5fd93cb8f77edf0",
+                "7975ca7a1b74943d4b70b777b3f7fcad746bcf096786c5c5b4cef95c4a29c8a3",
+                "50d7e3f0a4cd8aee1c07ea9ccc9838fd9a48be8d0fb9d321a927a890b2134d8b",
+                "7e103dd62fe367236a6fa4fadd1ed1c590ae2bd57e80e075910a14fade880516",
+                "ffda97f5362bde452cc2c35a9ae3dcd92b5867ec396e6325620e5a7e6f4f116d",
+                "4f1e6ff4e105f515156808a794d3e718fa06d954f78f5e89e477931cf6c48779",
+                "7558fbbe9439a9fd95468143e228c2aa7b904832be76c24df90dc653e5b4ad65"
+            ]
+        },
+        {
+            "label": "{X}_beta.csv (\u00d720)",
+            "root_hash": "ce5dae749bef8424c59dbb34e9a0376788a5dd446a541b48b43a611515fd5578",
+            "n_members": 20,
+            "member_hashes": [
+                "eb8d48708e44e0b47359803af955613a99ff36f86904647851997078a52e96ec",
+                "545c478aabf180cef49dc76d274d8aac4f82a8f08c5843befd37de31d4ff122f",
+                "1c41361602af9d49f2d0343660cdf20e3b22f9f9401824a4bade5dbea64ffd7f",
+                "768247e3aa6192013c9b295d4e7655460070c795b1cce0e7d876a22b5b0bc265",
+                "6f267c9175938aff3fbdb4db92934b474ad554c5ca01aed05470fe4248a9282b",
+                "e0ef1290554672497e90b8161a16fed0b084fb00d0d4f1622c433284faa917f6",
+                "67039fad4737080c1d446d623949d1966caa1a679f6f925d6d294d4eab396638",
+                "0e58f22dc18c822eb54123814b7e9be857da69e99f79e303659c90ac0a5ca4ca",
+                "b25cb437283ff9f694ede0266802eb080f653fde02d39312761a49e88c24b5b8",
+                "62c858562f104d21bf38477175e7a32f17c948f1928e0a8317219516bb8b46e2",
+                "fd58a51f356f4cc725dbbfb981799a073b9ef8178c105ef53c0ad67eab5a2681",
+                "b30f9dbc03e80287d0eb532a4df1a0cd24c8e02a6aa87a532f1d153e62255ab3",
+                "8486b5b364b633c1c56a97dd5b1fbfea9ce528ab0111aee9086a4ab3aec717bf",
+                "4944893b1e6b7db43cb578521164dec1faf8c5ac309a8457ebc8c243e17a3b98",
+                "ace132163d7e87fedb90df895e434f67e83d3e46541ad415e336ed494669d582",
+                "a75370411d791c6483763d6ba993b972ae2e437da86bbb0fe2b859b727cd7d40",
+                "63bd50548b92a81830206c5747ce3c7e8dc06713c6a1f9e413521b6189aa2630",
+                "2b03d526cbbf79df7e2bec3157ccb38c86ed12261ecb1295bcf883a50fcfcf7b",
+                "4c75ad1bc367cfccca434113cd4cb5212d6ede1a9bbfa087a31babfff0e81fa0",
+                "26f9b5238934ad966b7ec0356d07babc539b0a2b982871f853d39af032327c28"
+            ]
+        },
+        {
+            "label": "{X}_gamma.csv (\u00d720)",
+            "root_hash": "c4f66e27cb981ec87d9d40f20b21cb00cb771ec57b4eab0f510d8033a95da2e1",
+            "n_members": 20,
+            "member_hashes": [
+                "a5a0d20bb827a0fc814820d025de91b6d6a0e49c86fcab796bc70a2f0af1b72b",
+                "a6d1da9ff218eb3e8b923a8ab91b16791f945f27fe2b025037e6ca6a8ef01f18",
+                "431d2da1e602537e583e2be7f3f912736fae258d42ee5f5bf29e17e74bf0b3d0",
+                "e7815d0aa377e4e92c27fc3c484aa6fae516009937da539039a5ce405761e75f",
+                "2e07b87d3afb17c88435aa1843c1016b8a58bac4c0605404116904dc1cb83c86",
+                "b03bff58aa995fa7aa2944e5556fa3d23ceb60e851f8c7ff81f76eb56714a6c3",
+                "305d0845ad311d0e62292519c5fdbad17e70f4c196a65a6b8bbf40c5bc35188b",
+                "55148198e9e3fc0b5970b48825b81e75e27e290d3a610beccb722a40e706b355",
+                "b1d65604e79fdaf91908dd9ef5231a806c3b3af2809f427909d5ba065a55677e",
+                "9f7087a6e2f7096bee924f9934d6dd33d60801de9cdacc6ab2d76fa33bb6580e",
+                "35070514f83ef49955242f1499113a5238d4adac69c940ab28097fa480ee3906",
+                "c16f7630336b3e15b73e9f745ec47ffe2fd974e25cd7115ffaf143d6e4ce80e3",
+                "7a2cf416cea83b366dcdbbf73df3016384ca0f4af6518048d6fe68f7091c6d83",
+                "53565b54d5b56784e6c9f62924ad2326946ac52172c13e80aa4246d6bc4f47b2",
+                "33a4307b76c614a0fc7cf061d76ca8b5b6bf3a82bae6fb4c3c60f0dd3e263d18",
+                "2fd021d6c5dc8051f31b5b50470b70444bba0647dccc3ac94f066fc2185f60ca",
+                "02904988e1863a1d6ac6773674e0f5422d83b7700d1dfec3e57e5b37a7cc3454",
+                "bc3b15058e21c73fd77b22ec3594cb1c34c6819602f0dceea6ec3a5cd9ecab2b",
+                "6f7227ef8ceb974dca7bc70c16800844d793ab6374bc66212dcedf3e12cf1450",
+                "f873f4149ea60d7e5fa8dc30134976235b9e77e24795c9ce371728a3035221d2"
+            ]
+        }
+    ],
+    "scitex_clew_version": "0.17.0"
+}

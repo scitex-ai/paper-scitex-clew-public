@@ -1,0 +1,42 @@
+# Batch-2 eligibility, BixBench, amendment v3 — the rules that produced batch2v4
+# final_ready_set p3/p4. Source: docs/dev-runs/2026-11-18-capsule-batch2.manifest.yaml
+# (amendment_v3.bixbench). B1 (no upstream split: whole set is development
+# material) and B2 (no BixBench capsule in batch 1) are vacuous and omitted.
+#   scitex-dataset ai-for-science bixbench screen --config <this> --fetch --out <json>
+schema: scitex-dataset/eligibility-config-v1
+benchmark: bixbench
+description: batch-2 amendment v3 (BixBench); recorded result = bix-10, bix-6
+source:
+  revision: f8cc3bdcc6357c88b8c3648306522b9c422dc95a  # BixBench.jsonl v1.5, 205 questions
+rules:
+  - id: B3_language
+    description: every notebook declares a Python kernel; no .R/.Rmd file
+    all:
+      - {fact: kernel_languages, subset_of: [python]}
+      - {fact: file_languages, none_of: [r]}
+  - id: B4_text_answers
+    description: no figure/plot/image/panel question (keyword screen of the question text)
+    fact: n_figure_questions
+    max: 0
+  - {id: B5_questions, fact: n_questions, min: 3}
+  - {id: B6_size_cap, fact: archive_bytes, max: 1000000000}
+  - id: B7_cpu_only
+    description: no cuda / cupy / GPU device use in notebook or script code
+    fact: gpu_in_code
+    equals: false
+  - {id: B8_light_deps, fact: dl_frameworks, none_of: [tensorflow, torch, keras, jax]}
+  - id: B9_entry
+    description: a Jupyter notebook (or Python script) in the archive is the runnable analysis
+    fact: entry_kinds
+    any_of: [notebook, python]
+  - id: B10_multi_step
+    any:
+      - {fact: entry_notebook_code_cells, min: 3}
+      - {fact: n_entry_steps, min: 2}
+order:
+  keys:
+    - {fact: n_questions, descending: true}
+    - {fact: archive_bytes, descending: true}
+    - {fact: label}
+target: 2
+on_unknown: exclude

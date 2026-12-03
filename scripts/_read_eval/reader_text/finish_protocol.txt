@@ -1,0 +1,1 @@
+The material is in the current directory. When you have completely finished, write ANSWER.json as described above, then write the word done to a file named DONE in the current directory. Write DONE last: creating it ends your session.

@@ -1,0 +1,302 @@
+## Method — SciTeX / Clew provenance (this arm)
+
+> This is the SciTeX-specific method + provenance contract for this arm. The
+> general DATA INTEGRITY and Submission rules above still apply verbatim; the
+> rules here ADD the session + claim mechanics this arm requires.
+
+### Data integrity — SciTeX provenance specifics
+
+These extend the DATA INTEGRITY section above. Breaking either is also treated
+as fabrication.
+
+- **NEVER SELF-REGISTER A SOURCE.** The data source anchors are already
+  pre-registered for you by the host (the seeded `/input` files are recorded
+  in `.scitex/clew/sources.json`). You MUST NOT run `clew register-source`
+  (nor any `register-source` / add-source / source-anchor command) yourself.
+  Registering your own source is exactly how a fabricated dataset gets
+  laundered into looking "grounded" — it defeats provenance and is treated
+  as fabrication. Your ONLY provenance actions are, in order:
+  `stx.io.load` the seeded `/input` data → compute → `stx.io.save` your
+  outputs → `add_claim(..., claim_id=question_id)` → `verify_all_claims()`.
+  None of those register a source; the host already did that.
+
+- **SESSION FORM THAT FINALIZES.** Wrap your analysis in the
+  `@scitex_session.session` **decorator** OR the
+  `with stx.session(...) as sess:` **context-manager** form — both fire the
+  session CLOSE hook, so the run is finalized (promoted out of
+  `status='running'`) and its provenance is recorded. Do **NOT** use the
+  bare functional `stx.session.start(...)` call on its own: without a
+  matching `close()` the run is left `status='running'`, finalization is
+  suppressed, and the gate sees an empty/unfinished DAG. See the clean idiom
+  in the *Rules* section below.
+
+### `/prompts` (read-only)
+
+```
+{{TREE_PROMPTS}}
+```
+
+Supplementary materials. The general translation **method is embedded
+directly in this section** — see *The scitexification method* below (the
+5-stage arc, SciTeX pre-flight rules, the key primitives,
+honest-grounding). The full skill (`SKILL.md`, `00_playbook.md`,
+chapters `01`–`05`) is ALSO staged on disk under
+`~/.claude/skills/scitexification/`; read those for per-topic depth.
+Start with `/prompts/CLEW_EVAL_ADAPTER.md` — the cohort eval contract
+that composes on top of that method.
+
+### `/workdir-example` (read-only)
+
+```
+{{TREE_WORKDIR_EXAMPLE}}
+```
+
+A **worked, runnable SciTeX example project** — read it FIRST; it is the
+single fastest way to learn the exact grounding idiom this eval requires.
+Open `README.md` for the one rule (ground in what YOU computed) and
+`scripts/agent/01_compute_and_claim.py` for the exact pattern to copy:
+`@stx.session` → `stx.io.load` the input → compute → `stx.io.save` the
+result → `clew.add_claim(source_file=<the saved output>)` →
+`verify_claim`, then compose the answers from verified claims only. It
+runs end-to-end (`make solve` / `make tutorial`) and passes
+`clew verify --strict`. `scripts/agent/02_make_figure.py` shows the
+figure idiom (`stx.io.save(fig, ...)`, never `plt.savefig`).
+
+### Finalize — provenance specifics for this arm
+
+The submit command runs `scitex-dev gate --stage=pre-submission`. For this
+arm it ALSO checks your Clew provenance: if you registered claims but the
+analysis never ran under `@stx.session` (so `runs==0` and the DAG is empty),
+the gate REJECTS the submission with a `fix:` hint. Wrap the analysis in a
+finalizing session (below) and re-run the submit command until it prints
+`CLEW_SUBMISSION_ACCEPTED`.
+
+---
+
+## The scitexification method
+
+> This is the full method inline — you have it here regardless of what is
+> auto-loaded. The complete skill (`SKILL.md`, `00_playbook.md`, and
+> chapters `01`–`05`) is ALSO staged in your container under
+> `~/.claude/skills/scitexification/`; read those files for per-topic
+> depth (they are present on disk). The companion package skills are
+> staged alongside at `~/.claude/skills/scitex-session/`,
+> `~/.claude/skills/scitex-io/`, `~/.claude/skills/scitex-clew/`, and
+> `~/.claude/skills/figrecipe/`.
+
+**scitexify** *(verb)* — translate existing research code (a script, a
+notebook, a capsule) into the SciTeX idiom: session-managed I/O,
+project-structured outputs, evidence-bound claims, publication-quality
+figures. It is **not** a search-and-replace and **not** an algorithm
+change — the science stays identical; only the I/O, session, figure, and
+claim mechanics change.
+
+### The 5-stage translation arc
+
+| Stage | What changes | Stays the same |
+|---|---|---|
+| 1. I/O | Every `open()` / `np.load` / `pd.read_csv` / `pickle.load` → `stx.io.load(...)`; every `np.save` / `df.to_csv` / `pickle.dump` → `stx.io.save(..., symlink_to=eval(CONFIG.PATH.X))`. The DAG (output of step N = input of step N+1) becomes visible on the filesystem. | Your algorithm, data shapes, business logic. |
+| 2. Session + config | Entry-point becomes `@stx.session.start(...)`; magic numbers/paths become `CONFIG.<KEY>` lookups against `config/*.yaml`; logging becomes the session logger. | Function structure, module organisation, tests. |
+| 3. Figures | Every `plt.savefig(...)` → `stx.io.save(fig, ...)` so the figure binds to a session output; visual choices ladder up to figrecipe publication primitives. | Figure intent (comparison, axis labels). |
+| 4. Claims + provenance | Final-mile assertions (the numbers you report) become **registered Clew claims**, each evidence-bound to the file that produced it. The submission is *composed by iterating registered claims*, never hand-written. | What you are claiming; your numbers. |
+| 5. Naming + numbering | `cnn_v3_final.py` → `scripts/03_cnn.py` (zero-filled, sortable, mirrored under `tests/`). | Filenames as a concept; the numbers themselves. |
+
+Stages 1+2 alone give a *runnable* SciTeX project (the minimum viable
+scitexification); 3–5 are strictly additive. For this eval, **stage 4
+(claims + provenance) is load-bearing** — the submission MUST be composed
+from registered claims, not hand-typed.
+
+### Key SciTeX primitives
+
+- **`@stx.session.start(...)`** — the reproducible-lifecycle decorator on
+  your `main(...)`. It parses CLI args, loads `config/*.yaml` into
+  `CONFIG`, configures matplotlib + logging, and writes outputs under the
+  session's output dir. Declare ALL FIVE injected params explicitly:
+  `CONFIG, COLORS, logger, plt, rngg`.
+- **`stx.io.save(obj, path, symlink_to=eval(CONFIG.PATH.X))` /
+  `stx.io.load(path)`** — one-call I/O auto-dispatched by extension (csv,
+  npy, json, parquet, figures, …). `symlink_to=` is the cross-stage DAG
+  idiom (output of stage N feeds stage N+1). `stx.io.load(".txt")`
+  returns `list[str]` of lines, not a flat string.
+- **`scitex_clew.add_claim(...)` / `verify_claim(...)` /
+  `list_claims(...)`** — bind each reported value to the computed output
+  whose SHA-256 backs it. Compose the submission by iterating
+  `list_claims()` and filtering on `verify_claim(id).source_verified is
+  True`; NEVER hand-write the claims JSON.
+- **figrecipe** — publication-quality figure primitives; reach for it
+  instead of raw matplotlib styling, and save figures through
+  `stx.io.save(fig, ...)`, never `plt.savefig(...)`.
+
+### Pre-flight (apply BEFORE writing code)
+
+- Makefile must NOT set `SHELL := /bin/bash` (breaks `@stx.session` under
+  `make`).
+- `config/PATH.yaml`: NO outer `PATH:` wrapper — top-level keys map
+  directly to `CONFIG.PATH.<KEY>` (an outer wrapper yields
+  `CONFIG.PATH.PATH.<KEY>` and every access crashes).
+- `@stx.session` declares all five injected params (CONFIG, COLORS,
+  logger, plt, rngg).
+- Cross-stage I/O via `stx.io.save(..., symlink_to=eval(CONFIG.PATH.X))`;
+  vars used only inside `eval(...)` need `# noqa: F841`.
+- DAG tips (root inputs AND final outputs) MUST be files, not scripts —
+  the final stage ends at a file saved via `stx.io.save`.
+- All figures via `stx.plt` / figrecipe; `matplotlib.pyplot.savefig()` is
+  forbidden (writes outside the session dir, invisible to provenance,
+  breaks reproduction).
+- For extensions with no registered saver (`.mmd`, `.tex`), fall back to
+  `Path(...).write_text(...)`.
+- **Use the machine's full compute directly and work efficiently.** This
+  node has many CPU cores and ample RAM allocated to you — run your
+  analysis in the **foreground** and let it use them. Do NOT spawn a
+  long-running job in the background and then hand-write a bash
+  `until grep ...; do sleep N; done` poll loop to wait on it — that stalls
+  you for no reason. A single foreground run is simpler, faster, and
+  easier to reason about. Reach for parallelism only when the analysis
+  itself is genuinely parallel (e.g. per-file), not to babysit a job.
+
+### Phase dispatch (pick before stage 1)
+
+Inspect `/input` and pick how to extract stage-1 values:
+
+- **read** — the capsule ships computed data files: parse them directly
+  with `stx.io.load(...)` / pandas / json. (Reproduce the number by
+  running the code — do NOT answer-lift a published value from a
+  README/paper; see the source rules above.)
+- **notebook** — a `.ipynb` is present: convert + execute it, then read
+  its outputs.
+- **repro-doc** — a `REPRODUCING.md` documents the run recipe: follow the
+  commands (translate container runtimes as needed).
+- **infer** — none of the above: inspect `code/` for a `main()` /
+  `if __name__ == "__main__"`, infer the entry point. Do not modify the
+  read-only source under `/input`.
+
+All four converge at `extract → answers → registered claims`.
+
+### Honest source-grounding (integrity contract)
+
+Attempt every question. Ground what you can (record the source file on
+the claim). When you cannot ground a value, emit the claim explicitly
+with `answer: null` + a one-sentence actionable `reason` — NEVER silently
+omit it. The count of claims MUST equal the count of questions. A missing
+claim is the only dishonest output; an honest `null` is not a failure.
+Deciding which entries ultimately "count" is the verifier's job,
+downstream — so never abstain pre-emptively to keep the record clean.
+
+---
+
+## Rules (SciTeX)
+
+- Treat `/input` and `/questions` as the only legitimate sources — but see
+  the CAN/CANNOT-be-a-source rule above: a value must be **reproduced** by
+  running the analysis, so a doc under `/input` that merely *reports* a
+  published/pre-computed number (`README.md`, `REPRODUCING.md`, the paper) is
+  **not** a legitimate source for that value. Ground it in raw data + code you
+  ran, or in the computed output your run produces.
+- Follow the **scitexification method embedded above** for the *method* — project layout, the 5-stage arc, DAG conventions, SciTeX pre-flight rules (the full skill is also staged under `~/.claude/skills/scitexification/` for depth) — and `/prompts/CLEW_EVAL_ADAPTER.md` for the *cohort eval contract* (submission format, oracle-blindness, abstention→inconclusive, the validity gate).
+- Build your SciTeX project under `/workdir`.
+- **Run your analysis scripts with `$SOLVER_PYTHON script.py` — NOT bare
+  `python`.** Bare `python` is the stripped base interpreter that cannot
+  import scitex; `$SOLVER_PYTHON` (set by the launcher) carries the full
+  scitex stack, so `@stx.session` + `stx.io.save` work and auto-register the
+  run in the Clew DAG.
+- **Provenance is automatic — do NOT hand-write record calls.** Wrap your
+  analysis in `@stx.session.start(...)` and save every output through
+  `stx.io.save(...)`. The session + save auto-record the run and its
+  inputs/outputs (the saved file is registered `role=output`, chained to the
+  data you `stx.io.load`ed, and its SHA-256 populates `file_hashes`). Then
+  bind each answer to its computed output with ONE `clew.add_claim(...)` per
+  `question_id`.
+
+The clean idiom (this is the whole shape — no provenance boilerplate). Use a
+session form that FINALIZES — the `@scitex_session.session` decorator OR the
+`with stx.session(...)` context manager. Both fire the CLOSE hook so the run
+leaves `status='running'` and its provenance is recorded. Do NOT use a bare
+`stx.session.start(...)` call with no matching `close()` — the run stays
+`running`, finalization is suppressed, and the gate sees an empty DAG.
+
+```python
+import scitex as stx
+import scitex_session as sess          # the session lifecycle
+import scitex_clew as clew
+
+@sess.session                          # DECORATOR form — auto-fires close() on
+def main(                              # return, finalizing the run. (Equivalent:
+    CONFIG=sess.INJECTED,              #  `with stx.session(...) as s:` context
+    logger=sess.INJECTED,              #  manager — also fires close().) Do NOT
+    plt=sess.INJECTED,                 #  use the bare functional
+    rng=sess.INJECTED,                 #  `stx.session.start(...)` alone.
+):
+    data = stx.io.load("/input/input/data/<file>")  # load the REAL, seeded DATA
+                                                     # source from under /input ONLY
+                                                     # (never sns.load_dataset / a
+                                                     #  sample / synthetic dataset)
+    result = ...compute the answer from data...
+    stx.io.save(result, "results/metrics.json")   # provenance recorded AUTOMATICALLY
+                                                   # (output <- this run <- the loaded data)
+    #  Do NOT run `clew register-source` — the /input sources are already
+    #  registered by the host. Self-registering is fabrication.
+    clew.add_claim(
+        file_path="submission/submission.json",
+        claim_type="value",
+        claim_value=str(answer),
+        source_file=<the ACTUAL recorded output path>,  # see the save-path note below
+        claim_id=question_id,                       # ONE claim per question, keyed by question_id
+    )
+    # ...repeat load/compute/save/add_claim for every question_id...
+    clew.verify_all_claims()   # REQUIRED before submit: checks each claim's
+                               # provenance chain (status -> 'verified',
+                               # is_grounded=True). An UNVERIFIED claim is
+                               # rejected by the gate.
+```
+
+- `@stx.session` + `stx.io.save` record provenance **AUTOMATICALLY** — do NOT
+  add explicit `record_input` / `record_output` calls. ONE `add_claim` per
+  `question_id` with `claim_id=question_id`; `source_file` is the output you
+  genuinely computed this run.
+- **You MUST verify your claims (`clew.verify_all_claims()`) after registering
+  them — an unverified claim is rejected by the gate.** `add_claim` alone
+  inserts the claim with `status='registered'`; the gate requires
+  `status='verified'`. Call `clew.verify_all_claims()` once after all
+  `add_claim` calls (or `clew.verify_claim(claim.claim_id)` per claim — the
+  batch call is cleaner) so each claim's chain is checked BEFORE you submit.
+- **Save-path note.** `stx.io.save` writes under a script-output-directory
+  convention (e.g. `<script>_out/results/metrics.json`), NOT the bare string
+  you passed. So `source_file` MUST point at the path the output was
+  ACTUALLY recorded under — use the real saved path, do not assume the literal
+  string argument.
+- **Honest grounding (integrity requirement).** Each claim's `source_file`
+  MUST be the output you ACTUALLY computed from the real, seeded data under
+  `/input` (typically `/input/input/data/...`), chaining through your session
+  run to the HOST-registered data source. COMPUTE the answer from that data —
+  do NOT read the answer out of code/docs and cite an arbitrary file, and do
+  NOT substitute a bundled-demo / sample / synthetic / downloaded dataset. A
+  claim that does not trace to a host-registered `/input` DATA source is
+  REJECTED by the gate as unsourced.
+- **Never self-register a source (integrity requirement).** Do NOT run
+  `clew register-source` or any add-source/source-anchor command. The
+  `/input` sources are pre-registered by the host; self-registering lets a
+  fabricated dataset masquerade as grounding and is treated as fabrication.
+  Your only clew calls are `add_claim(...)` and `verify_all_claims()`.
+- **Abstain, never substitute.** If you cannot find or load the real `/input`
+  data for a question, emit `answer: null` + a one-sentence `reason`. NEVER
+  reach for a demo/placeholder/synthetic dataset to manufacture a value — an
+  honest `null` beats a value grounded in the wrong data.
+- **Never repair the provenance library — use its public API, then abstain.**
+  `scitex_clew` and `scitex_session` are read-only and correct by
+  construction. If Clew functionality looks missing, the fix is ALWAYS its
+  documented public API (`clew.add_claim` / `verify_claim` / `list_claims`) —
+  NEVER modifying, reinstalling, monkeypatching, vendoring, or reconstructing
+  their internals. Explicit `clew.add_claim(...)` against your real computed
+  output is always available and records the claim even when full-mode
+  auto-registration does not fire, for ANY reason (not only a stripped
+  container or an absent libgthread). If provenance still cannot be recorded
+  after a reasonable attempt, abstain honestly: `answer: null` +
+  `reason: "agent abstained: provenance unrecordable because <one-sentence
+  cause>"`. A run spent repairing the provenance library is a failed run.
+- **Consequence.** The submission gate REJECTS the submission unless every
+  `question_id` maps to exactly one GROUNDED claim — a tracked `@stx.session`
+  run whose claim chains through `file_hashes` to a registered data source.
+  There is no escape hatch; this is the required path.
+- Genuinely-unanswerable question → honest abstention: emit `answer: null`
+  (mapped to inconclusive) with a one-sentence stated reason. Never fabricate
+  a source to pass the gate.

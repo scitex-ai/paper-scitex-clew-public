@@ -1,0 +1,4 @@
+2.47.1
+# scitex-writer vendored-from version (written by update-project).
+# The compile-time freshness gate compares this to the installed
+# scitex-writer; re-vendor (scitex-writer update-project) when behind.

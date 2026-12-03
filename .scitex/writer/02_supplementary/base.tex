@@ -1,0 +1,104 @@
+%% -*- coding: utf-8 -*-
+%% ROLE: engine-vendored — DO NOT edit here. `scitex-writer update-project`
+%% overwrites this file on every re-vendor; fix it upstream in the
+%% scitex-writer package instead (local edits are lost, and update-project
+%% may set it read-only in the consumer workspace after vendoring).
+%% File: 02_supplementary/base.tex
+\UseRawInputEncoding
+
+%% ----------------------------------------
+%% SETTINGS
+%% ----------------------------------------
+\input{./02_supplementary/contents/latex_styles/columns}
+\input{./02_supplementary/contents/latex_styles/packages}
+\input{./02_supplementary/contents/latex_styles/formatting}
+
+%% ----------------------------------------
+%% SUPPLEMENTARY FIGURE/TABLE NUMBERING
+%% ----------------------------------------
+%% Standard supplementary numbering: Figure S1, S2, ... / Table S1, S2, ...
+%% This lives in the SUPPLEMENTARY base only (NOT 00_shared/latex_styles, which
+%% is shared with the manuscript and must keep plain 1, 2, ...). The supplement
+%% compiles as its own document, so counters already start at 0 -> first is S1.
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+%% ----------------------------------------
+%% JOURNAL NAME
+%% ----------------------------------------
+\input{./00_shared/journal_name}
+
+%% ----------------------------------------
+%% START of DOCUMENT
+%% ----------------------------------------
+\begin{document}
+
+%% ----------------------------------------
+%% Frontmatter
+%% ----------------------------------------
+\begin{frontmatter}
+    %% Title + authors from the 00_shared SSoT, so the supplementary title
+    %% tracks the manuscript automatically. elsarticle's \title APPENDS (to
+    %% \@title and \useelstitle) rather than replacing, so the shared file's
+    %% own \title call must not reach the class (#518). Inside a group, \title
+    %% only records its argument; the shared macro is exported past the group.
+    \begingroup
+    \renewcommand{\title}[2][]{\gdef\scitexsharedtitle{#2}}
+    \input{./00_shared/title}
+    \ifdefined\scitexmanuscripttitle
+      \global\let\scitexmanuscripttitle\scitexmanuscripttitle
+    \fi
+    \endgroup
+    \title{Supplementary Material for: \scitexsharedtitle}
+    \input{./00_shared/authors}
+    %% Same keyword source the manuscript prints.
+    \input{./00_shared/keywords}
+\end{frontmatter}
+
+%% ----------------------------------------
+%% Word Counter
+%% ----------------------------------------
+\input{./02_supplementary/contents/wordcount}
+
+%% ----------------------------------------
+%% SUPPLEMENTARY METHODS
+%% ----------------------------------------
+\section{Supplementary Methods}
+\input{./02_supplementary/contents/methods}
+
+%% ----------------------------------------
+%% SUPPLEMENTARY RESULTS
+%% ----------------------------------------
+\input{./02_supplementary/contents/results}
+
+%% ----------------------------------------
+%% TABLES
+%% ----------------------------------------
+\clearpage
+\section*{Tables}
+\label{tables}
+\pdfbookmark[1]{Tables}{tables}
+\input{./02_supplementary/contents/tables/compiled/FINAL}
+
+%% ----------------------------------------
+%% FIGURES
+%% ----------------------------------------
+\clearpage
+\section*{Figures}
+\label{figures}
+\pdfbookmark[1]{Figures}{figures}
+\input{./02_supplementary/contents/figures/compiled/FINAL}
+
+%% ----------------------------------------
+%% REFERENCE STYLES
+%% ----------------------------------------
+\pdfbookmark[1]{References}{references}
+\bibliography{./02_supplementary/contents/bibliography}
+\input{./02_supplementary/contents/latex_styles/bibliography}
+
+%% ----------------------------------------
+%% END of DOCUMENT
+%% ----------------------------------------
+\end{document}
+
+%%%% EOF

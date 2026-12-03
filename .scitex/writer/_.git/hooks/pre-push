@@ -1,0 +1,92 @@
+#!/bin/bash
+# ~/.git-templates/hooks/pre-push
+# Please locate this file at .git/hooks/pre-push
+
+readonly MASTER='master'
+readonly MAIN='main'
+
+is_first_commit() {
+    [ $(git rev-list --all --count) -lt 2 ]
+}
+
+is_protected_branch() {
+    local branch="${1##refs/heads/}"
+    [[ "$branch" = "$MASTER" || "$branch" = "$MAIN" ]]
+}
+
+print_message() {
+    local message="$1"
+    local branch="$2"
+    echo -e "\033[0;32m$message\033[m \033[1;34m$branch\033[m \033[0;32mbranch\033[m"
+}
+
+check_push() {
+    local local_ref="$1"
+    local local_sha1="$2"
+    local remote_ref="$3"
+    local remote_sha1="$4"
+
+    if is_protected_branch "$remote_ref"; then
+        if is_first_commit; then
+            print_message "Allowing first commit to be pushed to" "${remote_ref##refs/heads/}"
+        else
+            print_message "Do not push to" "${remote_ref##refs/heads/}"
+            return 1
+        fi
+    fi
+}
+
+main() {
+    while read local_ref local_sha1 remote_ref remote_sha1
+    do
+        if ! check_push "$local_ref" "$local_sha1" "$remote_ref" "$remote_sha1"; then
+            exit 1
+        fi
+    done
+}
+
+main
+
+# ── README image check ──────────────────────────────────────────
+# Warn if README references images that don't exist locally
+check_readme_images() {
+    [[ -f README.md ]] || return 0
+    local missing=0
+    # Match ![...](path) and src="path" patterns, skip URLs
+    grep -oP '(?:!\[.*?\]\(|src=")([^)"]+)' README.md 2>/dev/null | \
+        sed 's/.*(\|src="//;s/[")].*//' | \
+        grep -v '^https\?://' | \
+        while IFS= read -r img; do
+            if [[ ! -f "$img" ]]; then
+                echo -e "\033[1;33mWARN:\033[m README references missing image: $img"
+                missing=1
+            fi
+        done
+    return 0  # Warn only, never block
+}
+check_readme_images
+
+# readonly MASTER='master'
+# readonly MAIN='main'
+
+# # Function to check if this is the first commit
+# is_first_commit() {
+#     # Check if there are any commits in the repository
+#     if [ $(git rev-list --all --count) -lt 2 ]; then
+#         return 0  # True, this is the first commit
+#     else
+#         return 1  # False, not the first commit
+#     fi
+# }
+
+# while read local_ref local_sha1 remote_ref remote_sha1
+# do
+#     if [[ "${remote_ref##refs/heads/}" = $MASTER || "${remote_ref##refs/heads/}" = $MAIN ]]; then
+#         if is_first_commit; then
+#             echo -e "\033[0;32mAllowing first commit to be pushed to\033[m \033[1;34m${remote_ref##refs/heads/}\033[m \033[0;32mbranch\033[m"
+#         else
+#             echo -e "\033[0;32mDo not push to\033[m \033[1;34m${remote_ref##refs/heads/}\033[m \033[0;32mbranch\033[m"
+#             exit 1
+#         fi
+#     fi
+# done

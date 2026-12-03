@@ -1,0 +1,2484 @@
+{
+    "experiment": "exp_scholar_citations",
+    "description": "Three-state verification of every \\citep{} entry. CrossRef-local is the primary backend; OpenAlex-local is consulted as a fallback for entries CrossRef cannot resolve. See docs/design/scitex-scholar-integration.md.",
+    "bib_path": "paper/01_manuscript/contents/bibliography.bib",
+    "backends_used": [
+        "crossref-local"
+    ],
+    "snapshot": {
+        "source": "crossref-local",
+        "n_records": -1,
+        "n_fts": -1,
+        "db_path": "",
+        "accessed_at": "2026-04-18T09:20:07.816179Z"
+    },
+    "snapshot_version": "crossref-local:2026-04-18",
+    "openalex_snapshot": null,
+    "openalex_snapshot_version": null,
+    "n_total_refs": 225,
+    "n_verified": 170,
+    "n_unverifiable": 55,
+    "n_contradicted": 0,
+    "n_promoted_by_openalex": 0,
+    "per_entry": [
+        {
+            "source_key": "Jiang2025_AgenticReviewer",
+            "identifier": null,
+            "title": "Stanford Agentic Reviewer: {AI}-Driven Paper Review with Near-Human Performance",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Zhu2026_PaperBanana",
+            "identifier": null,
+            "title": "{PaperBanana}: Automating Academic Illustration for {AI} Scientists",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Paszke2019_PyTorch",
+            "identifier": null,
+            "title": "{PyTorch}: An Imperative Style, High-Performance Deep Learning Library",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Popper1959",
+            "identifier": null,
+            "title": "The Logic of Scientific Discovery",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Ioannidis2005_WhyMost",
+            "identifier": "10.1371/journal.pmed.0020124",
+            "title": "Why Most Published Research Findings Are False",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "428165707169248ac3b369917579b4106788ea658af68629c5cca71e5c8d29d6",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Munafo2017_Manifesto",
+            "identifier": "10.1038/s41562-016-0021",
+            "title": "A manifesto for reproducible science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "44c68a3d821b94f1278ed85b3a049ddb612998591de77a835dcd0fe93837f305",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "OpenScience2015_Estimating",
+            "identifier": "10.1126/science.aac4716",
+            "title": "Estimating the reproducibility of psychological science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "682a899aed66204ac288f0d51dd212c01ab1ef968ffafe00850dd0825d4e0c1c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "LeCun2015_DeepLearning",
+            "identifier": "10.1038/nature14539",
+            "title": "Deep learning",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "a635df109e53e552dfb89d08051a0df51c404646ec80ecc7dc81793c2d7e7eb3",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Nature2023_ChatGPT",
+            "identifier": "10.1038/d41586-023-00191-1",
+            "title": "Tools such as {ChatGPT} threaten transparent science; here are our ground rules for their use",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database",
+                "Missing author list"
+            ],
+            "resolution_hash": "77464d452a6301795ef5817f2d6f09f0e6a1f5bd1e80d5cf2e1555e794d1aaac",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Singhal2023_LLM",
+            "identifier": "10.1038/s41586-023-06291-2",
+            "title": "Large language models encode clinical knowledge",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b77c7d120665868e558b218ce425fcdd90d52d785ee0db518c34dd7c268c35f1",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Ewels2020_nfcore",
+            "identifier": "10.1038/s41587-020-0439-x",
+            "title": "The nf-core framework for community-curated bioinformatics pipelines",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "784f73e235025827f9b37a48e832dc75133e1c9398418c6491e4352eb941089c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Leipzig2021_Metadata",
+            "identifier": "10.1016/j.patter.2021.100322",
+            "title": "The role of metadata in reproducible computational research",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "8be3bae411183d809b46d793abefaaee0b40c817531f8ea90b69abe26ae549b7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Waskom2021_Seaborn",
+            "identifier": "10.21105/joss.03021",
+            "title": "seaborn: statistical data visualization",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "8bf04d35704442febb5abf102566d6ab0a25288e06c93381e6f360824ebc04a8",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "vanderWalt2014_Scikitimage",
+            "identifier": "10.7717/peerj.453",
+            "title": "scikit-image: image processing in {Python}",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "7db3175db2fb24af0f97bd4188260878d8142729b321d7293005cde010e6fed4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wickham2019_Tidyverse",
+            "identifier": "10.21105/joss.01686",
+            "title": "Welcome to the Tidyverse",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "fba11baeeb4be256fdf230b73e10af6be7c4bd6953b86db717e9df0bdf0b257e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Hart2016_TenRulesStorage",
+            "identifier": "10.1371/journal.pcbi.1005097",
+            "title": "Ten Simple Rules for Digital Data Storage",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "14619eca560c7798d6b6fb06d6dec16ade835851ae002d292a4f1dcbad5874ca",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wicherts2011_Willingness",
+            "identifier": "10.1371/journal.pone.0026828",
+            "title": "Willingness to Share Research Data Is Related to the Strength of the Evidence and the Quality of Reporting of Statistical Results",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "b512831ab2a80442699816b428110686ebf98a6ea118732cbe1434c2b938f0b7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Noble2009_QuickGuide",
+            "identifier": "10.1371/journal.pcbi.1000424",
+            "title": "A Quick Guide to Organizing Computational Biology Projects",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "9afe74ddd1f121ceafd9c9ee7686394e677c4a4df3d424698845044f260f4cc6",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Teytelman2018_NoExcuses",
+            "identifier": "10.1038/d41586-018-06008-w",
+            "title": "No more excuses for non-reproducible methods",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "5ebf8ecafc055592af05cf2e5769aca316fef52d7d2c846db8efc5df4ea6514d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Gibney2019_AIReproducibility",
+            "identifier": "10.1038/d41586-019-03895-5",
+            "title": "This {AI} researcher is trying to ward off a reproducibility crisis",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "e7937d89b179a43bfccef96c12ce19141e41fe1c9f387f8c94a4729a64e4247c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Mirdita2022_ColabFold",
+            "identifier": "10.1038/s41592-022-01488-1",
+            "title": "{ColabFold}: making protein folding accessible to all",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "78cf399946a516e170230086c106c7c9d888332c4762f23024dbd0c018a3ea3c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Jumper2021_AlphaFold",
+            "identifier": "10.1038/s41586-021-03819-2",
+            "title": "Highly accurate protein structure prediction with {AlphaFold}",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6bb3fbefd1bfbe1305d91e839ccd7d8f376de13fbd3887f5d4cce98f54dbaf16",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Campanella2019_Pathology",
+            "identifier": "10.1038/s41591-019-0508-1",
+            "title": "Clinical-grade computational pathology using weakly supervised deep learning on whole slide images",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "4c196142e776ef95378d2dbc5f86d89dc47c33808fa9771a49f5ea75cf9b1c54",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Berg2019_ilastik",
+            "identifier": "10.1038/s41592-019-0582-9",
+            "title": "ilastik: interactive machine learning for (bio)image analysis",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "3138d8dc70acf033b4e3a1e37fd85ad00ef63208621d2346a0f78786c347543a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Isensee2020_nnUNet",
+            "identifier": "10.1038/s41592-020-01008-z",
+            "title": "nn{U}-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "e958197112f587dce9078ae4b05af20cf8ceb5ceac496cb746d873b598c5b523",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Domenech2020_mlexperiment",
+            "identifier": "10.1088/1742-6596/1603/1/012025",
+            "title": "ml-experiment: A Python framework for reproducible data science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "350947c5a7db8eb6bfa503a06a4c794ed408d1ca6c353c5c5b37725b330b08c1",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Pedregosa2011_Scikitlearn",
+            "identifier": null,
+            "title": "Scikit-learn: Machine Learning in {Python}",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "McKinney2010_Pandas",
+            "identifier": "10.25080/Majora-92bf1922-00a",
+            "title": "Data Structures for Statistical Computing in {Python}",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Hunter2007_Matplotlib",
+            "identifier": "10.1109/MCSE.2007.55",
+            "title": "Matplotlib: A 2D Graphics Environment",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Perez2007_IPython",
+            "identifier": "10.1109/MCSE.2007.53",
+            "title": "{IPython}: A System for Interactive Scientific Computing",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Kluyver2016_Jupyter",
+            "identifier": "10.3233/978-1-61499-649-1-87",
+            "title": "Jupyter Notebooks -- a publishing format for reproducible computational workflows",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b3d402f713ed09892f3356f9472602a5a659186b2c762838445b9393097ba2df",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Vaswani2017_Attention",
+            "identifier": null,
+            "title": "Attention is All You Need",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Brown2020_GPT3",
+            "identifier": null,
+            "title": "Language Models are Few-Shot Learners",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Devlin2019_BERT",
+            "identifier": null,
+            "title": "{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Boulesteix2015_ML",
+            "identifier": "10.1371/journal.pone.0061562",
+            "title": "A plea for neutral comparison studies in computational sciences",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "1339f32fc52095562701b228b9887cd2fc26777499a144bd324bdefc67aae2c4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Pineau2021_MLReproducibility",
+            "identifier": null,
+            "title": "Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Gundersen2018_State",
+            "identifier": "10.1609/aaai.v32i1.11503",
+            "title": "State of the Art: Reproducibility in Artificial Intelligence",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "cf351b5a997e9e429ad25e97ae2955a5be4db264f5842b034f517dd93e739f6b",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Hutson2018_Artificial",
+            "identifier": "10.1126/science.359.6377.725",
+            "title": "Artificial intelligence faces reproducibility crisis",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "a19aa55876d18f77a556afceac43efb69710958eed73b609842f6e96d1b8ab1a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Perkel2018_Why",
+            "identifier": "10.1038/d41586-018-07196-1",
+            "title": "Why Jupyter is data scientists' computational notebook of choice",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "fc66d0a68d794907667a5408c9e8bcd186c948da0f19c753dd699b4282327a45",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Ram2013_Git",
+            "identifier": "10.1186/1751-0473-8-7",
+            "title": "Git can facilitate greater reproducibility and increased transparency in science",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "f667b59aba9681995122e104bc35fdb47a1a78e9e98ab10d5b3523f7998cf796",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Blischak2016_QuickIntro",
+            "identifier": "10.1371/journal.pcbi.1004668",
+            "title": "A Quick Introduction to Version Control with Git and {GitHub}",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "92281f89605fe93b632f682e169824db6eabfe4645e91089f434bba4dd090a74",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Peikert2021_Reproducible",
+            "identifier": "10.5964/qcmb.3763",
+            "title": "A Reproducible Data Analysis Workflow With {R} {Markdown}, {Git}, {Make}, and {Docker}",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "224b1b8fa9ee72bc8aee5b1a798cd6bd50e3d837891575f5cf809f2a4a7789ca",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Fanelli2018_Science",
+            "identifier": "10.1073/pnas.1708272114",
+            "title": "Opinion: Is science really facing a reproducibility crisis, and do we need it to?",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "ebd9221fa0d2f076e2b21008f340888de50bc0f22d534595c14d8f14c8b2f33a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Begley2012_Drug",
+            "identifier": "10.1038/483531a",
+            "title": "Raise standards for preclinical cancer research",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "cf86ef6a02b1dd88ceb3d064a87470f0f3f9994a65ed5fcc792b8a0271dbc6d6",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Prinz2011_Believe",
+            "identifier": "10.1038/nrd3439-c1",
+            "title": "Believe it or not: how much can we rely on published data on potential drug targets?",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "fdaee832825f01db90cd9eab0f8525a0c1716c0c060d69948abeda9be0a070b2",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Camerer2016_Evaluating",
+            "identifier": "10.1126/science.aaf0918",
+            "title": "Evaluating replicability of laboratory experiments in economics",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "49818991652363dbccff681dd1a3fb0d8bedc59f30e659e0ba3f42127d37c1c7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Stodden2018_Empirical",
+            "identifier": "10.1073/pnas.1708290115",
+            "title": "An empirical analysis of journal policy effectiveness for computational reproducibility",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "ccac7c18ce9783b4af2317cd9a786dadcf96ab617214df06da62f8862ef814eb",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Nosek2015_Promoting",
+            "identifier": "10.1126/science.aab2374",
+            "title": "Promoting an open research culture",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "489584cb890018450b6bc6c41dc6ce972a1f7ce3e26cc3f62ad53d51febc70d0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Baggerly2009_Deriving",
+            "identifier": "10.1214/09-AOAS291",
+            "title": "Deriving chemosensitivity from cell lines: Forensic bioinformatics and reproducible research in high-throughput biology",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Gentleman2007_Statistical",
+            "identifier": "10.1198/106186007X178663",
+            "title": "Statistical Analyses and Reproducible Research",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Buckheit1995_WaveLab",
+            "identifier": "10.1007/978-1-4612-2544-7_5",
+            "title": "WaveLab and Reproducible Research",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "a519987de66051225a7fb75161f23d3bbd5acc684b9fcc3b5c3c181af41a4a1c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Leek2015_Opinion",
+            "identifier": "10.1073/pnas.1421412111",
+            "title": "Opinion: Reproducible research can still be wrong: Adopting a prevention approach",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "52b83c711c90e8458c7d66075d224c3557f0d7df80ffc38735d7209c3a4d484b",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Marwick2018_Packaging",
+            "identifier": "10.1080/00031305.2017.1375986",
+            "title": "Packaging Data Analytical Work Reproducibly Using {R} (and Friends)",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "6266866449d5e3c35ef87095036f1b077b0be643d1b7bea3a3e531b52eac8f30",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Pashler2012_Replicability",
+            "identifier": "10.1177/1745691612465253",
+            "title": "Editors' Introduction to the Special Section on Replicability in Psychological Science: A Crisis of Confidence?",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "c200ed5503972177b6ee1d75a2d1a26f342bc6e0bc0cc75eb76b10d761f0d14e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Nust2020_TenRules",
+            "identifier": "10.1371/journal.pcbi.1008316",
+            "title": "Ten simple rules for writing Dockerfiles for reproducible data science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6ca215af7e694a24010b0450caa328a38db2ed0b33c286cd9afddcdbc76d1dc1",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Buzsaki2015",
+            "identifier": "10.1002/hipo.22488",
+            "title": "Hippocampal sharp wave-ripple: A cognitive biomarker for episodic memory and planning",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "e5c0677d74e3abc8fb947ea0b987b6fd87d82115946099574f69d5ff435ca811",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Murta2015_noWorkflow",
+            "identifier": "10.1007/978-3-319-16462-5_6",
+            "title": "no{W}orkflow: capturing and analyzing provenance of scripts",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "fa5fa34c62b397eb5b1f9bb8e417610f71143aa204aa67e921eedab35d549424",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Davison2012_Sumatra",
+            "identifier": "10.1109/MCSE.2012.41",
+            "title": "Automated capture of experiment context for easier reproducibility in computational research",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Chirigati2016_ReproZip",
+            "identifier": "10.1145/2882903.2899401",
+            "title": "{ReproZip}: Computational Reproducibility With Ease",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "65b99d18a0d81fbe1c2df992c2ee6e4cb2929b850adc0eaa6d80eb112ea775fd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Greff2017_Sacred",
+            "identifier": "10.25080/shinma-7f4c6e7-008",
+            "title": "The Sacred Infrastructure for Computational Research",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "e449a9a8484a61d7228be6eea9a3886a78daeb7bbfb91a3d25f7a598a9497a64",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Biewald2020_WandB",
+            "identifier": null,
+            "title": "Experiment Tracking with {Weights} \\& {Biases}",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Kuprieiev2023_DVC",
+            "identifier": "10.5281/zenodo.7680154",
+            "title": "{DVC}: Data Version Control -- Git for Data \\& Models",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Pachyderm2022",
+            "identifier": null,
+            "title": "Pachyderm: Data Versioning, Data Pipelines, and Data Lineage",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Soiland-Reyes2022_ROCrate",
+            "identifier": "10.3233/DS-210053",
+            "title": "Packaging research artefacts with {RO-Crate}",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "W3C2013_PROVO",
+            "identifier": null,
+            "title": "{PROV-O}: The {PROV} Ontology",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Crusoe2022_CWL",
+            "identifier": "10.1145/3486897",
+            "title": "Methods included: Standardizing computational reuse and portability with the {Common Workflow Language}",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "d779e21b5d877b7b166a144360556375a8c58122673a2bc61ef1e54d5af44437",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Pavlichenko2023_CodaLab",
+            "identifier": null,
+            "title": "{CodaLab} Competitions: An Open Source Platform to Organize Scientific Challenges",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Ramakrishnan2023_Renku",
+            "identifier": null,
+            "title": "Renku: A Platform for Sustainable Data Science",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Foster2017_OSF",
+            "identifier": "10.5195/jmla.2017.88",
+            "title": "Open Science Framework ({OSF})",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "18016d0355b8192c4bf825400a98f2d5a4eda74c457e5c1132fdb6734e77016f",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Newman2022_Sigstore",
+            "identifier": "10.1145/3548606.3560596",
+            "title": "Sigstore: Software Signing for Everybody",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "9f073f308994adceac4c3b09ca284a7c28d471c958aa700e7d621ceca6a2a65d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Rekor2022",
+            "identifier": null,
+            "title": "Rekor: Transparency Log for Software Supply Chain",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Jayaram2018_MOABB",
+            "identifier": "10.1088/1741-2552/aadea0",
+            "title": "{MOABB}: trustworthy algorithm benchmarking for {BCIs}",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "f0a0da8534f20b8bf25bb733c0cf9f5778b023f385ea06cc20fb538f6eaea623",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Dan2024_SzCORE",
+            "identifier": "10.3929/ethz-b-000695780",
+            "title": "{SzCORE}: Seizure Community Open-Source Research Evaluation framework for the validation of electroencephalography-based automated seizure detection algorithms",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Zaharia2018_MLflow",
+            "identifier": null,
+            "title": "Accelerating the Machine Learning Lifecycle with {MLflow}",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Oldenburg1665",
+            "identifier": "10.1098/rstl.1665.0001",
+            "title": "Epistle Dedicatory",
+            "status": "verified",
+            "issues": [
+                "Missing author list"
+            ],
+            "resolution_hash": "e83572bc780650cb1914f44eef366296c8c555dab0c3f59be2eabd5541ff921c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Merton1942",
+            "identifier": null,
+            "title": "Science and Technology in a Democratic Order",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Lariviere2015",
+            "identifier": "10.1371/journal.pone.0127502",
+            "title": "The Oligopoly of Academic Publishers in the Digital Era",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "ab8ec9b16c4bec2fb6facfbed71422fccd6b8f6966fef6f04acf09dcd1541c36",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Stallman1985",
+            "identifier": null,
+            "title": "The {GNU} Manifesto",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "PubMed2025",
+            "identifier": "10.1038/d41586-025-00674-3",
+            "title": "`{O}mg, did {PubMed} go dark?' {B}lackout stokes fears about database's future",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "ICC2025",
+            "identifier": null,
+            "title": "{ICC} Adopts Open-Source Software to Strengthen Technological Autonomy",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Lu2024_AIScientist",
+            "identifier": null,
+            "title": "The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "OpenAI2026_Prism",
+            "identifier": null,
+            "title": "Prism: A Free, {LaTeX}-Native Workspace for Scientists",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "AI2_2025_Asta",
+            "identifier": null,
+            "title": "Asta: A New Standard for Trustworthy {AI} Agents in Science",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Google2024_DeepResearch",
+            "identifier": null,
+            "title": "Gemini Deep Research",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Ansari2026_NeurIPSHallucination",
+            "identifier": null,
+            "title": "Compound Deception in Elite Peer Review: A Failure Mode Taxonomy of 100 Fabricated Citations at {NeurIPS} 2025",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Idahl2024_OpenReviewer",
+            "identifier": null,
+            "title": "{OpenReviewer}: A Specialized Large Language Model for Generating Critical Scientific Paper Reviews",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Huang2024_Hallucination",
+            "identifier": "10.1145/3703155",
+            "title": "A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "bfd30c6c88c9be6efbf61c8e0fbdcb347b7110d458208aabaa381308efc3d41a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Bornmann2015_Growth",
+            "identifier": "10.1002/asi.23329",
+            "title": "Growth Rates of Modern Science: A Bibliometric Analysis Based on the Number of Publications and Cited References",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "95b8699bef48476dc2f38fccdadf0f25ea1ac9d0a5cb23d4962b1cabdfa28c90",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Kovanis2016_GlobalBurden",
+            "identifier": "10.1371/journal.pone.0166387",
+            "title": "The Global Burden of Journal Peer Review in the Biomedical Literature: Strong Imbalance in the Collective Enterprise",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "396f50754c3897ac773e84ff2b4ce37ce1eec7b1bbfec71f90f3bc60f40d60a0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Fox2017_Recruitment",
+            "identifier": "10.1186/s41073-017-0027-x",
+            "title": "Recruitment of Reviewers is Becoming Harder at Some Journals: A Test of the Influence of Reviewer Fatigue at Six Journals in Ecology and Evolution",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "873c5f1d54ea4227728178f66bed50b310c5e9b95d1460a7dd1ba53039b14d5d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Checco2021_AIReview",
+            "identifier": "10.1057/s41599-020-00703-8",
+            "title": "{AI}-Assisted Peer Review",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "4d83221338c31e5031dab6271c56e79fb24ce4bd5ae1319ff76f25b61f4c66e0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Raymond1999_Cathedral",
+            "identifier": null,
+            "title": "The Cathedral and the Bazaar: Musings on Linux and Open Source by an Accidental Revolutionary",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Wittek2020_bloxberg",
+            "identifier": "10.3389/fbloc.2020.546264",
+            "title": "Integrating bloxberg's Proof of Existence Service With {MATLAB}",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "36edb92876520aa01bc19477cd8262f0cd8a14bcfee1b0881c489aa891adff46",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wittek2021_ROCL",
+            "identifier": "10.1109/ICBC51069.2021.9461139",
+            "title": "A Blockchain-Based Approach to Provenance and Reproducibility in Research Workflows",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Dai2018_TrialChain",
+            "identifier": null,
+            "title": "{TrialChain}: A Blockchain-Based Platform to Validate Data Integrity in Large, Biomedical Research Studies",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "NIST2015_SHA256",
+            "identifier": "10.6028/NIST.FIPS.180-4",
+            "title": "Secure Hash Standard ({SHS})",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Wang2026_ScienceClaw",
+            "identifier": null,
+            "title": "Autonomous Agents Coordinating Distributed Discovery Through Emergent Artifact Exchange",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Gottweis2025_AICoScientist",
+            "identifier": "10.48550/arXiv.2502.18864",
+            "title": "{AI} co-scientist",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Karpathy2025_autoresearch",
+            "identifier": null,
+            "title": "autoresearch: Automated Machine Learning Research",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Adam2026_AICoScientist",
+            "identifier": "10.1038/s41591-026-04275-z",
+            "title": "The {AI} co-scientist is here",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Siegel2024_CoreBench",
+            "identifier": "10.48550/arXiv.2409.11363",
+            "title": "{CORE-Bench}: Fostering the credibility of published research through a computational reproducibility agent benchmark",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Starace2025_PaperBench",
+            "identifier": "10.48550/arXiv.2504.01848",
+            "title": "{PaperBench}: Evaluating {AI}'s ability to replicate {AI} research",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Future2025_BixBench",
+            "identifier": null,
+            "title": "{BixBench}: A benchmark for bioinformatics notebook capsules",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Balan2025_DAG",
+            "identifier": "10.48550/arXiv.2503.22573",
+            "title": "A framework for cryptographic verifiability of end-to-end {AI} pipelines",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "AIBOM2026",
+            "identifier": null,
+            "title": "Operationalising {AI} bills of materials for verifiable {AI} provenance",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "DeScAI2025",
+            "identifier": null,
+            "title": "The {DeScAI} framework: A five-stratum analysis of decentralized science projects",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Kaal2024",
+            "identifier": null,
+            "title": "A {DAG}-based framework for auditing {AI} agent behavior",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Kapoor2024_Leakage",
+            "identifier": "10.1016/j.patter.2023.100804",
+            "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "03f4ed9769d46d48836647752b8f5fe7215e6eb1a17d8eac6f5e45a833c719c9",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "NatureEditorial2024_Reproducibility",
+            "identifier": null,
+            "title": "Editorial: {AI}-generated science demands a new layer of verification",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Thorp2025_Transparency",
+            "identifier": null,
+            "title": "Resisting {AI} slop",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Moreau2013_PROV",
+            "identifier": null,
+            "title": "{PROV-DM}: The {PROV} data model",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Baker2016_Reproducibility",
+            "identifier": "10.1038/533452a",
+            "title": "1,500 scientists lift the lid on reproducibility",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "00879d4aacfdf54ef6bf837c9dbcb207f9ed8cd22872d5557950dc97c00adc03",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Peng2011_ReproducibleResearch",
+            "identifier": "10.1126/science.1213847",
+            "title": "Reproducible Research in Computational Science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "eebe6474ac709ce68c70f491d33e6369461fcc4e2efb56b1df53c746e7806d74",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Stodden2016_Enhancing",
+            "identifier": "10.1126/science.aah6168",
+            "title": "Enhancing reproducibility for computational methods",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "f282f3e60889d1553958382837fd63e30373c466fbea2f62944a5995fde563c4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Sandve2013_TenRules",
+            "identifier": "10.1371/journal.pcbi.1003285",
+            "title": "Ten Simple Rules for Reproducible Computational Research",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "1e8bed3b964d96d85db8c38f2adfb35418285b61879e6a9aa54ed287702674e0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wilson2017_GoodEnough",
+            "identifier": "10.1371/journal.pcbi.1005510",
+            "title": "Good enough practices in scientific computing",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "5fadae16ff32e710c861e1b63d8be4a43d0004ca6c72d27fca5635713cd17249",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Yamada2025_AIScientistV2",
+            "identifier": null,
+            "title": "The {AI} {Scientist}-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search",
+            "status": "unverifiable",
+            "issues": [
+                "No valid DOI found"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "Hagen2025_EvaluatingAIScientist",
+            "identifier": "10.1145/3769733.3769747",
+            "title": "Evaluating {Sakana}'s {AI} {Scientist}: Bold Claims, Mixed Results, and a Promising Future?",
+            "status": "unverifiable",
+            "issues": [
+                "DOI not found in database"
+            ],
+            "resolution_hash": null,
+            "snapshot_version": null,
+            "backend": null
+        },
+        {
+            "source_key": "10_5194_egusphere-egu22-11270",
+            "identifier": "10.5194/egusphere-egu22-11270",
+            "title": "Freva, a software framework for the Earth System community. Overview and and new features.",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "cc471a4111f165ac05ea126709eea0aef7669380cc288af3d89ff43be9c91e30",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1029_2022ea002469",
+            "identifier": "10.1029/2022ea002469",
+            "title": "PING-Mapper: open-source software for automated benthic imaging and mapping using recreation-grade sonar",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "c6cdd3ba8f5ace7431e34eb47f97bbe0ed8626f458dd74df2a3e59b88240c3d8",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_21203_rs_3_rs-965097_v1",
+            "identifier": "10.21203/rs.3.rs-965097/v1",
+            "title": "METABOLIC: High-Throughput Profiling of Microbial Genomes for Functional Traits, Metabolism, Biogeochemistry, and Community-scale Functional Networks",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "32eda0ced2be2d17252ecc4ec1fc0a80c4adcd187ec157b818b647e209eddf4c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_31219_osf_io_8dnjz",
+            "identifier": "10.31219/osf.io/8dnjz",
+            "title": "Integrative biological simulation praxis: Considerations from physics, philosophy, and data/model curation practices",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6c7596fa05e462e17b7d47ef2acbd93a5a689f5c09f4af98143e1b481a44d301",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_21504_10962_172169",
+            "identifier": "10.21504/10962/172169",
+            "title": "Design patterns and software techniques for large-scale, open and reproducible data reduction",
+            "status": "verified",
+            "issues": [
+                "Missing publication year"
+            ],
+            "resolution_hash": "3d681c050bec4b9c6e28ab992c8922481bfcbce18b61fc0e60c9de07f148d552",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1071_ch23039",
+            "identifier": "10.1071/ch23039",
+            "title": "Perspectives and opinions from scientific leaders on the evolution of data-independent acquisition for quantitative proteomics and novel biological applications",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "ef2c18e9631b59dee67899123c10481b8b629625224db05c5375890a120562c3",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1111_2041-210x_13286",
+            "identifier": "10.1111/2041-210x.13286",
+            "title": "The <scp>nlrx r</scp> package: A next\u2010generation framework for reproducible NetLogo model analyses",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "31366e94df46de029c7e159aa28b0e8619d537fb02dbd927a8b489872364c1e0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu23-9235",
+            "identifier": "10.5194/egusphere-egu23-9235",
+            "title": "Long-term Reproducibility for Jupyter Notebook",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "f0018559f6d112cf0a346ec908e011f6aee2c20df17f8fe11f1d35be9b51125c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1158_2326-6066_imm2016-a022",
+            "identifier": "10.1158/2326-6066.imm2016-a022",
+            "title": "Abstract A022: Computational pipeline for a personalized genomic vaccine trial",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "110f5d93210fa66c016b558f2e108bb7ebca4baf5b530f29683568958653ceb6",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1017_cts_2017_78",
+            "identifier": "10.1017/cts.2017.78",
+            "title": "2469",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "f23a24e2593ea3f7ca593ea784efb7bdceca9d5e1d60a1df8ba255ed613d1589",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_2218_ijdc_v15i1_698",
+            "identifier": "10.2218/ijdc.v15i1.698",
+            "title": "Curated Archiving of Research Software Artifacts: Lessons Learned from the French Open Archive (HAL)",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6d12f7b0139b26f85f22097cf18892a8f535f4ecd24098fcef2200adb2daa897",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_7554_elife_95135_2",
+            "identifier": "10.7554/elife.95135.2",
+            "title": "The NeuroML ecosystem for standardized multi-scale modeling in neuroscience",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "14b20dba9abfe940ee358fb4e311f17d2fa1643bf0865c14c8f841412bc3c7b0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1038_s41467-024-49777-x",
+            "identifier": "10.1038/s41467-024-49777-x",
+            "title": "A data science roadmap for open science organizations engaged in early-stage drug discovery",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "5459c0abf8e8a7583ab5e0a87586da9d4babdc6ba63cb8b5f25ed03581ff4a27",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_551762",
+            "identifier": "10.1101/551762",
+            "title": "Patterns, Profiles, and Parsimony: dissecting transcriptional signatures from minimal single-cell RNA-seq output with SALSA",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "63ae1e60435b211c7a6283ec64580bf17fb7079bb84ea658010a71d1e2b1d716",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_agile-giss-1-1-2020",
+            "identifier": "10.5194/agile-giss-1-1-2020",
+            "title": "Preface",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6adeeca090fb09c805b469a05018c07b01e40109d583a0b023e600718cfe70a4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_26434_chemrxiv-2024-fqq27",
+            "identifier": "10.26434/chemrxiv-2024-fqq27",
+            "title": "SLMat: A Comprehensive Serverless Toolkit for Advanced Materials Design",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "7d6403dfe7303efd45b29b000dc61697da5f594922d45ce6dcf6b9a2704ebc4e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1096_fasebj_2019_33_1_supplement_640_2",
+            "identifier": "10.1096/fasebj.2019.33.1_supplement.640.2",
+            "title": "An open source bioinformatic pipeline to decipher how the human milk metabolome protects infants from pediatric obesity",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "20b88625929bd0b90abbae7da139f716088b74ce9a6fd24063f1746ed57f8d70",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1017_s1431927621012241",
+            "identifier": "10.1017/s1431927621012241",
+            "title": "Community-Driven Methods for Open and Reproducible Software Tools for Analyzing Datasets from Atom Probe Microscopy",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "8ac15e4cb2f635a1c5a61a19b0458e40238de3fac1ea95bfaba6478aeb5b61b3",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1002_cpe_1447",
+            "identifier": "10.1002/cpe.1447",
+            "title": "Benchmarking workflow discovery: a case study from bioinformatics",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "3652cf5dface94aa06abd74cae509df9aef364fc7f4348578fd57d2260bb3471",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3758_s13428-020-01436-x",
+            "identifier": "10.3758/s13428-020-01436-x",
+            "title": "Sharing and organizing research products as R packages",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "96f3f03e64ff1cdd16d7ab828dc9fac46f35eb7965910caef35bf2bd67cb28ba",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2023_10_16_562462",
+            "identifier": "10.1101/2023.10.16.562462",
+            "title": "V-pipe 3.0: a sustainable pipeline for within-sample viral genetic diversity estimation",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "37298ef8c406a826ef099caba377a306605a333c9a3bcb6e106f9ba34c7b6fbd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_358754",
+            "identifier": "10.1101/358754",
+            "title": "Rice Galaxy: an open resource for plant science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "e1d3f00f3ace085b62abeff5be8162fec1cf486573c3f9f49987f8ddd0e11e43",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1111_jeb_14230",
+            "identifier": "10.1111/jeb.14230",
+            "title": "Implementing code review in the scientific workflow: Insights from ecology and evolutionary biology",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "0f1b302348be7f48cfa93ef6b4fa7b205c196948670d1a2fe6238108f196947a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2023_12_05_570077",
+            "identifier": "10.1101/2023.12.05.570077",
+            "title": "Automation of Experimental Workflows for High Throughput Robotic Cultivations",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "320392509e2c3892708a03542d8cbaccb13e19f15dbc21baf995a33760f05188",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1177_25152459211017853",
+            "identifier": "10.1177/25152459211017853",
+            "title": "Leveraging Containers for Reproducible Psychological Research",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "11382073e74cbc90749d3b44806455db043893004a4d0bc3787090b17e272174",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1093_eurpub_ckac129_470",
+            "identifier": "10.1093/eurpub/ckac129.470",
+            "title": "Improving PHIRI performance and scalability: working within EGI-ACE",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "35a15adc0b5b916881ca8cceeed66e6aff7afa2feceb803f846d628c92ec68b3",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1158_1538-7445_am2023-2073",
+            "identifier": "10.1158/1538-7445.am2023-2073",
+            "title": "Abstract 2073: Genomics to Notebook (g2nb): Extending the electronic notebook to address the needs of cancer bioinformatics",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "e120de6423ad2ee1da14cd2fda6a87060313bdecae29e8991a64ed7450ecdc34",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_59350_msr5b-vgq33",
+            "identifier": "10.59350/msr5b-vgq33",
+            "title": "The prequel to the drake R package",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "7a466422a5a0105a2424e5f70bec6ac368842d8aa705d580ff0dc42f5054c423",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1158_1538-7445_canevol23-pr015",
+            "identifier": "10.1158/1538-7445.canevol23-pr015",
+            "title": "Abstract PR015: Interpretable computational pathology reveals that vascular networks reflect evolutionary dynamics in kidney cancer",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "fad7c957a594f6f7c71056cf136d4a4bd154d8b18747f297be7495d03d701efb",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1002_rcm_6724",
+            "identifier": "10.1002/rcm.6724",
+            "title": "7<sup>th</sup> International Symposium on Enabling Technologies for Life Sciences (ETP)",
+            "status": "verified",
+            "issues": [
+                "Missing author list"
+            ],
+            "resolution_hash": "ac1196c529461271bc22dd7127a85ce06d52142ee1076cd2acc8334f2a434e01",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1371_journal_pone_0296785",
+            "identifier": "10.1371/journal.pone.0296785",
+            "title": "Kuura\u2014An automated workflow for analyzing WES and WGS data",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "5f18ea922722f6431353076ae9531dc5dbf5f8d9aa63109777e48a99571fc5dd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_2218_ijdc_v18i1_940",
+            "identifier": "10.2218/ijdc.v18i1.940",
+            "title": "Reproducible and Attributable Materials Science Curation Practices: A Case Study",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "6cab8fca2fec9a003d3da43926148b54d3b61fee829f17189360068ead5a964f",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_18517_ijods_2_1_38-46_2021",
+            "identifier": "10.18517/ijods.2.1.38-46.2021",
+            "title": "PY-METEO-NUM: Dockerized Python Notebook  Environment for Portable Data Analysis Workflows in Indonesian Atmospheric Science Communities",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "de498831cb64619df302116bbcf56e55ba9bbd7b382056aa0a064581a6702be2",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_14778_3447689_3447712",
+            "identifier": "10.14778/3447689.3447712",
+            "title": "Fine-grained lineage for safer notebook interactions",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "359dd07529cf1817dbcdf2b7524c8536bb0e7201b4b3d80abc72fe4c4e99f56e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1111_gean_12302",
+            "identifier": "10.1111/gean.12302",
+            "title": "Evolution of Urban Patterns: Urban Morphology as an Open Reproducible Data Science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "ca6087712c3cadaf310c644b2cf32210c07423196bfcb8050249b975c51b1298",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1175_bams-d-18-0243_1",
+            "identifier": "10.1175/bams-d-18-0243.1",
+            "title": "Enabling Immediate Access to Earth Science Models through Cloud Computing: Application to the GEOS-Chem Model",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "9bf52d5660de4a2eea89e465eb4bddbbf0fc7a5a67d8a9006695c5aefdcc5521",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1186_1756-0500-1-63",
+            "identifier": "10.1186/1756-0500-1-63",
+            "title": "SigWin-detector: a Grid-enabled workflow for discovering enriched windows of genomic features related to DNA sequences",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "774b6cf8d1d7c25e019bc21d2b513eecb981dffe49a6f609e23bdd6dba57fb6c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1680_wama_2010_163_1_27",
+            "identifier": "10.1680/wama.2010.163.1.27",
+            "title": "Dynamic publishing in digital catchments",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "270f1c065095bea3a6922fb42e744b13f86e07a77ec42cb7214ee913e485c4cd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1093_bioinformatics_btab876",
+            "identifier": "10.1093/bioinformatics/btab876",
+            "title": "Robust disease module mining via enumeration of diverse prize-collecting Steiner trees",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "c07752b581b13ce3a5349bcc2290db846fd5d33ec7847ceb68af32d7df5e8d34",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3897_biss_2_25643",
+            "identifier": "10.3897/biss.2.25643",
+            "title": "Collections Management and High-Throughput Digitization using Distributed Cyberinfrastructure Resources",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "31a68fa7af2ad8c9c2fcee7288feada61f35d429fcdfa3d4b7f66618d816bfc2",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu22-7519",
+            "identifier": "10.5194/egusphere-egu22-7519",
+            "title": "Unified computational workflow framework for radionuclide migration assessment in deep geological repositories in clay rock",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "a5cfa1644671994fea940a020be3398023a300f6689312b650ba3950b9c75677",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu22-7854",
+            "identifier": "10.5194/egusphere-egu22-7854",
+            "title": "Application of a comprehensive workflow to characterize the petrology and mineralogy of ore samples in 3D.",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "56cc8c636a34b299ac53822a6f3eec1e70e66b2b1d5dc5ca1e10956b675ceb77",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3897_biss_7_110734",
+            "identifier": "10.3897/biss.7.110734",
+            "title": "B-Cubed: Leveraging Analysis-Ready Biodiversity Datasets and Cloud Computing for Timely and Actionable Biodiversity Monitoring",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "1f745032605eb285b55012e31d879edebad5d6fbfb3bfc539dd9324be3de91b0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1145_3632250_3632253",
+            "identifier": "10.1145/3632250.3632253",
+            "title": "SC is Ready to Deliver Comfirmable Research",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "9479f4d52c8bd8544bd2d56cb512a1ae612d8793408b8edcbc0be4914e72f52a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1002_2017wr020480",
+            "identifier": "10.1002/2017wr020480",
+            "title": "Reply to comment by A\u00f1el on \u201cMost computational hydrology is not reproducible, so is it really science?\u201d",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "a6ffaf8e6cd8dea0b4c9eb0b2b8a5443a49ef41ae1339094846fc6e2f29a92db",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu2020-19453",
+            "identifier": "10.5194/egusphere-egu2020-19453",
+            "title": "Accessing environmental time series data in R from Sensor Observation Services with ease",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "3e3ecd3e13ab3c6cfc54e13de520221dab46f9b61b9f0611e98806a173b78723",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3390_ma15113868",
+            "identifier": "10.3390/ma15113868",
+            "title": "Assessment of Conventionally and Digitally Fabricated Complete Dentures: A Comprehensive Review",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "244aed2d598fcb2937ade0f23ceef3434393f962c0d24dccc46d2bfb027a6967",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu24-21722",
+            "identifier": "10.5194/egusphere-egu24-21722",
+            "title": "EarthCODE&amp;#160;",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b6241d8b965d909a5fb4129e2d4c8230f68be8983d62c9e656abec5af4787aff",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1259_bjr_20201272",
+            "identifier": "10.1259/bjr.20201272",
+            "title": "Current progress and quality of radiomic studies for predicting EGFR mutation in patients with non-small cell lung cancer using PET/CT images: a systematic review",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "bf38b12b5aed6fe64a78205800916756695209dd3803bf13e41b6fe71431e6d7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_epsc2024-778",
+            "identifier": "10.5194/epsc2024-778",
+            "title": "An Enhanced Toolset for JunoCam Images of Io with Interactive Mosaic Visualization and Segmentation-Enhanced Georeferencing",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "31dae2d70259ed3c74883525194a0bc1525360cd1203bea138b8d6ee9d252954",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3126_nje_v13i4_61271",
+            "identifier": "10.3126/nje.v13i4.61271",
+            "title": "Addressing the inequalities in global genetic studies for the advancement of Genetic Epidemiology",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "e1119f35be935bea47ada2199018a3b50eaafaed2077cfe4551c4c051acdd696",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1029_2022ea002379",
+            "identifier": "10.1029/2022ea002379",
+            "title": "Mitigation Strategies to Improve Reproducibility of Poverty Estimations From Remote Sensing Images Using Deep Learning",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "55c140268ec259166cc18b14a55607a7cd4cea9b26b7dee8b7f27a84497b47ae",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1088_2632-2153_ada0a3",
+            "identifier": "10.1088/2632-2153/ada0a3",
+            "title": "Comparing AI versus optimization workflows for simulation-based inference of spatial-stochastic systems",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "61bc981f8f248cfb5d2a09854f82a86963b494fb88c2e5893501f83610944193",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_esurf-8-995-2020",
+            "identifier": "10.5194/esurf-8-995-2020",
+            "title": "A photogrammetry-based approach for soil bulk  density measurements with an emphasis on  applications to cosmogenic nuclide analysis",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "af7cf79121866174b6615e16fd069a4101d9c3357aa5bb443478623657c4ac29",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1002_pmic_201900147",
+            "identifier": "10.1002/pmic.201900147",
+            "title": "Scalable data analysis in proteomics and metabolomics using BioContainers and workflows engines",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "0e97748f4f1e77363bddf97b90391a63817001b49dab9203a875e50f83623620",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1016_j_future_2017_01_012",
+            "identifier": "10.1016/j.future.2017.01.012",
+            "title": "Scientific workflows for computational reproducibility in the life sciences: Status, challenges and opportunities",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "e723683be361908adb9c90b691663e5f502471444ac8c495af9220b79716b247",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu23-13347",
+            "identifier": "10.5194/egusphere-egu23-13347",
+            "title": "Transparent and reproducible data analysis workflows in Earth System Modelling combining interactive notebooks and semantic data management",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "329544a8db6e5ee0d67744cd7bf4656d80d5f113f4833b7b19ba75ad3e8ddedd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu23-13768",
+            "identifier": "10.5194/egusphere-egu23-13768",
+            "title": "FAIR Notebooks: opportunities and challenges for the geoscience community",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "c9bb4da5d6aef69e31443749f6b08ee5dfb281533688165159c12e8827845e8f",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2022_02_15_480513",
+            "identifier": "10.1101/2022.02.15.480513",
+            "title": "MoveApps - a serverless no-code analysis platform for animal tracking data",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "83858935530bdddc2eb4e6a4435d41f112e1e225e47186a0478c3864dd4576f7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1088_1742-6596_1525_1_012054",
+            "identifier": "10.1088/1742-6596/1525/1/012054",
+            "title": "Vectorization of random number generation and reproducibility of concurrent particle transport simulation",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "49faf6475eb5a904cb3acd4ca49b5297a82f0bb415fa96c289ff2f2804ad934b",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_52843_cassyni_bl423s",
+            "identifier": "10.52843/cassyni.bl423s",
+            "title": "Detecting and attributing the causes of biodiversity change: needs, gaps and solutions",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "455d4d15067a2afde2b88a280fc4ba16570589d9f9d87668568f9312478ec4c9",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_7287_peerj_preprints_580v1",
+            "identifier": "10.7287/peerj.preprints.580v1",
+            "title": "Graphical illustration for explaining mass spectrum fingerprinting in microbial identification",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "549b2fd3cdcd8b77c5a02982c1ef42ccd5765ed47cc05ef3e8705e972e9c3bbd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1098_rsta_2020_0074",
+            "identifier": "10.1098/rsta.2020.0074",
+            "title": "Towards validated multiscale simulations for fusion",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "87d4a700315bc228fe665a1822e577d80b6f42296aa08887436e62588ce6f6f5",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1098_rsta_2020_0076",
+            "identifier": "10.1098/rsta.2020.0076",
+            "title": "Uncertainty quantification of dynamic earthquake rupture simulations",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "7c0ad0a795d5ac1163ede97b930fb15c2c333cf989f690df6d7d06edc5d127bf",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu21-8458",
+            "identifier": "10.5194/egusphere-egu21-8458",
+            "title": "The ICOS Carbon Portal as example of a&amp;#160; FAIR community data repository supporting scientific workflows",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "c143b7fe9feeebc945807312f1559d32af7e3bceec1b513aa5543cf9bfcdf152",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_22541_essoar_170365259_97416177_v1",
+            "identifier": "10.22541/essoar.170365259.97416177/v1",
+            "title": "Jupyter Book-based Supplemental Material: a FAIR Practice to Connect\u00a0 Research Articles with Scientific Data\u00a0\u00a0",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "54d8263af67969eedf9d3304f4e2c0391cb2fa5a7ae214d87907da21cde3fad0",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1002_cpe_5040",
+            "identifier": "10.1002/cpe.5040",
+            "title": "CyberGIS\u2010Jupyter for reproducible and scalable geospatial analytics",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "31247143aa8856d4d428a359d6650047dfc06caaa31ea93727bd5fbd795a9f33",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_26480_ees_02_2024_81_87",
+            "identifier": "10.26480/ees.02.2024.81.87",
+            "title": "DEVOPS IN CHEMISTRY AND ENVIRONMENTAL SCIENCE: A COMPREHENSIVE REVIEW OF INTERDISCIPLINARY INTEGRATION",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "eefc145828dc774e9cfff937cd5e0854719b94248a44cc7fd1ac63e26a0d2224",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1038_npre_2010_4601_1",
+            "identifier": "10.1038/npre.2010.4601.1",
+            "title": "Bio::Phylo - Phyloinformatic Analysis Using Perl",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "2b63d990b6e8c7111220c3567d2d052b0f724a49975ed5a1f825cab8a109c1b8",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_7557_5_4910",
+            "identifier": "10.7557/5.4910",
+            "title": "CODECHECK: An open-science initiative to facilitate sharing of computer programs and results presented in scientific publications",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "f2499642a61a6469e7e879b07c009859cc9b4ffc384566fadd19bf1a95ee7b11",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2021_05_29_446304",
+            "identifier": "10.1101/2021.05.29.446304",
+            "title": "ppx: Programmatic access to proteomics data repositories",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "415297fbdf71b7b59acc5552f2c1f9f2cbae5c6c02fbdbe3d2ad9385dd8c295c",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1038_s41467-024-54238-6",
+            "identifier": "10.1038/s41467-024-54238-6",
+            "title": "Reaction blueprints and logical control flow for parallelized chiral synthesis in the Chemputer",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "fe254e543c3a6dc250e94020f00da9a14e33fb538023889a7b9fede5f816911d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_31235_osf_io_9367z",
+            "identifier": "10.31235/osf.io/9367z",
+            "title": "Toward Computational Literature Reviews: Applying Expert-Built Dictionaries for Automated Analysis of Complex Texts",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "7eff84261827a091bad7ba3f853973acc7be5feefee084a6220d233eb7228323",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1029_2023jg007768",
+            "identifier": "10.1029/2023jg007768",
+            "title": "<i>nmrrr</i>: A Reproducible Workflow for Binning and Visualizing NMR Spectra From Environmental Samples",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "8a64892947d5ee9184bde5e01034f63356ac7069ada6de157222ff381a7f65f9",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3389_fmed_2023_1076794",
+            "identifier": "10.3389/fmed.2023.1076794",
+            "title": "Social determinants of health derived from people with opioid use disorder: Improving data collection, integration and use with cross-domain collaboration and reproducible, data-centric, notebook-style workflows",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "93d1086c19d6821b6fb930ac06994529f152052718a43dc8475d5a3cd498d24a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_21203_rs_3_rs-113327_v1",
+            "identifier": "10.21203/rs.3.rs-113327/v1",
+            "title": "METABOLIC: High-throughput Profiling of Microbial Genomes for Functional Traits, Biogeochemistry, and Community-scale Metabolic Networks",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "1097fc38eb189d85c3ac5c0adefcbf4b91a2eaa2ef67cb5e1242cbd49a1c7655",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2020_04_01_021105",
+            "identifier": "10.1101/2020.04.01.021105",
+            "title": "modleR: a modular workflow to perform ecological niche modeling in R",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "a67647fcbdc998bf9ea7286136a7be9cc45ed50269d0be187cf32e33747fa2c4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1126_science_abb4588",
+            "identifier": "10.1126/science.abb4588",
+            "title": "Julich-Brain: A 3D probabilistic atlas of the human brain\u2019s cytoarchitecture",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b729478c27dde57b17f8a0c9f8eb9e76da10628433b869425eec3fb56cba395d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_7554_elife_95135_3",
+            "identifier": "10.7554/elife.95135.3",
+            "title": "The NeuroML ecosystem for standardized multi-scale modeling in neuroscience",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b3375dda521c7471e2f40daa9ea8573dc12d53c6d6431684ba0600050e00c187",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1038_s41524-020-00486-1",
+            "identifier": "10.1038/s41524-020-00486-1",
+            "title": "On strong-scaling and open-source tools for analyzing atom probe tomography data",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "5c3d57971fcfb96b2b44afe5ab4ab83779572330cfcfb0d26a7b75067be64c90",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu23-2744",
+            "identifier": "10.5194/egusphere-egu23-2744",
+            "title": "Provenance powered microservices: a flexible and generic approach fostering reproducible research in Earth Science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "1225992b43ecc9a2cd2e6b40feb4bbf8b270b9f31774563beda5aded3a7eb307",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_epsc2020-425",
+            "identifier": "10.5194/epsc2020-425",
+            "title": "The Solar System Treks Mosaic Pipeline (SSTMP)",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "9047ce29c0d1a3815df1178f4acfb28126d49e7fbb48b68ac72a22e45cc341ae",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1162_dint_a_00134",
+            "identifier": "10.1162/dint_a_00134",
+            "title": "The Specimen Data Refinery: A Canonical Workflow Framework and FAIR Digital Object Approach to Speeding up Digital Mobilisation of Natural History Collections",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "faeb462ebd3206da5cf0d57e803e59027e228541accc347b8d4edb50062abe6d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_25100_re_v30i1_11947",
+            "identifier": "10.25100/re.v30i1.11947",
+            "title": "3D Printing in Dental Science",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "c097d188333232cd84044ef8e498fbda8fa27bc8250107198d63b5999ae7b2e1",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1371_journal_pcbi_1010356",
+            "identifier": "10.1371/journal.pcbi.1010356",
+            "title": "A simple kit to use computational notebooks for more openness, reproducibility, and productivity in research",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "0e4978c68a48bb0de57641b051f5ed0b698216ec6021976a684af1aa2ddc54a4",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_17504_protocols_io_n92ldmmmnl5b_v1",
+            "identifier": "10.17504/protocols.io.n92ldmmmnl5b/v1",
+            "title": "ARMS-MBON 18S rRNA and COI gene metabarcoding: scanning for non-indigenous species  v1",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "19f42d3b741b07c53ff9c4d05222dbb31d5ba27fb6cc298da713e9f64d50517d",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2022_01_20_477129",
+            "identifier": "10.1101/2022.01.20.477129",
+            "title": "MaxQuant and MSstats in Galaxy enable reproducible cloud-based analysis of quantitative proteomics experiments for everyone",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "8353dc6f47710ad5a9bd436ece3b653c9e02a12fd39404c4b89e54bb4e7ba3f9",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_12688_f1000research_51738_2",
+            "identifier": "10.12688/f1000research.51738.2",
+            "title": "CODECHECK: an Open Science initiative for the independent\u00a0execution of computations underlying research articles during peer review to improve reproducibility",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "13124f53d9e97aa19913529c79e4f1dd84b6ee0bc262e6373ab0637ae178fa6e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_056473",
+            "identifier": "10.1101/056473",
+            "title": "Reproducible Computational Workflows with Continuous Analysis",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "3eb63fdc0934780998accdde7e4d5111875169777ec812d6ddfcd8d6f60d7f8e",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu24-14633",
+            "identifier": "10.5194/egusphere-egu24-14633",
+            "title": "OpenWorkFlow - Development of an open-source synthesis-platform for safety investigations in the site selection process",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "8ca2b61237c0fb49665a47a5771028110232371dc2e3ea7b2e48a30ca40658eb",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_3897_biss_4_59088",
+            "identifier": "10.3897/biss.4.59088",
+            "title": "Enabling Machines to Integrate Biodiversity Data with Evolutionary Knowledge",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "b6cd7c32e80ca10a435fa24becfba059516d484938ebf1ed87f71430568f41a1",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_200683",
+            "identifier": "10.1101/200683",
+            "title": "Practical computational reproducibility in the life sciences",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "584ff44a4e40642076f49116a0a2ca0cdb9fc04fa0c440677eb66274f89e7b51",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_852269",
+            "identifier": "10.1101/852269",
+            "title": "Management, Analyses, and Distribution of the MaizeCODE Data on the Cloud",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "ada6b67a312dc33a126891ab2f86582eece1964c75230c6b58ed3c1406f29eda",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_2218_ijdc_v11i2_433",
+            "identifier": "10.2218/ijdc.v11i2.433",
+            "title": "Using a Computational Study of Hydrodynamics in the Wax Lake Delta to Examine Data Sharing Principles",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "49a63212b249f31c7242d4defc667c9548a6428e9c8411a5d004e57561bbe989",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_5194_egusphere-egu21-7655",
+            "identifier": "10.5194/egusphere-egu21-7655",
+            "title": "Repeatable and reproducible workflows using the RENKU open science platform",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "3af692da8352db09b7a95c124251c72f30a35d6d13192bbfb603672e091e96dd",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "10_1101_2021_06_30_450546",
+            "identifier": "10.1101/2021.06.30.450546",
+            "title": "Bayesian calibration, process modeling and uncertainty quantification in biotechnology",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "9e375b910c4afeea7383aecb6be4976f3b8154919f7dbbe1d8f5e167a8f11437",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Koster2012_Snakemake",
+            "identifier": "10.1093/bioinformatics/bts480",
+            "title": "Snakemake---a scalable bioinformatics workflow engine",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "83dca938a770e1b295ed75dda794627c9894b69a16f4fbffb3d4a43b3affccae",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "DiTommaso2017_Nextflow",
+            "identifier": "10.1038/nbt.3820",
+            "title": "Nextflow enables reproducible computational workflows",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "41afd5f8f4c504e5435a1a1bce7ffc05ae0e19e9ac2fc1f72b5830289e2201a7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Afgan2018_Galaxy",
+            "identifier": "10.1093/nar/gky379",
+            "title": "The {Galaxy} platform for accessible, reproducible and collaborative biomedical analyses: 2018 update",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "c43cc7658558372f509d389a546e8e0c722fcd04703c0398433f5cb37c24d44a",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Boettiger2015_Docker",
+            "identifier": "10.1145/2723872.2723882",
+            "title": "An introduction to {Docker} for reproducible research",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "a61b68248b6d1f4fef807c3e51b3e157e130e2429e75e6045a4ed9c78619fea3",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Rule2019_Jupyter",
+            "identifier": "10.1371/journal.pcbi.1007007",
+            "title": "Ten simple rules for writing and sharing computational analyses in {Jupyter} Notebooks",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "475b1f577194ff4656276863fe7710afec03ade15802b70735233aaa864faeb7",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Gruning2018_Bioconda",
+            "identifier": "10.1038/s41592-018-0046-7",
+            "title": "Bioconda: sustainable and comprehensive software distribution for the life sciences",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "ca07c53a6ee4fa5644fc7cfff63ef1cedf90824204dad856d9980054defe2556",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Gruning2018_Reproducibility",
+            "identifier": "10.1016/j.cels.2018.03.014",
+            "title": "Practical Computational Reproducibility in the Life Sciences",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "24034b5343585974f403034651598f027c04912330bb58cd10c2d4fb1a19f826",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wilkinson2016_FAIR",
+            "identifier": "10.1038/sdata.2016.18",
+            "title": "The {FAIR} Guiding Principles for scientific data management and stewardship",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "7ac7d269b344c6a9a9c330c35451e087f9c0e9684567542da99eea7ddea75931",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Wilson2014_BestPractices",
+            "identifier": "10.1371/journal.pbio.1001745",
+            "title": "Best Practices for Scientific Computing",
+            "status": "verified",
+            "issues": [
+                "Missing abstract in database"
+            ],
+            "resolution_hash": "a95e4a5b32338852005bc81764f94ea94dc27eb1e9050015d0619e41fd3e0744",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Virtanen2020_SciPy",
+            "identifier": "10.1038/s41592-019-0686-2",
+            "title": "{SciPy} 1.0: fundamental algorithms for scientific computing in {Python}",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "563a9c36e8b8208a7f59894c5e3726def5332bb23b4b1a47130ba5225d489614",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        },
+        {
+            "source_key": "Harris2020_NumPy",
+            "identifier": "10.1038/s41586-020-2649-2",
+            "title": "Array programming with {NumPy}",
+            "status": "verified",
+            "issues": [],
+            "resolution_hash": "4e75484e03c6645c58e931f1154f8490bd5f886ba9ae8c0193b4e4f594006075",
+            "snapshot_version": "crossref-local:2026-04-18",
+            "backend": "crossref-local"
+        }
+    ]
+}

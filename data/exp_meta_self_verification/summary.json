@@ -1,0 +1,10 @@
+{
+  "experiment": "exp_meta_self_verification",
+  "description": "Paper self-verification via Clew DAG tracing",
+  "total_experiments_scanned": 9,
+  "verified": 4,
+  "partial": 1,
+  "missing": 4,
+  "total_output_files": 45,
+  "manifest_sha256": "7df9342adfc9525d69d5faf129adccd1ba7651fb459700f5d424d77d2b0f28fc"
+}

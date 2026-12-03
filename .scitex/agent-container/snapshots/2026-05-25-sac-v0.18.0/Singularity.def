@@ -1,0 +1,232 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+
+    # ---- 1. apt: system packages ---------------------------------------
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        ca-certificates curl wget gnupg \
+        git openssh-client sshpass autossh git-crypt \
+        build-essential pkg-config \
+        libffi-dev libssl-dev libgl1-mesa-dev libc6-dev \
+        python3 python3-pip python3-venv python3-dev \
+        locales tzdata \
+        htop procps lsof strace less \
+        iputils-ping dnsutils netcat-openbsd \
+        nano jq \
+        munge libmunge2 \
+        tini
+    locale-gen en_US.UTF-8
+
+    # ---- 1aa. SLURM client: munge auth lib ONLY (NOT slurm-client) -----
+    # Goal: an agent running ON a SLURM host (Spartan compute node, or the
+    # self-hosted scitex-cloud controller) can `sbatch`/`squeue`/`sacct`
+    # DIRECTLY from inside the SIF instead of bouncing to the bare host.
+    #
+    # We install ONLY munge + libmunge2 here — the version-tolerant auth
+    # client lib that the host's sbatch binary links against. We do NOT
+    # apt-install `slurm-client`: Ubuntu 24.04 ships SLURM 21.08, while the
+    # local controller runs 24.05 and Spartan runs 25.05. A version-mismatched
+    # client negotiates the SLURM RPC protocol wrong and fails SILENTLY
+    # (the operator's "getting auth wrong = silent sbatch failures" risk).
+    #
+    # Instead the SLURM *binaries + libs* are bind-mounted from the host at
+    # runtime (host-aware, in the agent spec — see agents/_base + the
+    # SLURM-client skill leaf), mirroring scitex-cloud's proven pattern of
+    # "build/use a SLURM client that matches the host version EXACTLY,
+    # munge for auth" (deployment/docker/docker_prod/Dockerfile.prod:35-63,
+    # COPY --from=slurm-builder /usr/bin/{sbatch,squeue,sacct,...}).
+    #
+    # Runtime binds the agent spec must supply (host-aware):
+    #   LOCAL (WSL self-hosted controller, slurm 24.05.5):
+    #     - /run/munge:/run/munge:ro
+    #     - /etc/slurm:/etc/slurm:ro
+    #     - /usr/bin/sbatch:/usr/bin/sbatch:ro  (+ squeue sacct scancel srun scontrol sinfo)
+    #     - /usr/lib/x86_64-linux-gnu/slurm:/usr/lib/x86_64-linux-gnu/slurm:ro
+    #     - /usr/lib/x86_64-linux-gnu/libslurm.so.41.0.0:...:ro
+    #   SPARTAN (HPC cluster, slurm 25.05.3, /apps/slurm Lmod tree):
+    #     - /run/munge:/run/munge:ro
+    #     - /apps/slurm:/apps/slurm:ro
+    #     - /usr/lib64/libmunge.so.2:/usr/lib64/libmunge.so.2:ro  (RHEL host lib)
+    #     - env SLURM_CONF=/apps/slurm/etc/slurm.conf
+    #     - env PATH prepend /apps/slurm/latest/bin
+    #   BOTH hosts also need (slurm.conf names SlurmUser=slurm; --containall
+    #   isolates the SIF passwd so the slurm/munge users must be surfaced):
+    #     - /etc/passwd:/etc/passwd:ro
+    #     - /etc/group:/etc/group:ro
+    # The munge SOCKET (/run/munge/munge.socket.2) is world-rwx on both hosts,
+    # so the bound socket authenticates without needing the (root-only) key.
+    # VERIFIED on the local WSL controller 2026-05-23: with the LOCAL bind set
+    # + passwd/group, an in-container `sbatch` submitted job 3128 which ran on
+    # the host SLURM and produced output. Spartan binds mirror this pattern.
+
+    # ---- 1a. Canonical container user `agent` (UID 1000) --------------
+    # Ubuntu 24.04's base image ships a `ubuntu` user at UID 1000. sac's
+    # convention (D5 in docs/isolation.md) is that the in-container user
+    # is always `agent` with HOME=/home/agent — operator-independent,
+    # matches sac's auto-injected `--home /home/agent`, and gives
+    # `whoami` a meaningful answer (the host operator's UID still maps
+    # to UID 1000 inside via apptainer's passwd inheritance, but the
+    # entry at UID 1000 is now `agent`, not `ubuntu`).
+    userdel -r ubuntu 2>/dev/null || true
+    rm -rf /home/ubuntu
+    useradd -m -d /home/agent -s /bin/bash -u 1000 agent
+
+    # ---- 2. GitHub CLI -------------------------------------------------
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+        | dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+    chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+        > /etc/apt/sources.list.d/github-cli.list
+    apt-get update
+    apt-get install -y --no-install-recommends gh
+
+    # ---- 3. Node.js + npm globals --------------------------------------
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    apt-get install -y --no-install-recommends nodejs
+    mkdir -p /opt/npm-global
+    npm config set prefix /opt/npm-global
+    export PATH=/opt/npm-global/bin:$PATH
+    npm install -g \
+        prettier \
+        eslint \
+        @typescript-eslint/parser \
+        @typescript-eslint/eslint-plugin \
+        jsonlint \
+        @mermaid-js/mermaid-cli
+
+    # ---- 3a. Claude Code CLI — bundled with claude-agent-sdk -------
+    # No separate install needed: pip install claude-agent-sdk bundles
+    # the matching CLI binary under _bundled/claude (see
+    # claude-agent-sdk-python README). We symlink it onto PATH in
+    # section 6b after the venv is built.
+    npx puppeteer browsers install chrome-headless-shell || true
+
+    rm -rf /var/lib/apt/lists/*
+
+    # ---- 4. Rust toolchain + Rust CLIs ---------------------------------
+    export RUSTUP_HOME=/opt/rust
+    export CARGO_HOME=/opt/cargo
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+        | sh -s -- -y --profile minimal --no-modify-path
+    export PATH=/opt/cargo/bin:$PATH
+    curl --proto '=https' --tlsv1.2 -sSfL \
+        https://github.com/cargo-bins/cargo-binstall/releases/latest/download/cargo-binstall-x86_64-unknown-linux-musl.tgz \
+        | tar xz -C /opt/cargo/bin/
+    chmod +x /opt/cargo/bin/cargo-binstall
+    cargo binstall --no-confirm --force fd-find bat eza ripgrep
+    rm -rf /opt/cargo/registry /opt/cargo/git
+
+    # ---- 5. tree v2.1.3 from source ------------------------------------
+    curl -fsSL https://gitlab.com/OldManProgrammer/unix-tree/-/archive/2.1.3/unix-tree-2.1.3.tar.gz \
+        | tar xz -C /tmp
+    make -C /tmp/unix-tree-2.1.3 -j"$(nproc)"
+    make -C /tmp/unix-tree-2.1.3 install PREFIX=/usr/local
+    rm -rf /tmp/unix-tree-*
+
+    # ---- 6. uv (Astral) + pipx -----------------------------------------
+    # The curl|sh installer ignores UV_INSTALL_DIR and honours
+    # XDG_BIN_HOME (-> ~/.local/bin under root, i.e. /root/.local/bin),
+    # which is NOT on the non-login `apptainer exec` PATH and is
+    # root-only-readable so the agent user (UID 1000) cannot run uv.
+    # Pin the install dir with XDG_BIN_HOME=/usr/local/bin AND
+    # hard-copy the binaries there as a belt-and-braces guarantee they
+    # land world-readable on the default PATH (the quality fleet's
+    # runner calls bare `uv` via non-login exec).
+    XDG_BIN_HOME=/usr/local/bin curl -LsSf https://astral.sh/uv/install.sh | sh
+    for b in uv uvx; do
+        if [ ! -x "/usr/local/bin/$b" ]; then
+            src="$(command -v "$b" 2>/dev/null || true)"
+            [ -z "$src" ] && [ -x "/root/.local/bin/$b" ] && src="/root/.local/bin/$b"
+            [ -n "$src" ] && cp -f "$src" "/usr/local/bin/$b"
+        fi
+        chmod 0755 "/usr/local/bin/$b" 2>/dev/null || true
+    done
+    python3 -m pip install --no-cache-dir --break-system-packages pipx
+
+    # ---- 6a. python convenience symlink -----------------------------
+    # Ubuntu 24.04's `python3-is-python3` doesn't ship by default; many
+    # tools (and sac's runner shim) call bare `python`. One symlink
+    # makes the SIF compatible with both without forcing every caller
+    # to use `python3`.
+    ln -sf /usr/bin/python3 /usr/local/bin/python
+
+    # ---- 6b. SAC runner deps (minimal, no scitex umbrella) ----------
+    # The runner module that sac's apptainer dispatcher invokes lives
+    # in scitex-agent-container, which needs claude-agent-sdk. Install
+    # just these two into a dedicated venv so /usr/bin/python3 stays
+    # untouched and per-agent overlays own their own scientific stack.
+    #
+    # claude-agent-sdk PINNED to 0.1.72 — newer 0.1.81 bundles claude
+    # CLI 2.1.139, which has a regression that hangs on the startup
+    # `GET /v1/mcp_servers` call inside apptainer (proven against the
+    # host's working 0.1.72/2.1.112 pair, same SIF, same creds,
+    # same network — only the bundled binary differs). The SDK
+    # bundles its CLI under `_bundled/claude`, so pinning the Python
+    # version also pins the binary — no separate `claude` install
+    # needed (see Anthropic's claude-agent-sdk-python README). 2026-05-12.
+    #
+    # uv now lives at /usr/local/bin/uv (section 6 copies it there,
+    # world-readable, on the default PATH). /root/.local/bin is kept
+    # in the build-time PATH below only as a fallback for the raw
+    # installer drop site; extend explicitly rather than rely on the
+    # build shell.
+    python3 -m venv /opt/venv-sac
+    export PATH=/usr/local/bin:/root/.local/bin:$PATH
+    uv pip install --python /opt/venv-sac/bin/python \
+        "claude-agent-sdk==0.1.72" \
+        "git+https://github.com/ywatanabe1989/scitex-agent-container.git@develop"
+
+    # Surface the SDK's bundled claude CLI on PATH so humans can
+    # `apptainer shell` and run `claude` interactively, and so that
+    # subprocess_cli's bundled-fallback path resolves the same binary
+    # the SDK uses programmatically.
+    if [ -x /opt/venv-sac/lib/python3.12/site-packages/claude_agent_sdk/_bundled/claude ]; then
+        ln -sf /opt/venv-sac/lib/python3.12/site-packages/claude_agent_sdk/_bundled/claude \
+            /usr/local/bin/claude
+    fi
+
+    # ---- 7. RTK (Rust Token Killer) -----------------------------------
+    # Token-optimising CLI proxy: wraps dev commands (git/ls/cat/...) and
+    # compresses their output 60-90%, cutting the token spend that drives
+    # the account usage cap. Every agent gets a `rtk hook claude` PreToolUse
+    # Bash hook (see agents/_base to_home settings.json) so every Bash call
+    # is auto-rewritten through rtk transparently.
+    #
+    # Canonical install = upstream's official install.sh (public repo, no
+    # auth). It downloads a prebuilt STATIC musl binary
+    # (rtk-x86_64-unknown-linux-musl.tar.gz) — fully portable, so a SIF
+    # built on WSL runs unchanged on Spartan. We set:
+    #   RTK_INSTALL_DIR=/usr/local/bin  -> world-readable, on the default
+    #       non-login `apptainer exec` PATH (same rationale as uv, §6).
+    #   RTK_VERSION=v0.41.0             -> pin for build reproducibility.
+    # NOTE: the public crates.io `rtk` is a DIFFERENT tool ("Rust Type Kit").
+    # install.sh fetches from github.com/rtk-ai/rtk releases, NOT crates.io,
+    # so there is no collision. Verified post-build: `rtk gain`/`rtk hook`.
+    RTK_INSTALL_DIR=/usr/local/bin RTK_VERSION=v0.41.0 \
+        sh -c 'curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh'
+    /usr/local/bin/rtk --version
+
+%environment
+    export LANG=en_US.UTF-8
+    export LC_ALL=en_US.UTF-8
+    # /opt/venv-sac/bin first so the runner uses the SAC-shipped python
+    # (with scitex-agent-container + claude-agent-sdk preinstalled).
+    # /root/.local/bin holds the install.sh-installed `claude` binary
+    # (preferred over npm package — see %post note).
+    export PATH=/opt/venv-sac/bin:/root/.local/bin:/opt/cargo/bin:/opt/npm-global/bin:/usr/local/bin:$PATH
+    export RUSTUP_HOME=/opt/rust
+    export CARGO_HOME=/opt/cargo
+
+%labels
+    org.scitex.layer base
+    org.scitex.runtime apptainer
+    org.scitex.contains "git gh node npm rustc cargo fd bat eza rg tree uv pipx mermaid prettier eslint jsonlint"
+
+%help
+    scitex-agent-container :base layer.
+    OS + developer tooling. Layer apptainer-scitex.def on top to add
+    scitex[all] + claude-agent-sdk + sac itself.

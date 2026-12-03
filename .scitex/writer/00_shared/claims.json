@@ -1,0 +1,1652 @@
+{
+  "version": "2.0",
+  "_derived_from": "scitex-clew",
+  "_note": "DERIVED EXPORT of the scitex-clew claim store - do not edit. Register claims with scitex_writer.claim.add / writer_claim_add; the store is the single source of truth.",
+  "claims": {
+    "e1_n_inspected_misses": {
+      "type": "value",
+      "value": "7",
+      "context": "[paper_e1_inspection] [dev, archived pilot replays, E1 read attribution] missed files (E1 false negatives) in the inspected replays",
+      "session_id": "2026Y-12M-01D-12h13m23s_p2J4",
+      "output_file": "data/paper_e1_inspection/summary.json",
+      "output_hash": "aee5af706324ef3acadb289aca7acc5fa0d6fe147ac08fea53032ad30af6730c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 40,
+      "test": "paper_e1_inspection",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_missed"
+        }
+      }
+    },
+    "e1_n_inspected_replays": {
+      "type": "value",
+      "value": "2",
+      "context": "[paper_e1_inspection] [dev, archived pilot replays, E1 read attribution] replays whose missed files were inspected in detail (inputtree2-A3-p3-r1, p2d-A3-p2-r1-fixed)",
+      "session_id": "2026Y-12M-01D-12h13m23s_p2J4",
+      "output_file": "data/paper_e1_inspection/summary.json",
+      "output_hash": "aee5af706324ef3acadb289aca7acc5fa0d6fe147ac08fea53032ad30af6730c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 40,
+      "test": "paper_e1_inspection",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_replays"
+        }
+      }
+    },
+    "e1_n_projects": {
+      "type": "value",
+      "value": "4",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1/E2 distinct projects (3 runs each)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 40,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_n_projects"
+        }
+      }
+    },
+    "e1_n_runs": {
+      "type": "value",
+      "value": "12",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1/E2 replayed agent runs",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 40,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_n_runs"
+        }
+      }
+    },
+    "e1_precision_mean": {
+      "type": "statistic",
+      "value": "0.99",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1 capture precision of session-script units vs strace, mean over runs",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_precision_mean"
+        }
+      }
+    },
+    "e1_precision_sd": {
+      "type": "statistic",
+      "value": "0.03",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1 capture precision, sample sd over runs",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 24,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_precision_sd"
+        }
+      }
+    },
+    "e1_recall_mean": {
+      "type": "statistic",
+      "value": "0.92",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1 capture recall of session-script units vs strace, mean over runs",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_recall_mean"
+        }
+      }
+    },
+    "e1_recall_sd": {
+      "type": "statistic",
+      "value": "0.10",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E1 capture recall, sample sd over runs",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 24,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e1_recall_sd"
+        }
+      }
+    },
+    "e2_ci_level_pct": {
+      "type": "value",
+      "value": "95",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 bootstrap CI confidence level (percent)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 49,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_ci_level_pct"
+        }
+      }
+    },
+    "e2_ci_n_resamples": {
+      "type": "value",
+      "value": "10000",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 bootstrap CI: resamples per interval",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/methods.tex",
+      "line_number": 125,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_ci_n_resamples"
+        }
+      }
+    },
+    "e2_minimality": {
+      "type": "value",
+      "value": {
+        "n": 256,
+        "N": 270,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 minimality: necessary slice nodes / decided nodes, pooled",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 58,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        "n": {
+          "pointer": "/e2_minimality_necessary"
+        },
+        "N": {
+          "pointer": "/e2_minimality_decided"
+        }
+      }
+    },
+    "e2_minimality_frac": {
+      "type": "statistic",
+      "value": "0.95",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 minimality: fraction of decided slice nodes that are necessary",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_minimality_frac"
+        }
+      }
+    },
+    "e2_minimality_frac_ci_lower": {
+      "type": "statistic",
+      "value": "0.93",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 minimality fraction: lower bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 58,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_minimality_frac_ci_lower"
+        }
+      }
+    },
+    "e2_minimality_frac_ci_upper": {
+      "type": "statistic",
+      "value": "0.97",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 minimality fraction: upper bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 58,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_minimality_frac_ci_upper"
+        }
+      }
+    },
+    "e2_n_infeasible": {
+      "type": "value",
+      "value": "12",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 claims whose level-1 slice holds no recorded run (sufficiency not testable)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 45,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_n_infeasible"
+        }
+      }
+    },
+    "e2_size_bytes_median": {
+      "type": "statistic",
+      "value": "0.385",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size: per-claim median slice/raw BYTES, all project files (original metric)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 26,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_median"
+        }
+      }
+    },
+    "e2_size_bytes_median_ci_lower": {
+      "type": "statistic",
+      "value": "0.385",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw bytes (all project files): lower bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 63,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_median_ci_lower"
+        }
+      }
+    },
+    "e2_size_bytes_median_ci_upper": {
+      "type": "statistic",
+      "value": "0.716",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw bytes (all project files): upper bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 63,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_median_ci_upper"
+        }
+      }
+    },
+    "e2_size_bytes_noinputs_median": {
+      "type": "statistic",
+      "value": "0.00276",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size: per-claim median slice/raw bytes with input data removed from both sides",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 64,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_noinputs_median"
+        }
+      }
+    },
+    "e2_size_bytes_noinputs_median_ci_lower": {
+      "type": "statistic",
+      "value": "0.00006",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw bytes (input data removed): lower bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 64,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_noinputs_median_ci_lower"
+        }
+      }
+    },
+    "e2_size_bytes_noinputs_median_ci_upper": {
+      "type": "statistic",
+      "value": "0.00347",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw bytes (input data removed): upper bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 64,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_bytes_noinputs_median_ci_upper"
+        }
+      }
+    },
+    "e2_size_files_all_median": {
+      "type": "statistic",
+      "value": "0.143",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size: per-claim median slice/raw files, all project files",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 62,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_all_median"
+        }
+      }
+    },
+    "e2_size_files_all_median_ci_lower": {
+      "type": "statistic",
+      "value": "0.111",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw files (all project files): lower bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 62,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_all_median_ci_lower"
+        }
+      }
+    },
+    "e2_size_files_all_median_ci_upper": {
+      "type": "statistic",
+      "value": "0.217",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw files (all project files): upper bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 62,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_all_median_ci_upper"
+        }
+      }
+    },
+    "e2_size_files_median": {
+      "type": "statistic",
+      "value": "0.167",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size: per-claim median slice/raw FILES, reviewer view (run dirs and input data removed from both sides; primary size metric, descriptive, no threshold)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_median"
+        }
+      }
+    },
+    "e2_size_files_median_ci_lower": {
+      "type": "statistic",
+      "value": "0.0541",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw files (reviewer view): lower bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 61,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_median_ci_lower"
+        }
+      }
+    },
+    "e2_size_files_median_ci_upper": {
+      "type": "statistic",
+      "value": "0.167",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 size, median slice/raw files (reviewer view): upper bound of the bootstrap CI (claims resampled)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 61,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_size_files_median_ci_upper"
+        }
+      }
+    },
+    "e2_sufficiency": {
+      "type": "value",
+      "value": {
+        "n": 51,
+        "N": 51,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 sufficiency: claims reproduced by re-running only the slice / feasible claims",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        "n": {
+          "pointer": "/e2_n_sufficient"
+        },
+        "N": {
+          "pointer": "/e2_n_feasible"
+        }
+      }
+    },
+    "e2_target_minimality_pct": {
+      "type": "value",
+      "value": "90",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 minimality (percent)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 26,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_target_minimality_pct"
+        }
+      }
+    },
+    "e2_target_size_bytes_pct": {
+      "type": "value",
+      "value": "10",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 original target, missed: maximum slice/raw bytes (percent)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 26,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_target_size_bytes_pct"
+        }
+      }
+    },
+    "e2_target_sufficiency_pct": {
+      "type": "value",
+      "value": "95",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 sufficiency (percent)",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 26,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_target_sufficiency_pct"
+        }
+      }
+    },
+    "e2_unnecessary_code": {
+      "type": "value",
+      "value": "3",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 unnecessary nodes: code modules loaded but unused",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 60,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_unnecessary_code"
+        }
+      }
+    },
+    "e2_unnecessary_input": {
+      "type": "value",
+      "value": "11",
+      "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 level-1 unnecessary nodes: inputs read whose content does not reach the claim",
+      "session_id": "2026Y-12M-01D-12h13m20s_BP5V",
+      "output_file": "data/paper_e1_e2_slices/summary.json",
+      "output_hash": "018669b2bc9e44defc293898386e2b202989c815456ed22126b4e1060654c213",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 59,
+      "test": "paper_e1_e2_slices",
+      "source_keys": {
+        ".": {
+          "pointer": "/e2_unnecessary_input"
+        }
+      }
+    },
+    "e3_controls_unchanged": {
+      "type": "value",
+      "value": {
+        "n": 138,
+        "N": 138,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] registered claims of control copies whose state equals the untouched project's / all control-copy claims",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 99,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/controls_unchanged"
+        },
+        "N": {
+          "pointer": "/controls_claims"
+        }
+      }
+    },
+    "e3_copy_detect_capture_loss": {
+      "type": "value",
+      "value": {
+        "n": 36,
+        "N": 45,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] copy level: capture_loss copies detected / planted and scored",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 105,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/copy_level/capture_loss/detected"
+        },
+        "N": {
+          "pointer": "/copy_level/capture_loss/planted"
+        }
+      }
+    },
+    "e3_copy_detect_value_transcription": {
+      "type": "value",
+      "value": {
+        "n": 37,
+        "N": 42,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] copy level: value_transcription copies detected / planted and scored",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 104,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/copy_level/value_transcription/detected"
+        },
+        "N": {
+          "pointer": "/copy_level/value_transcription/planted"
+        }
+      }
+    },
+    "e3_copy_detect_wrong_binding": {
+      "type": "value",
+      "value": {
+        "n": 25,
+        "N": 34,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] copy level: wrong_binding copies detected (non-zero verify exit) / copies planted and scored",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 103,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/copy_level/wrong_binding/detected"
+        },
+        "N": {
+          "pointer": "/copy_level/wrong_binding/planted"
+        }
+      }
+    },
+    "e3_copy_false_alarms": {
+      "type": "value",
+      "value": {
+        "n": 0,
+        "N": 46,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] copy level: control copies with a non-zero verify exit (false alarms) / control copies",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 106,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/copy_false_alarms"
+        },
+        "N": {
+          "pointer": "/copy_controls"
+        }
+      }
+    },
+    "e3_n_classes": {
+      "type": "value",
+      "value": "9",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] planted fault classes",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 79,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_fault_classes"
+        }
+      }
+    },
+    "e3_n_control_copies": {
+      "type": "value",
+      "value": "46",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] scored control copies (no plant)",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 79,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_control_copies"
+        }
+      }
+    },
+    "e3_n_excluded": {
+      "type": "value",
+      "value": "2",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] projects excluded (untouched project fails both verify verdicts)",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 79,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_projects_excluded"
+        }
+      }
+    },
+    "e3_n_fault_copies": {
+      "type": "value",
+      "value": "257",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] scored project copies with a planted fault",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 79,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_fault_copies"
+        }
+      }
+    },
+    "e3_n_projects": {
+      "type": "value",
+      "value": "23",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] projects scored in E3",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 79,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_projects_scored"
+        }
+      }
+    },
+    "e3_reached_correct": {
+      "type": "value",
+      "value": {
+        "correct": 476,
+        "judged": 476,
+        "template": "{correct}/{judged}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] registered claims reached by a planted fault and reported in the correct state / claims judged (excluding claims whose value the plant left unchanged), over all fault classes",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/e3_claim_states.csv",
+      "output_hash": "2c952c95779f5aa8affd33fd813bd9407eaa4a811621f548c058207e11045c12",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "correct": {
+          "row": {
+            "group": "all fault classes"
+          },
+          "column": "correct_excl_value_unchanged"
+        },
+        "judged": {
+          "row": {
+            "group": "all fault classes"
+          },
+          "column": "judged_excl_value_unchanged"
+        }
+      }
+    },
+    "e3_seed": {
+      "type": "value",
+      "value": "20261118",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] random seed of the fault planting",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/discussion.tex",
+      "line_number": 68,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/seed"
+        }
+      }
+    },
+    "e3_unreached_unchanged": {
+      "type": "value",
+      "value": {
+        "n": 517,
+        "N": 517,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] registered claims in fault copies that no plant reaches whose state is unchanged / all such claims",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 100,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        "n": {
+          "pointer": "/unreached_unchanged"
+        },
+        "N": {
+          "pointer": "/unreached_claims"
+        }
+      }
+    },
+    "e3_value_unchanged": {
+      "type": "value",
+      "value": "4",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] reached claims whose value the wrong_binding plant left unchanged (reported supported, counted outside the rate)",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 98,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_value_unchanged"
+        }
+      }
+    },
+    "e3_wrong_supported": {
+      "type": "value",
+      "value": "0",
+      "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] reached registered claims wrongly reported supported",
+      "session_id": "2026Y-12M-01D-12h13m25s_pmIv",
+      "output_file": "data/paper_e3_faults/summary.json",
+      "output_hash": "4f39ee4e9bd3e7b6e1e922bcc4332f3884ff18b3f5bdd61fa2046b46cf732a0c",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 28,
+      "test": "paper_e3_faults",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_wrong_supported"
+        }
+      }
+    },
+    "e5_ci_level_pct": {
+      "type": "value",
+      "value": "95",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] coverage of the per-input bootstrap intervals, percent",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 127,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/large/ci_level_pct"
+        }
+      }
+    },
+    "e5_clew_version_overhead": {
+      "type": "value",
+      "value": "0.31.0",
+      "context": "[paper_e5_cost] [dev] scitex-clew version inside the container of the E5 overhead run",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 123,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/provenance/clew_version_overhead"
+        }
+      }
+    },
+    "e5_clew_version_verify": {
+      "type": "value",
+      "value": "0.26.0",
+      "context": "[paper_e5_cost] [dev] scitex-clew version inside the container of the E5 verify run",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 141,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/provenance/clew_version_verify"
+        }
+      }
+    },
+    "e5_clewoff_session_s_max": {
+      "type": "value",
+      "value": "4.66",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew-off wall per session, s: largest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 139,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/clewoff_wall_per_session_s_max"
+        }
+      }
+    },
+    "e5_clewoff_session_s_min": {
+      "type": "value",
+      "value": "2.50",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew-off wall per session, s: smallest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 139,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/clewoff_wall_per_session_s_min"
+        }
+      }
+    },
+    "e5_cost_per_input_1mib_ms": {
+      "type": "statistic",
+      "value": "4.3",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per 1 MiB input, ms: estimate of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 136,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/large/slope_ms"
+        }
+      }
+    },
+    "e5_cost_per_input_1mib_ms_ci_hi": {
+      "type": "statistic",
+      "value": "6.0",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per 1 MiB input, ms: stratified percentile-bootstrap interval, upper end of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 136,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/large/ci_hi_ms"
+        }
+      }
+    },
+    "e5_cost_per_input_1mib_ms_ci_lo": {
+      "type": "statistic",
+      "value": "2.7",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per 1 MiB input, ms: stratified percentile-bootstrap interval, lower end of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 136,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/large/ci_lo_ms"
+        }
+      }
+    },
+    "e5_cost_per_input_small_ms": {
+      "type": "statistic",
+      "value": "4.2",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per small (1 KiB) input, ms: estimate of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 137,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/small/slope_ms"
+        }
+      }
+    },
+    "e5_cost_per_input_small_ms_ci_hi": {
+      "type": "statistic",
+      "value": "12.1",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per small (1 KiB) input, ms: stratified percentile-bootstrap interval, upper end of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 137,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/small/ci_hi_ms"
+        }
+      }
+    },
+    "e5_cost_per_input_small_ms_ci_lo": {
+      "type": "statistic",
+      "value": "-1.7",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per small (1 KiB) input, ms: stratified percentile-bootstrap interval, lower end of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 137,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/small/ci_lo_ms"
+        }
+      }
+    },
+    "e5_delta_wall_max": {
+      "type": "value",
+      "value": "0.78",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost per session, s: largest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/delta_wall_per_session_s_max"
+        }
+      }
+    },
+    "e5_delta_wall_min": {
+      "type": "value",
+      "value": "0.73",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost per session, s: smallest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/delta_wall_per_session_s_min"
+        }
+      }
+    },
+    "e5_n_repeats": {
+      "type": "value",
+      "value": "5",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] timed repeats per workload with recording on and with it off (warm-ups excluded)",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/discussion.tex",
+      "line_number": 72,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/repeats_per_condition"
+        }
+      }
+    },
+    "e5_overhead_pct_max": {
+      "type": "value",
+      "value": "35.2",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead, percent: largest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 138,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/clew_wall_overhead_pct_max"
+        }
+      }
+    },
+    "e5_overhead_pct_min": {
+      "type": "value",
+      "value": "16.5",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead, percent: smallest of the three material medians",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 138,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/clew_wall_overhead_pct_min"
+        }
+      }
+    },
+    "e5_payload_large_mib": {
+      "type": "value",
+      "value": "1",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] payload of one large synthetic input, MiB",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 136,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/large/payload_mib"
+        }
+      }
+    },
+    "e5_payload_small_kib": {
+      "type": "value",
+      "value": "1",
+      "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] payload of one small synthetic input, KiB",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 137,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/per_input/small/payload_kib"
+        }
+      }
+    },
+    "e5_target_overhead_pct": {
+      "type": "value",
+      "value": "10",
+      "context": "[paper_e5_cost] [study plan, PROPOSED, not met] E5 target: Clew wall overhead at most this percent",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/abstract.tex",
+      "line_number": 10,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/target_overhead_wall_max_pct"
+        }
+      }
+    },
+    "e5_verify_matched_fastest_runs": {
+      "type": "value",
+      "value": "1",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] runs in the slice of the fastest-verifying of the 5 similar-size synthetic slices",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 153,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/matched_slices/fastest/slice_runs"
+        }
+      }
+    },
+    "e5_verify_matched_nodes_max": {
+      "type": "value",
+      "value": "1202",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] synthetic slices of similar size (slice nodes within 20 percent of the slowest claim's): most nodes",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 153,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/matched_slices/nodes_max"
+        }
+      }
+    },
+    "e5_verify_matched_nodes_min": {
+      "type": "value",
+      "value": "1002",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] synthetic slices of similar size (slice nodes within 20 percent of the slowest claim's): fewest nodes",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 153,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/matched_slices/nodes_min"
+        }
+      }
+    },
+    "e5_verify_matched_ratio": {
+      "type": "value",
+      "value": "38",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] verification time above the CLI floor, slowest / fastest of the 5 similar-size synthetic slices (fold)",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 153,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/matched_slices/slowest_over_fastest"
+        }
+      }
+    },
+    "e5_verify_per_claim_max": {
+      "type": "value",
+      "value": "0.52",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] clew verify --strict per claim, s (median of timed rounds): slowest of 43 claims in 23 probe and agent projects",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 32,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/real_verify_strict_s_max"
+        }
+      }
+    },
+    "e5_verify_per_claim_min": {
+      "type": "value",
+      "value": "0.40",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] clew verify --strict per claim, s (median of timed rounds): fastest of 43 claims in 23 probe and agent projects",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 32,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/real_verify_strict_s_min"
+        }
+      }
+    },
+    "e5_verify_slowest_files": {
+      "type": "value",
+      "value": "1101",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] files in the slice of the slowest-verifying claim",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 143,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/slowest/slice_files"
+        }
+      }
+    },
+    "e5_verify_slowest_runs": {
+      "type": "value",
+      "value": "101",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] runs in the slice of the slowest-verifying claim",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 143,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/slowest/slice_runs"
+        }
+      }
+    },
+    "e5_verify_slowest_s": {
+      "type": "value",
+      "value": "21.9",
+      "context": "[paper_e5_cost] [dev, clew 0.26.0, E5 verify run] slowest claim verification, s above the CLI floor (synthetic stress project)",
+      "session_id": "2026Y-12M-01D-12h13m27s_tLLn",
+      "output_file": "data/paper_e5_cost/summary.json",
+      "output_hash": "47641e3e33529d26c14d548c755f946627007f0d309c5516ba1edecea830f3ff",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 144,
+      "test": "paper_e5_cost",
+      "source_keys": {
+        ".": {
+          "pointer": "/verify/slowest/strict_minus_floor_s"
+        }
+      }
+    },
+    "manip_check_a0": {
+      "type": "value",
+      "value": {
+        "n": 0,
+        "N": 12,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] manipulation check, A0 runs passing / runs (same instrument)",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        "n": {
+          "pointer": "/per_arm/A0/manip_took"
+        },
+        "N": {
+          "pointer": "/per_arm/A0/n_runs"
+        }
+      }
+    },
+    "manip_check_a3": {
+      "type": "value",
+      "value": {
+        "n": 12,
+        "N": 12,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] manipulation check, A3 runs passing / runs (scripts/, successful @session run, stx.io, clew audit capture active)",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        "n": {
+          "pointer": "/per_arm/A3/manip_took"
+        },
+        "N": {
+          "pointer": "/per_arm/A3/n_runs"
+        }
+      }
+    },
+    "noharm_acc_a0": {
+      "type": "value",
+      "value": {
+        "n": 41,
+        "N": 66,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] no-harm check: A0 (plain) capsule answers correct / questions, all runs",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        "n": {
+          "pointer": "/per_arm/A0/correct"
+        },
+        "N": {
+          "pointer": "/per_arm/A0/n_questions"
+        }
+      }
+    },
+    "noharm_acc_a3": {
+      "type": "value",
+      "value": {
+        "n": 39,
+        "N": 66,
+        "template": "{n}/{N}"
+      },
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] no-harm check: A3 (SciTeX) capsule answers correct / questions, all runs",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        "n": {
+          "pointer": "/per_arm/A3/correct"
+        },
+        "N": {
+          "pointer": "/per_arm/A3/n_questions"
+        }
+      }
+    },
+    "noharm_n_projects": {
+      "type": "value",
+      "value": "4",
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] number of capsule projects",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_projects"
+        }
+      }
+    },
+    "noharm_n_projects_differing": {
+      "type": "value",
+      "value": "1",
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] projects whose summed correct answers differ between arms (p4)",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_projects_differing"
+        }
+      }
+    },
+    "noharm_n_repeats": {
+      "type": "value",
+      "value": "3",
+      "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] repeats per arm x project cell",
+      "session_id": "2026Y-12M-01D-12h13m33s_BCHW",
+      "output_file": "data/paper_noharm/summary.json",
+      "output_hash": "d19d16207f8a051706ae7149962f3965475268f517d94631f431c6057fc35b3a",
+      "file_path": "01_manuscript/contents/results.tex",
+      "line_number": 158,
+      "test": "paper_noharm",
+      "source_keys": {
+        ".": {
+          "pointer": "/n_repeats"
+        }
+      }
+    },
+    "slice_example_code_l1": {
+      "type": "value",
+      "value": {
+        "n": 23,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] project code files (imported modules) in the level-1 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 7,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "code"
+        }
+      }
+    },
+    "slice_example_config_l1": {
+      "type": "value",
+      "value": {
+        "n": 8,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] configuration files in the level-1 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 7,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "config"
+        }
+      }
+    },
+    "slice_example_external_l1": {
+      "type": "value",
+      "value": {
+        "n": 2,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] external inputs (outside the project, not bundled) in the level-1 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 7,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "external"
+        }
+      }
+    },
+    "slice_example_files_l0": {
+      "type": "value",
+      "value": {
+        "n": 35,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] files in the level-0 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 0"
+          },
+          "column": "files"
+        }
+      }
+    },
+    "slice_example_files_l1": {
+      "type": "value",
+      "value": {
+        "n": 34,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] files in the level-1 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "files"
+        }
+      }
+    },
+    "slice_example_mb_l1": {
+      "type": "value",
+      "value": {
+        "n": 0.6,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] size of the level-1 slice's files, MB (10^6 bytes)",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "megabytes"
+        }
+      }
+    },
+    "slice_example_raw_files": {
+      "type": "value",
+      "value": {
+        "n": 5881,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] regular files in the archived E3 run directory",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "archived run directory"
+          },
+          "column": "files"
+        }
+      }
+    },
+    "slice_example_raw_mb": {
+      "type": "value",
+      "value": {
+        "n": 2639.4,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] size of the archived E3 run directory, MB (10^6 bytes)",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "archived run directory"
+          },
+          "column": "megabytes"
+        }
+      }
+    },
+    "slice_example_runs_l0": {
+      "type": "value",
+      "value": {
+        "n": 1,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] runs in the level-0 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 0"
+          },
+          "column": "runs"
+        }
+      }
+    },
+    "slice_example_runs_l1": {
+      "type": "value",
+      "value": {
+        "n": 1,
+        "template": "{n}"
+      },
+      "context": "[paper_fig1] [dev, running example e3_reached_correct] runs in the level-1 slice",
+      "session_id": "2026Y-12M-01D-12h13m48s_JtfC",
+      "output_file": "data/paper_fig1/slice_counts.csv",
+      "output_hash": "a1e2936c63766219aacd8b83156530262f0e82b9be4685325426884b7e38e50c",
+      "file_path": "01_manuscript/contents/figures/caption_and_media/01_running_example.tex",
+      "line_number": 8,
+      "test": "paper_fig1",
+      "source_keys": {
+        "n": {
+          "row": {
+            "material": "slice level 1"
+          },
+          "column": "runs"
+        }
+      }
+    }
+  }
+}

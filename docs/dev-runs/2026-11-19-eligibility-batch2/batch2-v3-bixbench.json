@@ -1,0 +1,2358 @@
+{
+  "benchmark": "bixbench",
+  "config": {
+    "benchmark": "bixbench",
+    "description": "batch-2 amendment v3 (BixBench); recorded result = bix-10, bix-6",
+    "on_unknown": "exclude",
+    "order": {
+      "keys": [
+        {
+          "descending": true,
+          "fact": "n_questions"
+        },
+        {
+          "descending": true,
+          "fact": "archive_bytes"
+        },
+        {
+          "descending": false,
+          "fact": "label"
+        }
+      ],
+      "seed": null
+    },
+    "rules": [
+      {
+        "all": [
+          {
+            "fact": "kernel_languages",
+            "subset_of": [
+              "python"
+            ]
+          },
+          {
+            "fact": "file_languages",
+            "none_of": [
+              "r"
+            ]
+          }
+        ],
+        "description": "every notebook declares a Python kernel; no .R/.Rmd file",
+        "id": "B3_language",
+        "stage": "archive"
+      },
+      {
+        "description": "no figure/plot/image/panel question (keyword screen of the question text)",
+        "fact": "n_figure_questions",
+        "id": "B4_text_answers",
+        "max": 0,
+        "stage": "metadata"
+      },
+      {
+        "fact": "n_questions",
+        "id": "B5_questions",
+        "min": 3,
+        "stage": "metadata"
+      },
+      {
+        "fact": "archive_bytes",
+        "id": "B6_size_cap",
+        "max": 1000000000,
+        "stage": "metadata"
+      },
+      {
+        "description": "no cuda / cupy / GPU device use in notebook or script code",
+        "equals": false,
+        "fact": "gpu_in_code",
+        "id": "B7_cpu_only",
+        "stage": "archive"
+      },
+      {
+        "fact": "dl_frameworks",
+        "id": "B8_light_deps",
+        "none_of": [
+          "tensorflow",
+          "torch",
+          "keras",
+          "jax"
+        ],
+        "stage": "archive"
+      },
+      {
+        "any_of": [
+          "notebook",
+          "python"
+        ],
+        "description": "a Jupyter notebook (or Python script) in the archive is the runnable analysis",
+        "fact": "entry_kinds",
+        "id": "B9_entry",
+        "stage": "archive"
+      },
+      {
+        "any": [
+          {
+            "fact": "entry_notebook_code_cells",
+            "min": 3
+          },
+          {
+            "fact": "n_entry_steps",
+            "min": 2
+          }
+        ],
+        "id": "B10_multi_step",
+        "stage": "archive"
+      }
+    ],
+    "schema": "scitex-dataset/eligibility-config-v1",
+    "source": {
+      "revision": "f8cc3bdcc6357c88b8c3648306522b9c422dc95a"
+    },
+    "target": 2
+  },
+  "config_sha256": "587e35e96aefd1dae3c263fe75ef327b67373aeab07624e293c784dc359b35c7",
+  "counts": {
+    "excluded": 29,
+    "not_screened": 28,
+    "selected": 2
+  },
+  "n_candidates": 36,
+  "n_units": 59,
+  "schema": "scitex-dataset/eligibility-result-v1",
+  "scitex_dataset_version": "0.14.0",
+  "selected": [
+    "CapsuleFolder-fbe0e950-76f2-4eb7-a216-a2d377970922",
+    "CapsuleFolder-f4dcda89-678d-403d-b155-1483d0071765"
+  ],
+  "selected_labels": [
+    "bix-10",
+    "bix-6"
+  ],
+  "shortfall": 0,
+  "source": {
+    "benchmark": "bixbench",
+    "manifests": {
+      "BixBench.jsonl": "0d1204dcdae7193a9132ced5a3502008f6b3b163debc1b65b2aa2d86cb132dc9"
+    },
+    "revision": "f8cc3bdcc6357c88b8c3648306522b9c422dc95a"
+  },
+  "target": 2,
+  "units": [
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "code_languages": [],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-ec9eb551-feee-48f6-8494-fd85e1521881.zip",
+          "short_ids": [
+            "bix-4"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "bix-4",
+        "magic_languages": [],
+        "n_entry_steps": 0,
+        "n_figure_questions": 0,
+        "n_questions": 7,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-ec9eb551-feee-48f6-8494-fd85e1521881"
+      },
+      "failed_rules": [
+        "B9_entry",
+        "B10_multi_step"
+      ],
+      "label": "bix-4",
+      "position": 1,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "notebook",
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B9_entry"
+      },
+      "unit_id": "CapsuleFolder-ec9eb551-feee-48f6-8494-fd85e1521881",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 579303,
+        "code_languages": [
+          "python",
+          "r"
+        ],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 32,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [
+            "notebook: CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922/CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922_executed.ipynb"
+          ],
+          "gpu": [],
+          "magic": [
+            "CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922/CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922_executed.ipynb: %load_ext rpy2",
+            "CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922/CapsuleNotebook-fbe0e950-76f2-4eb7-a216-a2d377970922_executed.ipynb: %%R"
+          ],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-fbe0e950-76f2-4eb7-a216-a2d377970922.zip",
+          "short_ids": [
+            "bix-10"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "bix-10",
+        "magic_languages": [
+          "r"
+        ],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 7,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-fbe0e950-76f2-4eb7-a216-a2d377970922"
+      },
+      "failed_rules": [],
+      "label": "bix-10",
+      "position": 2,
+      "reason": null,
+      "unit_id": "CapsuleFolder-fbe0e950-76f2-4eb7-a216-a2d377970922",
+      "verdict": "selected"
+    },
+    {
+      "facts": {
+        "archive_bytes": 120428,
+        "code_languages": [
+          "r"
+        ],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 14,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [
+            "notebook: CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295/CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295_executed.ipynb"
+          ],
+          "gpu": [],
+          "magic": [
+            "CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295/CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295_executed.ipynb: %load_ext rpy2",
+            "CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295/CapsuleNotebook-9e52daf6-ca58-43e8-e732-fbac3459d295_executed.ipynb: %%R"
+          ],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-9e52daf6-ca58-43e8-e732-fbac3459d295.zip",
+          "short_ids": [
+            "bix-54"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "r"
+        ],
+        "label": "bix-54",
+        "magic_languages": [
+          "r"
+        ],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 7,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-9e52daf6-ca58-43e8-e732-fbac3459d295"
+      },
+      "failed_rules": [
+        "B3_language"
+      ],
+      "label": "bix-54",
+      "position": 3,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "python"
+            ],
+            "fact": "kernel_languages",
+            "ok": false,
+            "op": "subset_of",
+            "value": [
+              "r"
+            ]
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "file_languages",
+            "ok": true,
+            "op": "none_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B3_language"
+      },
+      "unit_id": "CapsuleFolder-9e52daf6-ca58-43e8-e732-fbac3459d295",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 62029,
+        "code_languages": [
+          "r"
+        ],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 6,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [
+            "notebook: CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423/CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423_executed.ipynb"
+          ],
+          "gpu": [],
+          "magic": [
+            "CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423/CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423_executed.ipynb: %load_ext rpy2",
+            "CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423/CapsuleNotebook-93f63fb8-b56c-4ad1-8d3b-d651e2107423_executed.ipynb: %%R"
+          ],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-93f63fb8-b56c-4ad1-8d3b-d651e2107423.zip",
+          "short_ids": [
+            "bix-51"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "r"
+        ],
+        "label": "bix-51",
+        "magic_languages": [
+          "r"
+        ],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 7,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-93f63fb8-b56c-4ad1-8d3b-d651e2107423"
+      },
+      "failed_rules": [
+        "B3_language"
+      ],
+      "label": "bix-51",
+      "position": 4,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "python"
+            ],
+            "fact": "kernel_languages",
+            "ok": false,
+            "op": "subset_of",
+            "value": [
+              "r"
+            ]
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "file_languages",
+            "ok": true,
+            "op": "none_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B3_language"
+      },
+      "unit_id": "CapsuleFolder-93f63fb8-b56c-4ad1-8d3b-d651e2107423",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "code_languages": [],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-cd811ead-7887-4369-b175-05aff4223765.zip",
+          "short_ids": [
+            "bix-11"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "bix-11",
+        "magic_languages": [],
+        "n_entry_steps": 0,
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-cd811ead-7887-4369-b175-05aff4223765"
+      },
+      "failed_rules": [
+        "B9_entry",
+        "B10_multi_step"
+      ],
+      "label": "bix-11",
+      "position": 5,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "notebook",
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B9_entry"
+      },
+      "unit_id": "CapsuleFolder-cd811ead-7887-4369-b175-05aff4223765",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "code_languages": [],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-c66d3ed9-0a95-46be-a237-ed68498ea7f6.zip",
+          "short_ids": [
+            "bix-28"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "bix-28",
+        "magic_languages": [],
+        "n_entry_steps": 0,
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-c66d3ed9-0a95-46be-a237-ed68498ea7f6"
+      },
+      "failed_rules": [
+        "B9_entry",
+        "B10_multi_step"
+      ],
+      "label": "bix-28",
+      "position": 6,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "notebook",
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B9_entry"
+      },
+      "unit_id": "CapsuleFolder-c66d3ed9-0a95-46be-a237-ed68498ea7f6",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "code_languages": [],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-17baa727-5eb7-4544-a466-3148a48b3cde.zip",
+          "short_ids": [
+            "bix-34"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "bix-34",
+        "magic_languages": [],
+        "n_entry_steps": 0,
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-17baa727-5eb7-4544-a466-3148a48b3cde"
+      },
+      "failed_rules": [
+        "B9_entry",
+        "B10_multi_step"
+      ],
+      "label": "bix-34",
+      "position": 7,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "notebook",
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": []
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B9_entry"
+      },
+      "unit_id": "CapsuleFolder-17baa727-5eb7-4544-a466-3148a48b3cde",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 30426409,
+        "code_languages": [
+          "python",
+          "r"
+        ],
+        "declared_language": null,
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 22,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [],
+          "entry_steps": [
+            "notebook: CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765/CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765_executed.ipynb"
+          ],
+          "gpu": [],
+          "magic": [
+            "CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765/CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765_executed.ipynb: %load_ext rpy2",
+            "CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765/CapsuleNotebook-f4dcda89-678d-403d-b155-1483d0071765_executed.ipynb: %%R"
+          ],
+          "toolchain": []
+        },
+        "extra": {
+          "data_folder": "CapsuleFolder-f4dcda89-678d-403d-b155-1483d0071765.zip",
+          "short_ids": [
+            "bix-6"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "file_languages": [],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "bix-6",
+        "magic_languages": [
+          "r"
+        ],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "toolchain_languages": [],
+        "unit_id": "CapsuleFolder-f4dcda89-678d-403d-b155-1483d0071765"
+      },
+      "failed_rules": [],
+      "label": "bix-6",
+      "position": 8,
+      "reason": null,
+      "unit_id": "CapsuleFolder-f4dcda89-678d-403d-b155-1483d0071765",
+      "verdict": "selected"
+    },
+    {
+      "facts": {
+        "archive_bytes": 1805575,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-48a6b469-9c9d-4bef-b5b4-f29b7d6fa046.zip",
+          "short_ids": [
+            "bix-8"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-8",
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "unit_id": "CapsuleFolder-48a6b469-9c9d-4bef-b5b4-f29b7d6fa046"
+      },
+      "failed_rules": [],
+      "label": "bix-8",
+      "position": 9,
+      "reason": null,
+      "unit_id": "CapsuleFolder-48a6b469-9c9d-4bef-b5b4-f29b7d6fa046",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 617720,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-4dceea58-7d66-4576-bfc6-88c026d5b7a9.zip",
+          "short_ids": [
+            "bix-52"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-52",
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": null,
+        "unit_id": "CapsuleFolder-4dceea58-7d66-4576-bfc6-88c026d5b7a9"
+      },
+      "failed_rules": [],
+      "label": "bix-52",
+      "position": 10,
+      "reason": null,
+      "unit_id": "CapsuleFolder-4dceea58-7d66-4576-bfc6-88c026d5b7a9",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-975f3e91-53b0-44b1-ac9f-20023d9c8cd0.zip",
+          "short_ids": [
+            "bix-38"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-38",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-975f3e91-53b0-44b1-ac9f-20023d9c8cd0"
+      },
+      "failed_rules": [],
+      "label": "bix-38",
+      "position": 11,
+      "reason": null,
+      "unit_id": "CapsuleFolder-975f3e91-53b0-44b1-ac9f-20023d9c8cd0",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 222434603,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-d38392ec-84b8-485d-ab02-b8788e6f1f43.zip",
+          "short_ids": [
+            "bix-12"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-12",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-d38392ec-84b8-485d-ab02-b8788e6f1f43"
+      },
+      "failed_rules": [],
+      "label": "bix-12",
+      "position": 12,
+      "reason": null,
+      "unit_id": "CapsuleFolder-d38392ec-84b8-485d-ab02-b8788e6f1f43",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 38452645,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-94bcdbc9-c729-4661-9bc1-0057bbea39c4.zip",
+          "short_ids": [
+            "bix-3"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-3",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-94bcdbc9-c729-4661-9bc1-0057bbea39c4"
+      },
+      "failed_rules": [],
+      "label": "bix-3",
+      "position": 13,
+      "reason": null,
+      "unit_id": "CapsuleFolder-94bcdbc9-c729-4661-9bc1-0057bbea39c4",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 26874187,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-34a4ea96-c800-4c11-959e-57cdc4932c52.zip",
+          "short_ids": [
+            "bix-22"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-22",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-34a4ea96-c800-4c11-959e-57cdc4932c52"
+      },
+      "failed_rules": [],
+      "label": "bix-22",
+      "position": 14,
+      "reason": null,
+      "unit_id": "CapsuleFolder-34a4ea96-c800-4c11-959e-57cdc4932c52",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 5444491,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-4ef3fcd8-1c35-466f-9d93-49b92f4ea760.zip",
+          "short_ids": [
+            "bix-49"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-49",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-4ef3fcd8-1c35-466f-9d93-49b92f4ea760"
+      },
+      "failed_rules": [],
+      "label": "bix-49",
+      "position": 15,
+      "reason": null,
+      "unit_id": "CapsuleFolder-4ef3fcd8-1c35-466f-9d93-49b92f4ea760",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 2225354,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-15ff11e5-2db1-45b6-b3a3-46bc2a74b821.zip",
+          "short_ids": [
+            "bix-43"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-43",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-15ff11e5-2db1-45b6-b3a3-46bc2a74b821"
+      },
+      "failed_rules": [],
+      "label": "bix-43",
+      "position": 16,
+      "reason": null,
+      "unit_id": "CapsuleFolder-15ff11e5-2db1-45b6-b3a3-46bc2a74b821",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 709983,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-1d54e4a7-8b0f-4224-bd31-efcfded0d46c.zip",
+          "short_ids": [
+            "bix-13"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-13",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-1d54e4a7-8b0f-4224-bd31-efcfded0d46c"
+      },
+      "failed_rules": [],
+      "label": "bix-13",
+      "position": 17,
+      "reason": null,
+      "unit_id": "CapsuleFolder-1d54e4a7-8b0f-4224-bd31-efcfded0d46c",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 600805,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-308d53bf-1513-4a09-913b-3a1112f94e7b.zip",
+          "short_ids": [
+            "bix-53"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-53",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-308d53bf-1513-4a09-913b-3a1112f94e7b"
+      },
+      "failed_rules": [],
+      "label": "bix-53",
+      "position": 18,
+      "reason": null,
+      "unit_id": "CapsuleFolder-308d53bf-1513-4a09-913b-3a1112f94e7b",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 28384,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-8c64b1fa-fdcc-41e2-be8d-2f0c8d5faaa1.zip",
+          "short_ids": [
+            "bix-19"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-19",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-8c64b1fa-fdcc-41e2-be8d-2f0c8d5faaa1"
+      },
+      "failed_rules": [],
+      "label": "bix-19",
+      "position": 19,
+      "reason": null,
+      "unit_id": "CapsuleFolder-8c64b1fa-fdcc-41e2-be8d-2f0c8d5faaa1",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 22352,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-d59734d2-a3e0-462a-a5fd-c8ddc11392b8.zip",
+          "short_ids": [
+            "bix-18"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-18",
+        "n_figure_questions": 0,
+        "n_questions": 5,
+        "split": null,
+        "unit_id": "CapsuleFolder-d59734d2-a3e0-462a-a5fd-c8ddc11392b8"
+      },
+      "failed_rules": [],
+      "label": "bix-18",
+      "position": 20,
+      "reason": null,
+      "unit_id": "CapsuleFolder-d59734d2-a3e0-462a-a5fd-c8ddc11392b8",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 481344455,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-bda54b38-9b49-4009-aad6-d5f52675438a.zip",
+          "short_ids": [
+            "bix-16"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-16",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-bda54b38-9b49-4009-aad6-d5f52675438a"
+      },
+      "failed_rules": [],
+      "label": "bix-16",
+      "position": 21,
+      "reason": null,
+      "unit_id": "CapsuleFolder-bda54b38-9b49-4009-aad6-d5f52675438a",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 229753175,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-4cb6f8ce-4d81-40b2-8d9c-85868796ee73.zip",
+          "short_ids": [
+            "bix-35"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-35",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-4cb6f8ce-4d81-40b2-8d9c-85868796ee73"
+      },
+      "failed_rules": [],
+      "label": "bix-35",
+      "position": 22,
+      "reason": null,
+      "unit_id": "CapsuleFolder-4cb6f8ce-4d81-40b2-8d9c-85868796ee73",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 222434603,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-ebc7c8a6-ba34-46db-bf8c-b3e310434ba9.zip",
+          "short_ids": [
+            "bix-45"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-45",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-ebc7c8a6-ba34-46db-bf8c-b3e310434ba9"
+      },
+      "failed_rules": [],
+      "label": "bix-45",
+      "position": 23,
+      "reason": null,
+      "unit_id": "CapsuleFolder-ebc7c8a6-ba34-46db-bf8c-b3e310434ba9",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 53645941,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-b1dbace7-f6e9-42ec-81e1-bcc24161cc27.zip",
+          "short_ids": [
+            "bix-31"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-31",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-b1dbace7-f6e9-42ec-81e1-bcc24161cc27"
+      },
+      "failed_rules": [],
+      "label": "bix-31",
+      "position": 24,
+      "reason": null,
+      "unit_id": "CapsuleFolder-b1dbace7-f6e9-42ec-81e1-bcc24161cc27",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 26949522,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-48181cce-3928-4491-94b4-c23504a6aaa1.zip",
+          "short_ids": [
+            "bix-36"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-36",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-48181cce-3928-4491-94b4-c23504a6aaa1"
+      },
+      "failed_rules": [],
+      "label": "bix-36",
+      "position": 25,
+      "reason": null,
+      "unit_id": "CapsuleFolder-48181cce-3928-4491-94b4-c23504a6aaa1",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 10181213,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-2ccdbe37-0a92-47b5-9bab-fa8a8c470799.zip",
+          "short_ids": [
+            "bix-20"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-20",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-2ccdbe37-0a92-47b5-9bab-fa8a8c470799"
+      },
+      "failed_rules": [],
+      "label": "bix-20",
+      "position": 26,
+      "reason": null,
+      "unit_id": "CapsuleFolder-2ccdbe37-0a92-47b5-9bab-fa8a8c470799",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 902817,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-b8c485ff-d146-4162-9403-9593c8847cfe.zip",
+          "short_ids": [
+            "bix-29"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-29",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-b8c485ff-d146-4162-9403-9593c8847cfe"
+      },
+      "failed_rules": [],
+      "label": "bix-29",
+      "position": 27,
+      "reason": null,
+      "unit_id": "CapsuleFolder-b8c485ff-d146-4162-9403-9593c8847cfe",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 65738,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-8b462015-86ab-434f-29e1-04dda1588031.zip",
+          "short_ids": [
+            "bix-41"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-41",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-8b462015-86ab-434f-29e1-04dda1588031"
+      },
+      "failed_rules": [],
+      "label": "bix-41",
+      "position": 28,
+      "reason": null,
+      "unit_id": "CapsuleFolder-8b462015-86ab-434f-29e1-04dda1588031",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 53621,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-3d4eb7bb-4fbc-4300-b79a-3eba7a6221bc.zip",
+          "short_ids": [
+            "bix-30"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-30",
+        "n_figure_questions": 0,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-3d4eb7bb-4fbc-4300-b79a-3eba7a6221bc"
+      },
+      "failed_rules": [],
+      "label": "bix-30",
+      "position": 29,
+      "reason": null,
+      "unit_id": "CapsuleFolder-3d4eb7bb-4fbc-4300-b79a-3eba7a6221bc",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 38596324,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-873bada5-b1f3-423a-87dc-9ddd486c4843.zip",
+          "short_ids": [
+            "bix-9"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-9",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-873bada5-b1f3-423a-87dc-9ddd486c4843"
+      },
+      "failed_rules": [],
+      "label": "bix-9",
+      "position": 30,
+      "reason": null,
+      "unit_id": "CapsuleFolder-873bada5-b1f3-423a-87dc-9ddd486c4843",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 10179954,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-7718a922-ce2c-4e59-900b-84fe06050ce6.zip",
+          "short_ids": [
+            "bix-14"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-14",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-7718a922-ce2c-4e59-900b-84fe06050ce6"
+      },
+      "failed_rules": [],
+      "label": "bix-14",
+      "position": 31,
+      "reason": null,
+      "unit_id": "CapsuleFolder-7718a922-ce2c-4e59-900b-84fe06050ce6",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 10175217,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-a02b761a-02b6-46b5-9d5e-2964d5a74960.zip",
+          "short_ids": [
+            "bix-7"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-7",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-a02b761a-02b6-46b5-9d5e-2964d5a74960"
+      },
+      "failed_rules": [],
+      "label": "bix-7",
+      "position": 32,
+      "reason": null,
+      "unit_id": "CapsuleFolder-a02b761a-02b6-46b5-9d5e-2964d5a74960",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 8637626,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-0f14ffa7-f02a-4d20-8142-dfc404195e56.zip",
+          "short_ids": [
+            "bix-27"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-27",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-0f14ffa7-f02a-4d20-8142-dfc404195e56"
+      },
+      "failed_rules": [],
+      "label": "bix-27",
+      "position": 33,
+      "reason": null,
+      "unit_id": "CapsuleFolder-0f14ffa7-f02a-4d20-8142-dfc404195e56",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 1619008,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-b1b0ef00-cb15-4375-9aac-e1e53a7250c5.zip",
+          "short_ids": [
+            "bix-24"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-24",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-b1b0ef00-cb15-4375-9aac-e1e53a7250c5"
+      },
+      "failed_rules": [],
+      "label": "bix-24",
+      "position": 34,
+      "reason": null,
+      "unit_id": "CapsuleFolder-b1b0ef00-cb15-4375-9aac-e1e53a7250c5",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 908532,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-a94b7008-bb9a-4a46-ebfb-4afdfdd299d5.zip",
+          "short_ids": [
+            "bix-32"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-32",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-a94b7008-bb9a-4a46-ebfb-4afdfdd299d5"
+      },
+      "failed_rules": [],
+      "label": "bix-32",
+      "position": 35,
+      "reason": null,
+      "unit_id": "CapsuleFolder-a94b7008-bb9a-4a46-ebfb-4afdfdd299d5",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "archive_bytes": 635775,
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-0923d260-fe1b-4fb4-4398-79edf546e584.zip",
+          "short_ids": [
+            "bix-26"
+          ]
+        },
+        "fact_sources": {
+          "archive_bytes": "HF repo listing",
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-26",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": null,
+        "unit_id": "CapsuleFolder-0923d260-fe1b-4fb4-4398-79edf546e584"
+      },
+      "failed_rules": [],
+      "label": "bix-26",
+      "position": 36,
+      "reason": null,
+      "unit_id": "CapsuleFolder-0923d260-fe1b-4fb4-4398-79edf546e584",
+      "verdict": "not_screened"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-1aea473d-db97-4c12-9a1e-6c850ddc9110.zip",
+          "short_ids": [
+            "bix-60"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-60",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-1aea473d-db97-4c12-9a1e-6c850ddc9110"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-60",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-1aea473d-db97-4c12-9a1e-6c850ddc9110",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-1cf79c8c-fb8c-453c-8788-c8958ab6f152.zip",
+          "short_ids": [
+            "bix-17"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-17",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-1cf79c8c-fb8c-453c-8788-c8958ab6f152"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-17",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-1cf79c8c-fb8c-453c-8788-c8958ab6f152",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-2a8a40d4-05b0-4eec-8bd2-825f61fc9f5d.zip",
+          "short_ids": [
+            "bix-5"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-5",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-2a8a40d4-05b0-4eec-8bd2-825f61fc9f5d"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-5",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-2a8a40d4-05b0-4eec-8bd2-825f61fc9f5d",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-2e6ab559-e6ef-5d65-8949-f9c23c8bc561.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-2e6ab559-e6ef-5d65-8949-f9c23c8bc561"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-2e6ab559-e6ef-5d65-8949-f9c23c8bc561",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-4a336d0c-3d6b-440a-bfb0-437b26a00af3.zip",
+          "short_ids": [
+            "bix-47"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-47",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-4a336d0c-3d6b-440a-bfb0-437b26a00af3"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-47",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-4a336d0c-3d6b-440a-bfb0-437b26a00af3",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-5ddf0a38-bc41-5ebb-93af-88c62ca29be7.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-5ddf0a38-bc41-5ebb-93af-88c62ca29be7"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-5ddf0a38-bc41-5ebb-93af-88c62ca29be7",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-28a5984e-9061-4d6f-99a1-40f8753bc9f4.zip",
+          "short_ids": [
+            "bix-39"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-39",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-28a5984e-9061-4d6f-99a1-40f8753bc9f4"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-39",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-28a5984e-9061-4d6f-99a1-40f8753bc9f4",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-30b33e47-92d8-4372-a9f6-da32896493d0.zip",
+          "short_ids": [
+            "bix-2"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-2",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-30b33e47-92d8-4372-a9f6-da32896493d0"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-2",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-30b33e47-92d8-4372-a9f6-da32896493d0",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-33b801bb-9b47-4a0a-9314-05325c82fde7.zip",
+          "short_ids": [
+            "bix-1"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-1",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-33b801bb-9b47-4a0a-9314-05325c82fde7"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-1",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-33b801bb-9b47-4a0a-9314-05325c82fde7",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-40cbef03-b5c3-4448-b00f-0ba2965dea9b.zip",
+          "short_ids": [
+            "bix-37"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-37",
+        "n_figure_questions": 1,
+        "n_questions": 4,
+        "split": null,
+        "unit_id": "CapsuleFolder-40cbef03-b5c3-4448-b00f-0ba2965dea9b"
+      },
+      "failed_rules": [
+        "B4_text_answers"
+      ],
+      "label": "bix-37",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B4_text_answers"
+      },
+      "unit_id": "CapsuleFolder-40cbef03-b5c3-4448-b00f-0ba2965dea9b",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-53a80e13-d0cc-5ece-a246-9832910842f5.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-53a80e13-d0cc-5ece-a246-9832910842f5"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-53a80e13-d0cc-5ece-a246-9832910842f5",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-302f0f4f-a9d7-460d-9488-d7cc7832bdf9.zip",
+          "short_ids": [
+            "bix-56"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-56",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-302f0f4f-a9d7-460d-9488-d7cc7832bdf9"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-56",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-302f0f4f-a9d7-460d-9488-d7cc7832bdf9",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-451a5322-db12-4026-8d8d-24647a85c4b1.zip",
+          "short_ids": [
+            "bix-55"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-55",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-451a5322-db12-4026-8d8d-24647a85c4b1"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-55",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-451a5322-db12-4026-8d8d-24647a85c4b1",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-964b67db-88d8-4286-9995-10ccc6ba4c39.zip",
+          "short_ids": [
+            "bix-25"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-25",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-964b67db-88d8-4286-9995-10ccc6ba4c39"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-25",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-964b67db-88d8-4286-9995-10ccc6ba4c39",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-27821d45-94e6-4f4e-a914-e66ffaefdd3f.zip",
+          "short_ids": [
+            "bix-42"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-42",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-27821d45-94e6-4f4e-a914-e66ffaefdd3f"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-42",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-27821d45-94e6-4f4e-a914-e66ffaefdd3f",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-37829656-f147-5fd2-8f10-40fa15cfdf03.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-37829656-f147-5fd2-8f10-40fa15cfdf03"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-37829656-f147-5fd2-8f10-40fa15cfdf03",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-a5fba1a0-ad42-41da-a299-201655a5ffe8.zip",
+          "short_ids": [
+            "bix-33"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-33",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-a5fba1a0-ad42-41da-a299-201655a5ffe8"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-33",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-a5fba1a0-ad42-41da-a299-201655a5ffe8",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f.zip",
+          "short_ids": [
+            "bix-58"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-58",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-58",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-cdb0c58b-c9e1-47a7-9ad1-6abc48335c3f",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-d37acffb-d802-4ce0-8caa-66f50667367a.zip",
+          "short_ids": [
+            "bix-46"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-46",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": null,
+        "unit_id": "CapsuleFolder-d37acffb-d802-4ce0-8caa-66f50667367a"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-46",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-d37acffb-d802-4ce0-8caa-66f50667367a",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-dcee15c0-5840-5f48-884f-6ca747506277.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-dcee15c0-5840-5f48-884f-6ca747506277"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-dcee15c0-5840-5f48-884f-6ca747506277",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-e3bde22d-915c-409b-8646-039e0215b171.zip",
+          "short_ids": [
+            "bix-21"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-21",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-e3bde22d-915c-409b-8646-039e0215b171"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-21",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-e3bde22d-915c-409b-8646-039e0215b171",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-fb42b6d8-8a62-538b-a647-d4b9b6f33abf.zip",
+          "short_ids": [
+            "bix-61"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-61",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-fb42b6d8-8a62-538b-a647-d4b9b6f33abf"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-61",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-fb42b6d8-8a62-538b-a647-d4b9b6f33abf",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": null,
+        "extra": {
+          "data_folder": "CapsuleFolder-ff43cd5b-6f9e-410b-8d53-a5bb11b5b531.zip",
+          "short_ids": [
+            "bix-57"
+          ]
+        },
+        "fact_sources": {
+          "n_figure_questions": "question-text keyword screen"
+        },
+        "label": "bix-57",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": null,
+        "unit_id": "CapsuleFolder-ff43cd5b-6f9e-410b-8d53-a5bb11b5b531"
+      },
+      "failed_rules": [
+        "B5_questions"
+      ],
+      "label": "bix-57",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 3,
+            "fact": "n_questions",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "B5_questions"
+      },
+      "unit_id": "CapsuleFolder-ff43cd5b-6f9e-410b-8d53-a5bb11b5b531",
+      "verdict": "excluded"
+    }
+  ]
+}

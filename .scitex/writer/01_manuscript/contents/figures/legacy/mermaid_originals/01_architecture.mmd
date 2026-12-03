@@ -1,0 +1,37 @@
+%%{init: {"theme": "default"}}%%
+graph TB
+    subgraph Interfaces["Three Interfaces"]
+        MCP["MCP Server<br/>110+ Tools"]
+        CLI["CLI<br/>scitex command"]
+        API["Python API<br/>import scitex"]
+    end
+
+    subgraph Core["Core Infrastructure"]
+        IO["scitex.io<br/>Universal File I/O"]
+        Session["@stx.session<br/>Experiment Tracking"]
+        Verify["scitex.verify<br/>Hash Verification"]
+    end
+
+    subgraph Analysis["Analysis Modules"]
+        Stats["scitex.stats<br/>23 Statistical Tests"]
+        Plt["scitex.plt<br/>Figure Generation"]
+        DSP["scitex.dsp<br/>Signal Processing"]
+    end
+
+    subgraph Research["Research Integration"]
+        Scholar["scitex.scholar<br/>Literature Search"]
+        Dataset["scitex.dataset<br/>Data Repositories"]
+        Writer["scitex.writer<br/>Manuscript Tools"]
+    end
+
+    MCP --> IO
+    CLI --> IO
+    API --> IO
+    IO --> Session
+    IO --> Verify
+    Session --> Stats
+    Session --> Plt
+    Session --> DSP
+    Session --> Scholar
+    Session --> Dataset
+    Session --> Writer

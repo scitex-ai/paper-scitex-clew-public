@@ -1,0 +1,75 @@
+name: self-proof
+
+# `make self-proof` (scripts/make/self-proof.sh): clone this commit into a new
+# directory on /scratch, start a THROWAWAY PostgreSQL cluster, run
+# paper-evidence, verify-paper (clew verify --strict), compile (manuscript +
+# supplementary) and the Box 1 commands, compare every regenerated claim value
+# with the committed one, and keep the receipt (self-proof.json + .md) as an
+# artifact. The cluster and the clone are removed at the end.
+#
+# Self-hosted on compute-host only: the producers read the archived
+# development runs under /scratch/ywatanabe/paper-scitex-clew-runs
+# (config/DEV_RUNS.yaml), which exist on that host, and the compile runs the
+# vendored writer engine's apptainer image there. CI capacity is scarce, so it
+# runs nightly, on a push to develop, and on demand -- never on pull requests.
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 03:17 JST
+  push:
+    branches: [develop]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "ref to prove (default: the triggering commit)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: self-proof
+  cancel-in-progress: false
+
+jobs:
+  self-proof:
+    name: self-proof
+    runs-on: [self-hosted, scitex-org-cpu, compute-host]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: make self-proof
+        env:
+          # The proved commit is cloned from this checkout (no credentials
+          # needed); the receipt names it by sha.
+          SELF_PROOF_REPO: ${{ github.workspace }}
+          SELF_PROOF_OUT: ${{ runner.temp }}/self-proof
+        run: |
+          # The runner starts jobs under `env -i`. The host interpreter only
+          # bootstraps (clone, throwaway store, uv for the pinned venv); every
+          # step after `make test-env` runs from the venv pinned by the proved
+          # commit's requirements-dev.lock. Both are recorded in the receipt.
+          export PATH="$HOME/.venv-3.12/bin:$PATH"
+          ref="${{ github.event.inputs.ref }}"
+          [ -n "$ref" ] || ref="$GITHUB_SHA"
+          make --no-print-directory -C "$GITHUB_WORKSPACE" -f "$GITHUB_WORKSPACE/Makefile" \
+            self-proof SELF_PROOF_REF="$ref" SELF_PROOF_OUT="$SELF_PROOF_OUT"
+      - name: Summary
+        if: always()
+        run: |
+          f="${{ runner.temp }}/self-proof/self-proof.md"
+          [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || echo "no receipt" >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: self-proof-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/self-proof/self-proof.json
+            ${{ runner.temp }}/self-proof/self-proof.md
+            ${{ runner.temp }}/self-proof/run/
+          if-no-files-found: warn
+          retention-days: 90

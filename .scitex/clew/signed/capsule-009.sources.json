@@ -1,0 +1,13 @@
+{
+  "schema": "sources-1.0",
+  "signature": {
+    "algo": "ed25519",
+    "sig": "SmFUS2KMnTBtZDR1EFTT4prHwvwHQClPzY8S6nJ7uAPR3ZPz/ncF5VQzEsahgOUbCZ1kGwlGsNX+AFGTX+E/Aw=="
+  },
+  "sources": [
+    {
+      "path": "/input/input/data/cars2.csv",
+      "sha256": "cda8a162962f7ba87f56fdbd461da363a8e2f1501ba4995bb880b00b168f56e3"
+    }
+  ]
+}

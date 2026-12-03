@@ -1,0 +1,98 @@
+{
+  "experiment": "exp_02_tamper_detection",
+  "n_repeats": 5,
+  "n_tamper_types": 7,
+  "tamper_types": [
+    "data_1byte",
+    "data_1value",
+    "swap_file",
+    "code_modify",
+    "seed_change",
+    "env_version",
+    "no_tamper"
+  ],
+  "confusion_matrix": {
+    "true_positive": 30,
+    "false_negative": 0,
+    "false_positive": 0,
+    "true_negative": 5,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "accuracy": 1.0
+  },
+  "per_type_results": [
+    {
+      "tamper_type": "data_1byte",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.6309869976044866
+    },
+    {
+      "tamper_type": "data_1value",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.7237186456011842
+    },
+    {
+      "tamper_type": "swap_file",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.6376030340004946
+    },
+    {
+      "tamper_type": "code_modify",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.573312518800958
+    },
+    {
+      "tamper_type": "seed_change",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.6063977812009398
+    },
+    {
+      "tamper_type": "env_version",
+      "expected": "tamper",
+      "n_trials": 5,
+      "n_detected_as_tampered": 5,
+      "n_detected_as_clean": 0,
+      "detection_rate": 1.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.5713756448007188
+    },
+    {
+      "tamper_type": "no_tamper",
+      "expected": "clean",
+      "n_trials": 5,
+      "n_detected_as_tampered": 0,
+      "n_detected_as_clean": 5,
+      "detection_rate": 0.0,
+      "accuracy": 1.0,
+      "avg_detection_time_s": 1.471501216996694
+    }
+  ],
+  "total_valid_trials": 35,
+  "overall_accuracy": 1.0
+}

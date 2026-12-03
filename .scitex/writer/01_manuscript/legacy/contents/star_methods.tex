@@ -1,0 +1,47 @@
+%% -*- coding: utf-8 -*-
+
+\pdfbookmark[1]{STAR Methods}{star_methods}
+
+\section*{STAR$\star$METHODS}
+
+\subsection*{Resource Availability}
+
+\subsubsection*{Lead Contact}
+Further information and requests for resources should be directed to and will be fulfilled by the lead contact, Yusuke Watanabe (Yusuke.Watanabe@unimelb.edu.au).
+
+\subsubsection*{Materials Availability}
+This study did not generate new unique reagents or materials.
+
+\subsubsection*{Data and Code Availability}
+\begin{itemize}
+\item The SciTeX source code is publicly available at \url{https://github.com/ywatanabe1989/scitex-python} under AGPL-3.0 license
+\item Documentation is available at \url{https://scitex.ai}
+\item CrossRef and OpenAlex database snapshots are available upon request for research purposes
+\item Verification records for all analyses in this manuscript are included as supplementary materials
+\item Any additional information required to reproduce the analyses is available from the lead contact upon request
+\end{itemize}
+
+\subsection*{Method Details}
+
+\subsubsection*{Software Architecture}
+SciTeX is implemented in Python 3.10+ following the Unix philosophy of small, composable tools. The codebase comprises 66 modules organized into functional domains: core infrastructure (session management, verification, I/O, configuration), analysis (statistics, plotting, digital signal processing), and research integration (literature search, database access, manuscript writing). External dependencies are managed through thin wrappers that delegate to authoritative packages including SciPy, NumPy, matplotlib, pandas, seaborn, scikit-learn, and scikit-image.
+
+\subsubsection*{Hash-Based Verification}
+The verification system uses SHA-256 hashes to create integrity-checked records of computational operations. For each session decorated with \texttt{@stx.session}, the system computes input file hashes at session start, an AST-normalized code hash of the executed script, an environment fingerprint capturing Python version and package versions, and output file hashes upon session completion. Verification records are stored as JSON files and can be aggregated into project-level verification databases.
+
+\subsubsection*{Model Context Protocol Integration}
+SciTeX exposes 371 tools through the Model Context Protocol using the FastMCP framework. Each tool is defined with typed parameters using Pydantic models, comprehensive documentation strings, and structured JSON responses. Tools are organized into domain-specific namespaces (plt, stats, scholar, verify, crossref, openalex, writer, diagram, canvas, capture, audio, ui) and support both stdio and SSE transport protocols.
+
+\subsubsection*{Database Integration}
+Academic databases are stored locally as SQLite files with FTS5 indexes for efficient text search. The CrossRef database contains metadata for over 167 million papers including titles, abstracts, author lists, DOIs, citation counts, and reference lists. The OpenAlex database provides over 459 million work records with concept annotations, open access status, institution affiliations, and citation network relationships.
+
+\subsubsection*{Manuscript Preparation}
+This manuscript was prepared using SciTeX Writer with Tectonic (XeTeX-based) and latexmk. All figures were generated using \texttt{stx.plt} with automatic CSV data export. Bibliography management uses BibLaTeX with automatic merging of multiple bib files.
+
+\subsection*{Quantification and Statistical Analysis}
+
+Performance benchmarks were conducted on commodity hardware (Intel i7-12700K, 32GB DDR4 RAM, NVMe SSD) running Ubuntu 22.04 with Python 3.10. Query latencies were measured using Python's \texttt{time} module with 100 repetitions per operation. All reported times represent median values; p50/p95/p99 latency distributions are provided in Supplementary Table~S10. The verification overhead (2ms median per file) was measured across file sizes ranging from 1KB to 100MB, demonstrating sub-linear scaling with file size. Cold cache versus warm cache comparisons were conducted by clearing the OS page cache between measurements using \texttt{sync; echo 3 > /proc/sys/vm/drop\_caches}. Database query benchmarks used both freshly opened and persistent SQLite connections to characterize connection overhead. Head-to-head comparisons with MLflow and manual documentation approaches are presented in the Results section to contextualize verification overhead against existing alternatives.
+
+\label{star methods}
+
+%%%% EOF

@@ -1,0 +1,195 @@
+%% -*- coding: utf-8 -*-
+%% File: results_cohort_a_draft.tex
+%% First-cut §3.1 + §3.2 for the arXiv preliminary. Numbers reflect
+%% cohort-A scitex-arm verifier summary v2 (sig-fig comparator landed,
+%% pre-re-challenge baseline; June 8 2026 snapshot at
+%% cohort_a_scitex_summary_v2_PRE_RECHALLENGE_SNAPSHOT.json).
+%% §3.3 (post-re-challenge re-measurement) lands after the wave drains.
+
+%% =====================================================================
+%% §3.1 — Cohort-A baseline accuracy
+%% =====================================================================
+
+\subsection{Cohort-A baseline: text-question accuracy and the multimodality stratum}
+\label{sec:results_cohort_a_baseline}
+
+We applied the Clew translation playbook
+(Section~\ref{sec:methods_structural_mask}) to cohort~A (CORE-Bench
+Python easy-tier, \vclaim{cohort_a_n_size} capsules) under a structurally-
+masked SAC deployment with Qwen3.6-35B-A3B as the in-capsule
+inference backend, and scored the resulting submissions against
+the CORE-Bench oracle. The four-layer mask design
+(Section~\ref{sec:methods_structural_mask}), the cohort-A
+infrastructure hardening
+(Section~\ref{sec:methods_infra_hardening}), and the sig-fig-aware
+numeric comparator (Section~\ref{sec:methods_sigfig_comparator}) were
+all in place for this baseline; the re-measurement under additional
+context-mitigation improvements is reported separately in
+Section~\ref{sec:results_cohort_a_remeasure}.
+
+Of the \vclaim{cohort_a_n_size} capsules in the cohort, 44 produced a
+well-formed \texttt{submission.json} under the oracle-aligned
+question schema (96.7\%). Across those 44 capsules the oracle covers
+99 questions; the verifier scored
+\textbf{86 PASS, 13 FAIL, 0 PENDING, 0 MALFORMED} at the
+question level, for an overall accuracy of
+$86/99 \approx \mathbf{86.9\%}$. At the capsule level, 34 of 44
+verified capsules were all-pass (77.3\%), with 4 partial and 6 all-fail.
+
+\textbf{Text-question vs figure-question stratification.}
+Cohort-A questions decompose into two strata that differ qualitatively
+in the modality of evidence the agent must consume. \emph{Text-questions}
+($n=75$) ask the agent to extract or derive a result from text
+artefacts in the capsule's results directory (CSV tables, plain-text
+metric reports, the executed-notebook outputs). \emph{Figure-questions}
+($n=24$, prefixed \texttt{"fig"} in the oracle question text) ask
+the agent to read information off a rendered figure --- typically an
+axis label, a subplot title, or a numeric value plotted on a
+pre-rendered PNG. Because Qwen3.6-35B-A3B is a text-only language
+model with no native multimodal input, the figure-question stratum
+is a known out-of-modality regime that we report separately rather
+than averaging into the headline. The text-question stratum is the
+fair test of the framework's deterministic extraction +
+provenance-tracking discipline.
+
+Stratified accuracy under the sig-fig-tolerant verifier
+(Section~\ref{sec:methods_sigfig_comparator}):
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Stratum     & Pass & Total & Accuracy \\
+\midrule
+Text-Q      & 70  & 75   & $\mathbf{93.3\%}$ \\
+Figure-Q    & 16  & 24   & 66.7\% \\
+\midrule
+All-Q       & 86  & 99   & 86.9\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \textbf{93.3\% text-question accuracy} is the headline number that
+isolates the framework's translation and provenance discipline from
+the out-of-modality figure-Q penalty; \textbf{86.9\%} is the
+unstratified all-question number. The strict variant of the verifier
+(exact-equality on degenerate-PI questions) scores 85/99 = 85.9\%
+all-Q (Section~\ref{sec:methods_sigfig_comparator} explains the
+one-question shift); we report both so the reader sees the
+discipline-vs-strictness contribution.
+
+Figure~\ref{fig:cohort_a_results} (top panel) visualizes the
+stratification side-by-side; Figure~\ref{fig:cohort_a_results}
+(bottom panel) refines the figure-Q result into a three-way scoring
+that is the subject of Section~\ref{sec:results_capabilities}.
+
+%% =====================================================================
+%% §3.2 — Two scientific-intelligence axes that SciTeX cultivates
+%% =====================================================================
+
+\subsection{Two scientific-intelligence axes the framework cultivates}
+\label{sec:results_capabilities}
+
+The cohort-A baseline above reveals two distinct sources of agent
+error that are NOT a general inference-quality limit of the model and
+that the framework can structurally address. We label them as
+two axes of \emph{scientific intelligence} that any SciTeXified
+agent should exhibit, and we quantify each on cohort-A.
+
+\textbf{Axis I --- significant-figure discipline (right precision).}
+Of the 13 cohort-A failures at the question level, 4 were numeric
+disagreements on questions whose oracle was a deterministic
+reference value (zero-width 95\% prediction interval). The
+strict-equality fallback used by CORE-Bench's reference evaluator
+\citep{Siegel2024_CoreBench} treats these as exact-match comparisons
+to bit-precision, which is more precision than the published
+reference values claim. We introduced a sig-fig-aware comparator
+(\texttt{\_sigfig.is\_close\_sigfig}, Methods
+Section~\ref{sec:methods_sigfig_comparator}) that derives the
+tolerance from the reference value's significant figures
+($\textrm{rel\_tol} = 5 \times 10^{-\mathrm{sigfigs}(b)}$). Under
+this comparator, one of the four shifted from FAIL to PASS
+(capsule-1900704, oracle 0.9996 vs agent 0.99956 --- the agent's
+answer agreed with the oracle at the published 4-significant-figure
+precision). The other three remained FAIL: in two cases
+(capsule-0396930-Q1 and Q2) the agent reported only two
+significant figures of precision against an oracle published at
+five-to-ten significant figures, which is a real precision loss
+that the sig-fig comparator correctly does not paper over; in the
+third (capsule-9660931) the agent and oracle disagreed at the
+fourth significant figure ($0.99933$ vs $0.99900$), which is a real
+scientific disagreement at the published precision rather than an
+arithmetic-tolerance artefact. The operational lesson is that an
+agent that reports a value should report it at the precision its
+source data justifies --- neither over- nor under-precise --- and
+the verifier should test against that precision and no tighter.
+This precision-discipline is what we call \emph{Axis~I}; SciTeX's
+\texttt{is\_close\_sigfig} primitive is a first-cut tool for
+measuring it, with the principled source-data-derived version (where
+the justified precision is computed from error propagation through
+the input measurement uncertainties) flagged as future work.
+
+\textbf{Axis II --- calibrated abstention (knowing what you cannot know).}
+The 8 cohort-A figure-Q failures decompose under a per-capsule
+audit of the available evidence into two sharply different
+categories. Two of the eight (capsule-8197429's two figure-Q's)
+were posed against capsule results directories that contained
+\emph{only rendered PNG files} with no co-located text reports,
+CSV outputs, or annotated plotting source --- the answer
+(an axis label or a model name) genuinely lived only in pixel data
+that a text-only model cannot read. The other six failures
+(capsule-3418007, 3449234, 4807644, 8807709$\times$2, 9641396)
+were posed against capsules whose results directory \emph{did}
+contain a text path to the answer --- a plain-text metric report
+(\texttt{performance.txt}), a structured CSV
+(\texttt{*\_propagation\_report.csv}), an HTML output
+(\texttt{visualize\_results.html}), or annotated plotting code in
+\texttt{/code/} --- but the agent failed to extract from it. The two
+categories carry different framework-level implications:
+
+\begin{itemize}
+\item For the 2 pure-raster figure-Qs, the scientifically correct
+agent behavior is to \emph{abstain honestly} --- return null with
+an explicit ``I cannot derive this from the available text sources''
+reason rather than fabricate a plausible-looking answer. Under the
+current cohort-A submission contract, the agent has no abstain
+channel: the schema requires a non-null answer, so fabrication is
+the only path forward. The agent took it 7 out of 8 times across
+figure-Qs; the calibrated-abstention rate was zero. We label this
+gap \emph{Axis~II} and propose it as a SciTeX capability the
+framework should provide via a portable abstention prompt + a
+\texttt{scitex.session.abstain(question, reason)} record + a
+\texttt{claim\_type="abstain"} entry in the Clew DAG (see
+Discussion Section~\ref{sec:discussion_abstention_primitive}).
+\item For the 6 derivable-hallucinations, the gap is not
+multimodality but structured extraction: the answer was textually
+present in a known file under \texttt{/input/results/} but the
+agent did not retrieve it. This points at the framework's
+extraction discipline (the four-stage agent pipeline's
+\texttt{01\_extract.py} stage), not at the model's reasoning
+ceiling.
+\end{itemize}
+
+Re-scoring the figure-Q stratum three-way as
+\{correct-solve / honest-abstain-warranted / hallucinated\} yields
+$16~/~2~/~6$ for cohort-A scitex arm. If the 2
+honest-abstain-warranted are treated as correctly-handled (rather
+than as failures the contract forced the agent into), the figure-Q
+accuracy lifts from $66.7\%$ to $\mathbf{75.0\%}$
+($(16+2)/24$). Combined with the 93.3\% text-Q accuracy, the
+operator-fair cohort-A accuracy is $(70+16+2)/99 = 88/99 = 88.9\%$.
+
+\textbf{Note on cohort-A as a development cohort.} The two
+capabilities above (sig-fig discipline and calibrated abstention)
+were identified by observing where cohort-A failed. By construction,
+the corresponding primitives we are adding to SciTeX
+(\texttt{scitex.stats.is\_close\_sigfig}, \texttt{scitex.session.abstain})
+are general --- portable across cohorts, not specific to
+CORE-Bench's question schema. We discuss the cross-cohort
+generalization protocol (the held-out application to BixBench cohort~B
+and the in-progress BioMysteryBench cohort~C) as ongoing work in
+Section~\ref{sec:future_cross_cohort}; the cohort-A numbers reported
+here are a single-cohort baseline, and the cross-cohort test
+of whether these capabilities transfer is the open question the
+framework's broader claims rest on.
+
+%%%% EOF

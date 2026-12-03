@@ -1,0 +1,151 @@
+{
+  "comparison": {
+    "files": {
+      "pipeline_output.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "13362cc351e5f97a3d661e70a8ccfa9a"
+        ],
+        "present_in_n_runs": 3
+      },
+      "pipeline_output.json": {
+        "match": false,
+        "n_unique_hashes": 3,
+        "hashes": [
+          "8db14278c4b8dc5df4fda0fdac8bc9e9",
+          "77d8535c43c87b00bf0c34db87884601",
+          "fc049d082f7b36599d5ad43117e9302a"
+        ],
+        "present_in_n_runs": 3
+      },
+      "pipeline_output.png": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "d61fff5e0c764462921654053008e334"
+        ],
+        "present_in_n_runs": 3
+      },
+      "pipeline_output_hitmap.png": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "4251b395d8a4a0d0e28feffe50178940"
+        ],
+        "present_in_n_runs": 3
+      },
+      "plot_000_x.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "b118774d8b2a4a7e2ce96d25bc58fbaf"
+        ],
+        "present_in_n_runs": 3
+      },
+      "plot_000_y.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "cd101eb54672dd93f4553f22bcf3ad52"
+        ],
+        "present_in_n_runs": 3
+      },
+      "processed_data.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "b7435b5b9d8bc68084b4c98403bd8cfc"
+        ],
+        "present_in_n_runs": 3
+      },
+      "raw_data.npy": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "8ad678fcc7ab9cf62e43aefaad9e5cd0"
+        ],
+        "present_in_n_runs": 3
+      },
+      "scatter_000_x.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "2e9d31cd9f3758aab41deefc86621672"
+        ],
+        "present_in_n_runs": 3
+      },
+      "scatter_000_y.csv": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "7b06f7f97197ed0b8ed778fdf45970f2"
+        ],
+        "present_in_n_runs": 3
+      },
+      "stats.json": {
+        "match": true,
+        "n_unique_hashes": 1,
+        "hashes": [
+          "b5f73cedcf2e4e6c514974825e628d4f"
+        ],
+        "present_in_n_runs": 3
+      }
+    },
+    "all_match": false,
+    "n_runs": 3
+  },
+  "details": [
+    {
+      "run": 0,
+      "status": "success",
+      "hashes": {
+        "pipeline_output.csv": "13362cc351e5f97a3d661e70a8ccfa9a",
+        "pipeline_output.json": "77d8535c43c87b00bf0c34db87884601",
+        "pipeline_output.png": "d61fff5e0c764462921654053008e334",
+        "pipeline_output_hitmap.png": "4251b395d8a4a0d0e28feffe50178940",
+        "plot_000_x.csv": "b118774d8b2a4a7e2ce96d25bc58fbaf",
+        "plot_000_y.csv": "cd101eb54672dd93f4553f22bcf3ad52",
+        "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc",
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+        "scatter_000_x.csv": "2e9d31cd9f3758aab41deefc86621672",
+        "scatter_000_y.csv": "7b06f7f97197ed0b8ed778fdf45970f2",
+        "stats.json": "b5f73cedcf2e4e6c514974825e628d4f"
+      }
+    },
+    {
+      "run": 1,
+      "status": "success",
+      "hashes": {
+        "pipeline_output.csv": "13362cc351e5f97a3d661e70a8ccfa9a",
+        "pipeline_output.json": "fc049d082f7b36599d5ad43117e9302a",
+        "pipeline_output.png": "d61fff5e0c764462921654053008e334",
+        "pipeline_output_hitmap.png": "4251b395d8a4a0d0e28feffe50178940",
+        "plot_000_x.csv": "b118774d8b2a4a7e2ce96d25bc58fbaf",
+        "plot_000_y.csv": "cd101eb54672dd93f4553f22bcf3ad52",
+        "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc",
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+        "scatter_000_x.csv": "2e9d31cd9f3758aab41deefc86621672",
+        "scatter_000_y.csv": "7b06f7f97197ed0b8ed778fdf45970f2",
+        "stats.json": "b5f73cedcf2e4e6c514974825e628d4f"
+      }
+    },
+    {
+      "run": 2,
+      "status": "success",
+      "hashes": {
+        "pipeline_output.csv": "13362cc351e5f97a3d661e70a8ccfa9a",
+        "pipeline_output.json": "8db14278c4b8dc5df4fda0fdac8bc9e9",
+        "pipeline_output.png": "d61fff5e0c764462921654053008e334",
+        "pipeline_output_hitmap.png": "4251b395d8a4a0d0e28feffe50178940",
+        "plot_000_x.csv": "b118774d8b2a4a7e2ce96d25bc58fbaf",
+        "plot_000_y.csv": "cd101eb54672dd93f4553f22bcf3ad52",
+        "processed_data.csv": "b7435b5b9d8bc68084b4c98403bd8cfc",
+        "raw_data.npy": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+        "scatter_000_x.csv": "2e9d31cd9f3758aab41deefc86621672",
+        "scatter_000_y.csv": "7b06f7f97197ed0b8ed778fdf45970f2",
+        "stats.json": "b5f73cedcf2e4e6c514974825e628d4f"
+      }
+    }
+  ]
+}

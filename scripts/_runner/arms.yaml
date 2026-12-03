@@ -1,0 +1,68 @@
+# Arms of the capsule experiments — DATA, not code (read by scripts/_runner/_arms.py).
+#
+# The task text is IDENTICAL across arms; an arm only changes the agent's
+# instruction context: an AGENTS.md dropped into the workdir root, and skills
+# staged into (and preloaded by) the per-run Hermes profile. Skills are copied
+# from the INSTALLED packages inside the agent venv of the image, so they always
+# match the SciTeX versions the agent actually runs.
+#
+# agents_md paths are relative to this file.
+#
+# hermes (optional, per arm): additions to the per-run Hermes profile.
+#   files:  HERMES_HOME-relative target -> source (relative to this file),
+#           copied into that arm's profile only (other arms never see them).
+#   config: deep-merged into the rendered config.yaml.
+# Only A3 has one: the SciTeX gate (container/hermes/stx-gate/stx_gate.py).
+#   * non-blocking lint feedback — plugin stx-lint-feedback, transform_tool_result
+#     after write_file/patch/terminal/execute_code: `scitex-dev linter
+#     validate-files` findings (warnings + errors) of every scripts/**/*.py that
+#     changed since the agent last saw its result are appended to that tool
+#     result. (A config.yaml shell hook cannot do this: Hermes ignores shell-hook
+#     output on post_tool_call/transform_tool_result.)
+#   * finish gate — shell hook pre_verify (fires when the agent is about to
+#     finish after editing files): keeps the agent going until
+#     `clew verify --strict` exits 0 or the agent honestly abstains (no claims AND no number in its answer); the semantics of
+#     scripts/harness/to_home/.claude/hooks/stop/clew_verify_gate.sh. Bounded by
+#     agent.max_verify_nudges.
+#   Every gate decision is logged to /out/stx_gate.jsonl (-> out_dir).
+
+arms:
+  A0:
+    description: plain - no SciTeX skills, no AGENTS.md
+    agents_md: null
+    skills: []
+  A1:
+    description: placebo - instruction of matched length (house style), no SciTeX skills
+    agents_md: agents_md/AGENTS.placebo.md
+    skills: []
+  A2:
+    description: SciTeX without Clew - session/io conventions and skills, no clew skill or claim/verify instruction
+    status: draft  # clew stays importable (the umbrella depends on it); only instructions/skills differ
+    agents_md: agents_md/AGENTS.scitex-noclew.md
+    skills: [scitexification, scitex-io, scitex-session]
+  A3:
+    description: full SciTeX - general AGENTS.md + scitexification, scitex-io, scitex-session, scitex-clew skills
+    agents_md: agents_md/AGENTS.scitex.md
+    skills: [scitexification, scitex-io, scitex-session, scitex-clew]
+    hermes:
+      files:
+        stx-gate/stx_gate.py: container/hermes/stx-gate/stx_gate.py
+        plugins/stx-lint-feedback: container/hermes/plugins/stx-lint-feedback
+      config:
+        hooks_auto_accept: true   # non-interactive one-shot: no TTY consent prompt
+        hooks:
+          pre_verify:
+            - command: "/opt/venv-agent/bin/python /home/agent/.hermes/stx-gate/stx_gate.py"
+              timeout: 240
+        plugins:
+          enabled: [stx-lint-feedback]
+          hook_callback_timeout: 300  # linting a changed script can exceed the 30 s default
+        agent:
+          max_verify_nudges: 5
+
+# skill name -> directory (containing SKILL.md) relative to the agent venv's site-packages
+skills:
+  scitexification: scitex_dev/_skills/scientific/06_scitexification
+  scitex-io: scitex_io/_skills/scitex-io
+  scitex-session: scitex_session/_skills/scitex-session
+  scitex-clew: scitex_clew/_skills/scitex-clew

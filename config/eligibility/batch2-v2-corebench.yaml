@@ -1,0 +1,28 @@
+# Batch-2 eligibility, CORE-Bench, amendment v2: rule v1 with 5_questions relaxed
+# to ">= 1". Recorded result: capsule-0396930 only (screened_rule_v2; later
+# BLOCKED by an answer leak under scitex-dataset 0.9.0, then withdrawn by v3).
+# Source: docs/dev-runs/2026-11-18-capsule-batch2.manifest.yaml.
+schema: scitex-dataset/eligibility-config-v1
+benchmark: corebench
+description: batch-2 amendment v2 (CORE-Bench); recorded result = capsule-0396930
+rules:
+  - {id: 1_split, fact: split, in: [train]}
+  - {id: 2_not_batch1, fact: unit_id, not_in: [capsule-4098236, capsule-6460826]}
+  - {id: 3_language, fact: declared_language, in: [Python]}
+  - {id: 4_text_answers, fact: n_figure_questions, max: 0}
+  - {id: 5_questions, fact: n_questions, min: 1}
+  - {id: 6_size_cap, fact: archive_bytes, max: 1000000000}
+  - {id: 7_cpu_only, fact: gpu_in_environment, equals: false}
+  - id: 8_light_deps
+    all:
+      - {fact: dl_frameworks, none_of: [tensorflow, torch, keras, jax]}
+      - {fact: code_languages, none_of: [r]}
+  - {id: 9_script_entry, fact: entry_kinds, any_of: [python]}
+  - {id: 10_multi_step, fact: n_entry_steps, min: 2}
+order:
+  keys:
+    - {fact: n_questions, descending: true}
+    - {fact: archive_bytes, descending: true}
+    - {fact: unit_id}
+target: 4
+on_unknown: exclude

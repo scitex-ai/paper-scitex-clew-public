@@ -1,0 +1,1 @@
+When you have completely finished, write your final reply (exactly the text you would reply with) to a file named DONE in the current directory. Write DONE last: creating it ends your session.

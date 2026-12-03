@@ -1,0 +1,24 @@
+{
+  "experiment": "exp_09_clew_levels",
+  "description": "Three levels of Clew verification",
+  "level1": {
+    "name": "Could be reproduced (hash match)",
+    "n_runs": 3,
+    "all_match": false,
+    "n_files": 11,
+    "n_matching": 10
+  },
+  "level2": {
+    "name": "Has been reproduced (cross-environment)",
+    "n_match": 3,
+    "n_differ": 0,
+    "n_missing": 0,
+    "host_env": "Python 3.11.0rc1"
+  },
+  "level3": {
+    "name": "DAG verification (dependency tracking)",
+    "chain_valid": true,
+    "n_steps": 3,
+    "n_files": 11
+  }
+}

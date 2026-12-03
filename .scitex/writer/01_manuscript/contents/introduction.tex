@@ -1,0 +1,43 @@
+%% -*- coding: utf-8 -*-
+%% File: introduction.tex
+
+\section{Introduction}
+
+%% [1. Opening — the falsifiability frame]
+Science is distinguished from other modes of inquiry by the falsifiability of its claims~\citep{Popper1959}. In computational research, however, the infrastructure for verifying, and thus for falsifying, published results remains fragmented. Existing reproducibility tools establish whether a study \emph{could be} reproduced; they do not establish whether it \emph{has been}~\citep{Peng2011_ReproducibleResearch, Stodden2016_Enhancing}. Recent studies and editorials have identified this distinction as a central problem for computational science: reproducibility artifacts are increasingly required, yet published claims are rarely checked by independent re-execution~\citep{Kapoor2024_Leakage, NatureEditorial2024_Reproducibility, Thorp2025_Transparency}.
+
+%% [2. Importance — evidence of the crisis]
+More than 70\% of researchers have failed to reproduce another scientist's experiments, and more than half have failed to reproduce their own~\citep{Baker2016_Reproducibility}. Replication rates are similarly low across psychology~\citep{OpenScience2015_Estimating} and preclinical biomedicine~\citep{Begley2012_Drug, Prinz2011_Believe}, and it has been argued that most published research findings are false~\citep{Ioannidis2005_WhyMost}. One contributing factor is that results cannot be traced to their origin: manually adjusted figures, parameters scattered across scripts, and processing in interactive sessions each break the chain of provenance that would connect a published claim to the data and code that produced it.
+
+%% [3. Knowledge and gaps — what existing tools do and do not provide]
+Pre-registration, containerization and workflow management~\citep{Munafo2017_Manifesto, Sandve2013_TenRules, Wilson2017_GoodEnough} fix the analysis plan, the software environment and the order of the steps, but they do not link a reported result to the execution that produced it. Provenance standards such as PROV~\citep{Moreau2013_PROV} and RO-Crate~\citep{Soiland-Reyes2022_ROCrate} provide formats for describing and packaging what was done, and data-version tools such as DVC track the content of files, but none of them ties an individual \emph{manuscript claim} to the specific computation that produced it. Blockchain-based timestamping systems such as bloxberg~\citep{Wittek2020_bloxberg} require researchers to register their artifacts in a separate step outside the analysis workflow, which adds work for the author. Benchmarks of AI agents, such as CORE-Bench~\citep{Siegel2024_CoreBench} and PaperBench~\citep{Starace2025_PaperBench}, show that reproducing published computational results remains difficult: the best agents evaluated reproduced only a minority of the results. Academic frameworks built around directed acyclic graphs (DAGs) of research artifacts~\citep{Balan2025_DAG, AIBOM2026, DeScAI2025} describe what such verification should involve but, to our knowledge, do not provide an implementation that researchers can apply to their own analyses.
+
+%% [4. Limitations — why prior solutions have not converged]
+We argue that the main obstacle is one of incentives rather than of technology~\citep{Wicherts2011_Willingness}. Most of the approaches above impose an upfront cost on the individual researcher, whereas the benefit accrues mainly to the community. Verification is treated as an additional task rather than as a by-product of the analysis itself, which can limit the adoption even of technically sound approaches. AI-assisted research aggravates the problem: autonomous systems now generate manuscripts, figures and citations~\citep{Lu2024_AIScientist, Yamada2025_AIScientistV2, Hagen2025_EvaluatingAIScientist}, and fabricated references have passed peer review~\citep{Huang2024_Hallucination, Ansari2026_NeurIPSHallucination}. Checks embedded in the workflow could detect some such errors before submission. We therefore argue that the infrastructure for verification, rather than the capability of AI systems, has become the principal bottleneck.
+
+%% [4b. Positioning — generation vs.\ verification of generation]
+Recent end-to-end systems~\citep{Lu2024_AIScientist, Yamada2025_AIScientistV2} target manuscript \emph{generation}, composing hypotheses, code, figures and prose autonomously, but the resulting papers expose no backward path from a numerical claim to the data and code that produced it~\citep{Hagen2025_EvaluatingAIScientist}. Clew addresses the complementary problem: it leaves generation to whichever agent or human writes a paper, and binds each registered numerical claim to a chain of content hashes that persists after the run. Whereas that line of work asks how far automated authorship can go, we ask how the resulting claims can be verified.
+
+%% [5. The missing piece]
+A verifier needs not everything that was recorded, but the \emph{minimal} backward path from one claim to its sources, and this path should be available without explicit recording work by the author. Recording everything yields logs larger than the analysis itself, and registering artifacts in a separate step adds work for the author. The forward path from a question to a result may then remain exploratory, for example when an AI agent writes the analysis, provided the backward path from the result to its sources can be checked deterministically.
+
+%% [6. Contribution]
+Here we present \textbf{Clew}, named after the ball of thread that Ariadne gave Theseus to find his way out of the labyrinth. Clew works with SciTeX, a set of Python research tools developed by the authors, and provides three functions. First, it records each step of an analysis as a \emph{triplet} (the input files, the program that ran, and the output files, each identified by the hash of its content) as a side effect of calls that the researcher already makes to the SciTeX tools: a session decorator, a load-and-save interface and a figure library. Second, on request, it \emph{slices} this record into the minimal DAG of runs and files that underlies one manuscript \emph{claim}, that is, one registered number in the text. Third, it verifies the claim against its source, checking that the files are unchanged, that the recorded lineage holds, and that the number in the text equals the number in the file. Clew establishes provenance, not correctness: it can show that a number was derived, unchanged, from the stated code and data, but not that the analysis is correct.
+
+%% [6b. Contributions]
+The contributions of this work are as follows.
+\begin{enumerate}
+\item A recording design in which input $\rightarrow$ program $\rightarrow$ output triplets are captured as a side effect of the SciTeX analysis tools, without explicit recording calls (Section~\ref{sec:design_capture}).
+\item An on-request slicing operation that reduces the record to the minimal DAG behind one claim, at three levels of granularity (Section~\ref{sec:design_slice}).
+\item Claim-level verification that combines content hashes with a check of the stated value against its location in the source file, and reports one of a defined set of outcomes (Sections~\ref{sec:design_claims} and~\ref{sec:design_outcomes}).
+\item An evaluation protocol of five experiments (E1--E5) with development results, together with a pre-specified time-split design for the confirmatory test (Sections~\ref{sec:protocol} and~\ref{sec:results}).
+\item This manuscript as a worked example, in which every number produced by the study is a registered, verifiable claim (Section~\ref{sec:example} and Box~1).
+\end{enumerate}
+
+%% [7. Five questions]
+We evaluate Clew in five experiments: whether analysis steps are captured without explicit recording calls (E1); whether a claim's slice is sufficient and minimal (E2); whether the trace remains faithful when a fault is present (E3); whether the slice helps a reviewer to locate a fault (E4); and what recording and verification cost (E5). The values reported here are development values, measured while the tools were still under revision; the confirmatory test will be a time-split evaluation on material published after a freeze date (Section~\ref{sec:protocol}).
+
+%% [8. This paper as its own example]
+This paper serves as its own worked example. Every number that the study produced is rendered from a registered claim; one of them, the principal result of E3, is traced from the record to its slice in Section~\ref{sec:example}, and Box~1 lists the commands with which a reader can verify the claims.
+
+%%%% EOF

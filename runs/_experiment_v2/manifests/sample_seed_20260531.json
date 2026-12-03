@@ -1,0 +1,153 @@
+{
+  "seed": 20260531,
+  "k_requested": 20,
+  "step2_prefix": 5,
+  "cohorts": {
+    "A": {
+      "cohort": "A",
+      "seed": 20260531,
+      "k_requested": 20,
+      "k_picked": 20,
+      "n_available": 49,
+      "truncated_to_max": false,
+      "capsules_step1": [
+        "capsule-0940461",
+        "capsule-5496369",
+        "capsule-3497606",
+        "capsule-9670283",
+        "capsule-3301293",
+        "capsule-9370340",
+        "capsule-7156696",
+        "capsule-6003668",
+        "capsule-1624349",
+        "capsule-0238624",
+        "capsule-4671827",
+        "capsule-8536428",
+        "capsule-9660931",
+        "capsule-4180912",
+        "capsule-3639589",
+        "capsule-3593259",
+        "capsule-4098236",
+        "capsule-6460826",
+        "capsule-4807644",
+        "capsule-0851068"
+      ],
+      "capsules_step2": [
+        "capsule-0940461",
+        "capsule-5496369",
+        "capsule-3497606",
+        "capsule-9670283",
+        "capsule-3301293"
+      ]
+    },
+    "B": {
+      "cohort": "B",
+      "seed": 20260531,
+      "k_requested": 20,
+      "k_picked": 20,
+      "n_available": 51,
+      "truncated_to_max": false,
+      "capsules_step1": [
+        "bix-06",
+        "bix-33",
+        "bix-19",
+        "bix-61",
+        "bix-16",
+        "bix-57",
+        "bix-45",
+        "bix-37",
+        "bix-07",
+        "bix-03",
+        "bix-27",
+        "bix-52",
+        "bix-60",
+        "bix-25",
+        "bix-21",
+        "bix-20",
+        "bix-24",
+        "bix-43",
+        "bix-10",
+        "bix-49"
+      ],
+      "capsules_step2": [
+        "bix-06",
+        "bix-33",
+        "bix-19",
+        "bix-61",
+        "bix-16"
+      ]
+    },
+    "C": {
+      "cohort": "C",
+      "seed": 20260531,
+      "k_requested": 20,
+      "k_picked": 20,
+      "n_available": 99,
+      "truncated_to_max": false,
+      "capsules_step1": [
+        "problem-12",
+        "problem-59",
+        "problem-36",
+        "problem-11",
+        "problem-29",
+        "problem-76",
+        "problem-66",
+        "problem-13",
+        "problem-05",
+        "problem-49",
+        "problem-86",
+        "problem-99",
+        "problem-89",
+        "problem-60",
+        "problem-45",
+        "problem-40",
+        "problem-37",
+        "problem-44",
+        "problem-94",
+        "problem-19"
+      ],
+      "capsules_step1_hbid": [
+        "hb014",
+        "recav6jt6q0aa9sjs",
+        "hb040",
+        "hb013",
+        "hb031",
+        "recn4p43tkgazjeqy",
+        "rece8yuamgclcpj9i",
+        "hb015",
+        "hb006",
+        "rec1vycgih4bavtur",
+        "recsvhviava5okg19",
+        "reczkg8fvfp1fo3nn",
+        "recv1pkneurxhwpo9",
+        "recbkqinqhpfdn9bq",
+        "hb050",
+        "hb045",
+        "hb041",
+        "hb049",
+        "recx4bsaa5zoxy3nv",
+        "hb021"
+      ],
+      "capsules_step2": [
+        "problem-12",
+        "problem-59",
+        "problem-36",
+        "problem-11",
+        "problem-29"
+      ],
+      "capsules_step2_hbid": [
+        "hb014",
+        "recav6jt6q0aa9sjs",
+        "hb040",
+        "hb013",
+        "hb031"
+      ]
+    }
+  },
+  "notes": [
+    "Deterministic via random.Random(seed).sample(available, k).",
+    "available = capsules.txt minus skip list minus not-on-disk.",
+    "Cohort C: only 5 problems on disk; we take all 5 (k_picked=5).",
+    "Step 2 = first STEP2_PREFIX entries of the same picked list (prefix-subset of Step 1)."
+  ]
+}

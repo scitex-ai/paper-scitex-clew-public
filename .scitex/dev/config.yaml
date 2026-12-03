@@ -1,0 +1,32 @@
+# Marks this repo as a research project so `scitex-dev` uses the research
+# ruleset (RP-201..205 + universal TQ/NM + figrecipe / scitex-io / vclaim
+# enforcement) instead of the package-publish ruleset (PyPI / RTD / codecov
+# / CHANGELOG / CLA / version-matrix).
+project-type: research
+
+# Submission gate (scitex-dev PR #285, feat/submission-gate). Warn-DEFAULT:
+# a check's failure is advisory (exit 0) UNLESS its id is listed under
+# `enforce`, which HARD-BLOCKS (`scitex-dev gate` exit 2) and makes the
+# paper-side submit command (scripts/cohorts/_shared/prompts/clew_submit.py)
+# refuse to finalize. A crashing/absent enforced check fails closed.
+#
+# NOTE: this file is the HOST-side SSOT (also the linter's project-type
+# marker). It lists the full scitex-arm enforce set. The gate that runs
+# INSIDE each capsule uses a PER-ARM config instead: the launcher seeds
+# scripts/cohorts/_shared/gate_config/<arm>.yaml into
+# <workdir>/.scitex/dev/config.yaml so the gate's config walk (which starts
+# at the capsule workdir) finds the arm's enforce list —
+#   scitex -> clew-source-reachability + dataset-submission-format
+#   plain  -> dataset-submission-format only
+# See spartan_one_capsule.sh + _submit_gate.sh. Keep the per-arm files and
+# this host default in sync for the scitex superset.
+gate:
+  enforce:
+    # scitex-clew: runs==0 OR any submission-backing claim partial/unsourced.
+    - clew-source-reachability
+    # scitex-dataset: validate_submission(...)["ok"] is False.
+    - dataset-submission-format
+  # submission_file is intentionally OMITTED: scitex-dataset's
+  # dataset-submission-format check defaults to submission/submission.json
+  # (= our submit write path), so no override is needed (confirmed with
+  # scitex-dev, 2026-07-04).

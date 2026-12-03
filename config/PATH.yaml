@@ -1,0 +1,78 @@
+# Timestamp: "2026-05-04"
+# File: ./config/PATH.yaml
+#
+# Single source of truth for paths. Auto-loaded into CONFIG.PATH by @stx.session.
+# f"..." values are interpolated at access time using the variables in scope
+# (capsule_id, exp_name, group, etc.).
+
+PATH:
+
+  ## Top-level (mostly symlinks; targets in .scitex/<pkg>/)
+  ## ----------------------------------------
+  PAPER:    "./paper"
+  CLEW:     "./clew"
+  AGENTS:   "./agents"
+  CONFIG:   "./config"
+  DATA:     "./data"
+  RUNTIME:  "./runtime"
+  CONTAINERS: "./containers"
+
+  ## Cohort A — CORE-Bench
+  ## ----------------------------------------
+  COHORT_A:
+    ROOT:      "./data/cohort_a_corebench"
+    SRC:       "./data/cohort_a_corebench/src"
+    INVENTORY: "./data/cohort_a_corebench/src/inventory.json"
+    README:    "./data/cohort_a_corebench/src/README.md"
+    RAW:       f"./data/cohort_a_corebench/src/capsules/{capsule_id}.tar.gz"
+    EXTRACTED: f"./data/cohort_a_corebench/src/capsules_extracted/{capsule_id}"
+    CAPSULE:   f"./data/cohort_a_corebench/capsules/capsule-{capsule_nn:02d}"
+    LINT_FULL: "./data/cohort_a_corebench/lint_full"
+
+  ## Cohort B — BixBench
+  ## ----------------------------------------
+  COHORT_B:
+    ROOT:      "./data/cohort_b_bixbench"
+    SRC:       "./data/cohort_b_bixbench/src"
+    INVENTORY: "./data/cohort_b_bixbench/src/inventory.json"
+    README:    "./data/cohort_b_bixbench/src/README.md"
+    EXTRACTED: f"./data/cohort_b_bixbench/src/capsules_extracted/{bix_id}"
+    CAPSULE:   f"./data/cohort_b_bixbench/capsules/{bix_id}"
+    NB_CONVERT: "./data/cohort_b_bixbench/notebook_convert"
+
+  ## Cohort C — BioMysteryBench
+  ## ----------------------------------------
+  COHORT_C:
+    ROOT:      "./data/cohort_c_biomysterybench"
+    SRC:       "./data/cohort_c_biomysterybench/src"
+    PROBLEMS:  "./data/cohort_c_biomysterybench/src/capsules/preview/problems.csv"
+    EXTRACTED: f"./data/cohort_c_biomysterybench/src/capsules_extracted/problem-{nn:02d}"
+    CAPSULE:   f"./data/cohort_c_biomysterybench/capsules/problem-{nn:02d}"
+
+  ## Experiment outputs (discoverable via symlinks from ./data/results/)
+  ## ----------------------------------------
+  RESULTS:
+    ROOT:        "./data/results"
+    CLEW_DEMO:   f"./data/results/clew_demos/{exp_name}"
+    PKG_DEMO:    f"./data/results/scitex_packages/{exp_name}"
+    COHORT_RUN:  f"./data/results/cohorts/{cohort}/{exp_name}"
+
+  ## SciTeX package state (canonical; surfaced via top-level symlinks)
+  ## ----------------------------------------
+  ## Descriptive only -- nothing reads this key (grep 2026-08-19: its definition
+  ## is its own only hit). scitex-clew resolves its own store and RENAMES a
+  ## legacy db.sqlite to the canonical name on first open, so a hard-coded path
+  ## here goes stale silently. Corrected rather than deleted: a config naming
+  ## the wrong file is worse than one naming none.
+  CLEW_DB:           "./.scitex/clew/runtime/clew.db"
+  WRITER_CLAIMS:     "./.scitex/writer/00_shared/claims.json"
+  WRITER_RENDERED:   "./.scitex/writer/00_shared/claims_rendered.tex"
+  WRITER_MANUSCRIPT: "./.scitex/writer/01_manuscript/manuscript.tex"
+
+  ## Runtime / deployment
+  ## ----------------------------------------
+  ## Removed 2026-05-24: CONTAINER_DEF / CONTAINER_BUILD / CONTAINER_SIF /
+  ## RUNTIME_SPARTAN keys pointed at the apptainer + sbatch fleet runner
+  ## (ADR-0007, PR #48), which was deleted in favor of the forthcoming
+  ## SAC-from-SAC launch mechanism. New keys will be added when the new
+  ## mechanism publishes its on-disk surface.

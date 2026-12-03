@@ -1,0 +1,160 @@
+%% -*- coding: utf-8 -*-
+%% File: results.tex
+%% Section 5. Every value here is DEVELOPMENT material and is labelled so in
+%% the text; every number is a \vclaim minted by a producer under
+%% scripts/paper/ from an archived run named in config/DEV_RUNS.yaml
+%% (docs/manuscript-revision-plan.md sections 6-7). After the freeze the
+%% post-freeze runs replace the values; the claim ids stay.
+%% Tables in this file hold \vclaim values only; no number is typed.
+
+\section{Results}
+\label{sec:results}
+
+All values in this section are development values (Section~\ref{sec:protocol}). They were obtained from runs conducted while the tools were under revision, on material that may have influenced the revisions, and they are not confirmatory. Each value is a registered claim whose producing script and archived run are listed in the paper repository. Table~\ref{tab:experiments} summarises the five experiments, and the subsections below report each in detail.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Summary of the five experiments (development values).} Targets were set before the runs and have not yet been frozen; ``not met'' marks a target that the development runs missed. The primary E2 size measure, in files, was defined after the original bytes target was missed; it has no target and is reported descriptively. Values are rendered from registered claims.}
+\label{tab:experiments}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Exp.} & \textbf{Question} & \textbf{Measure} & \textbf{Development result} & \textbf{Target} \\
+\midrule
+E1 & Are run inputs and outputs recorded without explicit recording calls? & Recall and precision per script against an independent \texttt{strace} trace & Recall \vclaim{e1_recall_mean}~$\pm$~\vclaim{e1_recall_sd}; precision \vclaim{e1_precision_mean}~$\pm$~\vclaim{e1_precision_sd} & --- \\
+\addlinespace
+E2 & Is a claim's slice sufficient and minimal? & Reproduction from the slice alone; single-node ablation; slice size & Sufficiency \vclaim{e2_sufficiency}; minimality \vclaim{e2_minimality_frac}; median size \vclaim{e2_size_files_median} of reviewer-view files; \vclaim{e2_size_bytes_median} of project bytes & Sufficiency $\geq$\,\vclaim{e2_target_sufficiency_pct}\,\%; minimality $\geq$\,\vclaim{e2_target_minimality_pct}\,\%; size: none (descriptive); original bytes target $\leq$\,\vclaim{e2_target_size_bytes_pct}\,\% not met \\
+\addlinespace
+E3 & Is the trace faithful under planted faults? & Outcome of every claim reached, and not reached, by a fault & \vclaim{e3_reached_correct} reached claims in the correct state; \vclaim{e3_wrong_supported} reported as supported & --- \\
+\addlinespace
+E4 & Does the slice help a reviewer to locate a fault? & Fault-finding accuracy, time and false alarms, slice versus raw logs & Pending (design not yet frozen) & Fixed at the freeze \\
+\addlinespace
+E5 & What do recording and verification cost? & Fixed cost per session; cost per recorded input; verification time per claim & \vclaim{e5_delta_wall_min}--\vclaim{e5_delta_wall_max}~s per session; \vclaim{e5_verify_per_claim_min}--\vclaim{e5_verify_per_claim_max}~s per claim & Added wall time $\leq$\,\vclaim{e5_target_overhead_pct}\,\% (not met) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{E1: recording captures most inputs and outputs without explicit recording calls}
+\label{sec:e1}
+
+We replayed the \vclaim{e1_n_runs} runs of the SciTeX arm (\vclaim{e1_n_projects} projects) on the current versions of the tools and compared, for each script, the files recorded by Clew with the files that an independent system-call trace showed the same run to have read and written. In these development runs, recall was \vclaim{e1_recall_mean}~$\pm$~\vclaim{e1_recall_sd} and precision \vclaim{e1_precision_mean}~$\pm$~\vclaim{e1_precision_sd} (mean~$\pm$~s.d.\ over scripts). In \vclaim{e1_n_inspected_replays} earlier pilot replays whose \vclaim{e1_n_inspected_misses} missed files we inspected in detail, these files had been read by the SciTeX tools themselves, for example by a verification step re-reading its inputs or by a save operation comparing its output with an existing file. This attribution was inferred from the order of the system calls, because the trace contains no Python call stacks. The scoring rule was not changed, so these reads are still counted as misses.
+
+\subsection{E2: slices are sufficient and largely minimal, but not small in bytes}
+\label{sec:e2}
+
+Table~\ref{tab:e2} lists the E2 measures. Re-executing only the level-1 slice reproduced every replayable claim (\vclaim{e2_sufficiency}), against a pre-set target of \vclaim{e2_target_sufficiency_pct}\,\%. A further \vclaim{e2_n_infeasible} claims could not be replayed because the sessions that produced them could not be re-executed; these claims are reported in Table~\ref{tab:e2} rather than excluded.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{E2: sufficiency, minimality and size of level-1 slices (development values).} Size ratios are per-claim medians of the slice relative to the project view named in the row. Intervals are \vclaim{e2_ci_level_pct}\,\% percentile bootstrap intervals over claims.}
+\label{tab:e2}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l l l@{}}
+\toprule
+\textbf{Measure} & \textbf{Value} & \textbf{\vclaim{e2_ci_level_pct}\,\% CI} & \textbf{Target} \\
+\midrule
+Sufficiency: replayable claims reproduced from the slice alone & \vclaim{e2_sufficiency} & none$^{c}$ & $\geq$\,\vclaim{e2_target_sufficiency_pct}\,\% \\
+Claims that could not be replayed (reported, not excluded) & \vclaim{e2_n_infeasible} & --- & --- \\
+Minimality: slice nodes necessary for reproduction & \vclaim{e2_minimality} (\vclaim{e2_minimality_frac}) & \vclaim{e2_minimality_frac_ci_lower}--\vclaim{e2_minimality_frac_ci_upper} & $\geq$\,\vclaim{e2_target_minimality_pct}\,\% \\
+\quad Unnecessary nodes: inputs read but not reaching the claim & \vclaim{e2_unnecessary_input} & --- & --- \\
+\quad Unnecessary nodes: code modules loaded but not used & \vclaim{e2_unnecessary_code} & --- & --- \\
+Size in files, against files a reviewer would otherwise open (primary)$^{a}$ & \vclaim{e2_size_files_median} & \vclaim{e2_size_files_median_ci_lower}--\vclaim{e2_size_files_median_ci_upper} & none \\
+Size in files, against all project files & \vclaim{e2_size_files_all_median} & \vclaim{e2_size_files_all_median_ci_lower}--\vclaim{e2_size_files_all_median_ci_upper} & none \\
+Size in bytes, against all project bytes & \vclaim{e2_size_bytes_median} & \vclaim{e2_size_bytes_median_ci_lower}--\vclaim{e2_size_bytes_median_ci_upper} & $\leq$\,\vclaim{e2_target_size_bytes_pct}\,\% (not met)$^{b}$ \\
+Size in bytes, excluding input data & \vclaim{e2_size_bytes_noinputs_median} & \vclaim{e2_size_bytes_noinputs_median_ci_lower}--\vclaim{e2_size_bytes_noinputs_median_ci_upper} & --- \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\raggedright\footnotesize $^{a}$\,Primary size measure, defined after the bytes target was missed and adopted without a threshold; reported descriptively, as is the size in files against all project files. $^{b}$\,Original target, set before the runs; kept on record. $^{c}$\,Every replayable claim was reproduced, so the bootstrap distribution has no spread and no interval is given.
+\end{table}
+
+\noindent\textbf{Minimality.} When nodes were removed one at a time, \vclaim{e2_minimality} of the ablated level-1 slice nodes (\vclaim{e2_minimality_frac}) were necessary to reproduce the claim (\vclaim{e2_ci_level_pct}\,\% CI \vclaim{e2_minimality_frac_ci_lower}--\vclaim{e2_minimality_frac_ci_upper}), against a target of \vclaim{e2_target_minimality_pct}\,\%. The unnecessary nodes were inputs that a run read but whose content does not reach the claim, and code modules that were loaded but not used. Both reflect a limitation of a record that captures every read, because Clew cannot observe the internals of a run. Level~2 was identical to level~1 in these runs, because no output declared its inputs. Single-node removal cannot detect two nodes that are only jointly redundant.
+
+\noindent\textbf{Size.} The original target of a slice of at most \vclaim{e2_target_size_bytes_pct}\,\% of the project's bytes was \textbf{not met}: the per-claim median was \vclaim{e2_size_bytes_median} (\vclaim{e2_ci_level_pct}\,\% CI \vclaim{e2_size_bytes_median_ci_lower}--\vclaim{e2_size_bytes_median_ci_upper}), because a claim's own input data dominate both the slice and the project. After observing this shortfall, we defined the primary size measure as the fraction of the project files a reviewer would otherwise open that the slice contains: its per-claim median was \vclaim{e2_size_files_median} (\vclaim{e2_ci_level_pct}\,\% CI \vclaim{e2_size_files_median_ci_lower}--\vclaim{e2_size_files_median_ci_upper}). Because this measure was chosen after the bytes target was missed, it has no threshold and is reported descriptively; the byte ratios are reported alongside it (Table~\ref{tab:e2}).
+
+\subsection{E3: the trace is faithful under planted faults}
+\label{sec:e3}
+
+We planted \vclaim{e3_n_classes} classes of fault into \vclaim{e3_n_fault_copies} copies of \vclaim{e3_n_projects} finished projects and retained \vclaim{e3_n_control_copies} copies without planted faults as controls; \vclaim{e3_n_excluded} further projects were excluded because their untouched baseline did not verify. The classes cover the ways, among those considered in this study, in which a claim can lose its link to its source: a change to the bytes of an input after the run; a manual edit to the claim's source file; re-binding of the claim to the output of a faulty copy of its script; a change to the claimed number in both the registration and the text; drift of the text alone from the registered number; a result written without the recording tools; a change to, or the deletion of, an input outside the project; and an edit to a script or module. Table~\ref{tab:e3} summarises the outcomes.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{E3: outcomes under planted faults (development values).} ``Reached'' claims are those whose lineage a planted fault affects.}
+\label{tab:e3}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Quantity} & \textbf{Development value} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Design}} \\
+Fault classes & \vclaim{e3_n_classes} \\
+Faulted copies / control copies & \vclaim{e3_n_fault_copies} / \vclaim{e3_n_control_copies} \\
+Projects used / excluded (baseline did not verify) & \vclaim{e3_n_projects} / \vclaim{e3_n_excluded} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Per claim}} \\
+Reached claims reported in the correct, not-supported state & \vclaim{e3_reached_correct} \\
+Reached claims reported as supported & \vclaim{e3_wrong_supported} \\
+Claims bound to a wrong file with the same value (not counted) & \vclaim{e3_value_unchanged} \\
+Unreached claims that kept their state, control copies & \vclaim{e3_controls_unchanged} \\
+Unreached claims that kept their state, faulted copies & \vclaim{e3_unreached_unchanged} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Per copy, default \texttt{clew verify} (without \texttt{-{}-strict})}} \\
+Detected: claim bound to the wrong file & \vclaim{e3_copy_detect_wrong_binding} \\
+Detected: changed claimed number & \vclaim{e3_copy_detect_value_transcription} \\
+Detected: result written without the tools & \vclaim{e3_copy_detect_capture_loss} \\
+False alarms in control copies & \vclaim{e3_copy_false_alarms} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In these development runs, Clew reported \vclaim{e3_reached_correct} of the claims that a planted fault reached in the correct, not-supported state, and none (\vclaim{e3_wrong_supported}) as supported. A further \vclaim{e3_value_unchanged} claims were bound to a wrong file that happened to hold the same value; because the fault left their value unchanged, we do not count them in either direction. Claims that no fault reached retained their state, both in the control copies (\vclaim{e3_controls_unchanged}) and in the faulted copies (\vclaim{e3_unreached_unchanged}).
+
+Per copy, under the default \texttt{clew verify}, detection was lower for three classes (Table~\ref{tab:e3}): a claim bound to the wrong file, a changed claimed number, and a result written without the tools. The undetected copies are those whose claims end in \texttt{NO\_LINEAGE} or \texttt{VALUE\_UNCHECKED}, which are warnings unless \texttt{-{}-strict} is set; per claim, their state is reported correctly. No control copy raised a false alarm (\vclaim{e3_copy_false_alarms}). The planted faults are synthetic, and each changes a hash or a value; faults that preserve every hash lie outside the scope of this experiment.
+
+\subsection{E4: readability of the slice}
+\label{sec:e4}
+
+E4 tests whether the slice helps a reviewer to locate a fault, compared with the raw logs and files of the same project. The design is a within-reviewer crossover: each reviewer examines faulted projects under both conditions, the assignment of faults is randomised, and the measures are fault-finding accuracy, time and false alarms. The review procedure has been tested end to end on development material. No data have been collected yet, because the E4 design has not been frozen; \textbf{E4 results are pending}, and we draw no conclusions about E4 from pilot runs. One limitation is already inherent in the proposed design: the AI-agent reviewers use the same language model as the agent that wrote the projects, so a bias shared through that model is not controlled.
+
+\subsection{E5: recording and verification cost}
+\label{sec:e5}
+
+Table~\ref{tab:e5} lists the cost measures. Recording cost is reported as a fixed cost per run plus a cost per recorded input. In these development runs (Clew version \vclaim{e5_clew_version_overhead}), recording added \vclaim{e5_delta_wall_min}--\vclaim{e5_delta_wall_max}~s of wall time per session; the range spans the medians for three kinds of material (synthetic projects, probe projects and agent-written projects). The cost per recorded input was estimated by a least-squares fit of wall time on the number of inputs, with and without Clew.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{E5: recording and verification cost (development values).} Intervals are \vclaim{e5_ci_level_pct}\,\% stratified bootstrap intervals.}
+\label{tab:e5}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Quantity} & \textbf{Development value} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Recording (Clew \vclaim{e5_clew_version_overhead})}} \\
+Fixed cost per session (range of medians) & \vclaim{e5_delta_wall_min}--\vclaim{e5_delta_wall_max}~s \\
+Cost per input, \vclaim{e5_payload_large_mib}~MiB inputs & \vclaim{e5_cost_per_input_1mib_ms}~ms (\vclaim{e5_cost_per_input_1mib_ms_ci_lo}--\vclaim{e5_cost_per_input_1mib_ms_ci_hi}~ms) \\
+Cost per input, \vclaim{e5_payload_small_kib}~KiB inputs & \vclaim{e5_cost_per_input_small_ms}~ms (\vclaim{e5_cost_per_input_small_ms_ci_lo}--\vclaim{e5_cost_per_input_small_ms_ci_hi}~ms) \\
+Median added wall time (target $\leq$\,\vclaim{e5_target_overhead_pct}\,\%, not met) & \vclaim{e5_overhead_pct_min}--\vclaim{e5_overhead_pct_max}\,\% \\
+Session length without Clew & \vclaim{e5_clewoff_session_s_min}--\vclaim{e5_clewoff_session_s_max}~s \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Verification (Clew \vclaim{e5_clew_version_verify})}} \\
+Time per claim, probe and agent-written projects & \vclaim{e5_verify_per_claim_min}--\vclaim{e5_verify_per_claim_max}~s \\
+Slowest case: runs / files in the slice & \vclaim{e5_verify_slowest_runs} / \vclaim{e5_verify_slowest_files} \\
+Slowest case: time beyond command start-up & \vclaim{e5_verify_slowest_s}~s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For inputs of \vclaim{e5_payload_large_mib}~MiB, the cost was \vclaim{e5_cost_per_input_1mib_ms}~ms per input. For inputs of \vclaim{e5_payload_small_kib}~KiB, the estimate was \vclaim{e5_cost_per_input_small_ms}~ms, but its interval includes zero; in these runs, the per-input cost of small files could not be distinguished from zero, and the fixed cost per session dominated.
+
+The original target of at most \vclaim{e5_target_overhead_pct}\,\% added wall time was \textbf{not met}: the median overhead was \vclaim{e5_overhead_pct_min}--\vclaim{e5_overhead_pct_max}\,\%, because the sessions were short (\vclaim{e5_clewoff_session_s_min}--\vclaim{e5_clewoff_session_s_max}~s without Clew). Because a percentage divides the same fixed cost by the length of each session, for short sessions it reflects session length rather than the cost of recording. After observing this, we made the fixed cost per session the primary measure and report the percentage as a secondary measure.
+
+\noindent\textbf{Verification.} In the verification runs (Clew version \vclaim{e5_clew_version_verify}), verifying one claim of a probe or agent-written project took \vclaim{e5_verify_per_claim_min}--\vclaim{e5_verify_per_claim_max}~s. In these runs, verification time scaled mainly with the size of the slice rather than with that of the project, but it also depended on the number of runs in the slice: among synthetic slices of similar size (\vclaim{e5_verify_matched_nodes_min}--\vclaim{e5_verify_matched_nodes_max} nodes), the time beyond the start-up of the command-line tool rose \vclaim{e5_verify_matched_ratio}-fold as the number of runs in the slice increased from \vclaim{e5_verify_matched_fastest_runs} to \vclaim{e5_verify_slowest_runs}. The slowest case, a synthetic stress project with \vclaim{e5_verify_slowest_files} files in the slice, took \vclaim{e5_verify_slowest_s}~s beyond the start-up time.
+
+\subsection{No-harm check}
+\label{sec:noharm}
+
+We report the number of capsule questions that the agents answered correctly in each arm, without further interpretation. In the plain arm, the agents answered \vclaim{noharm_acc_a0} questions correctly, and in the SciTeX arm \vclaim{noharm_acc_a3}, over \vclaim{noharm_n_projects} projects and \vclaim{noharm_n_repeats} repeats per arm (development runs). The arms differed in the number of correct answers on only \vclaim{noharm_n_projects_differing} project. The manipulation check passed in \vclaim{manip_check_a3} runs of the SciTeX arm and in \vclaim{manip_check_a0} runs of the plain arm, confirming that the arms differed in the tools that the agent actually used.
+
+%%%% EOF

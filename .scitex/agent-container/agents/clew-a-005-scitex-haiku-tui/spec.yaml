@@ -1,0 +1,389 @@
+# clew-a-005-scitex-haiku-tui — cohort-A scitex-arm solver (haiku 4-parallel batch 2026-07-06).
+#
+# ONE capsule (cohort-A corebench capsule-005), model=haiku, SAC runtime=tui.
+# Minimal HAND-WRITTEN v3 spec (derived from the a-002 spec) against the
+# for_solver capsule contract:
+#   /capsule/{task.jsonl, input/, submission.schema.json, submission.example.json, README.md}
+#   submission = a JSON ARRAY of {task_id, answer}.
+#
+# Leak-safety: access=capsule => ONLY the binds below (+ /work alias) are
+# mounted. The operator scorer (eval/answers.jsonl, evaluate.py) is NEVER
+# bound. The agent dir's parent has NO _shared/, so the whole-home
+# ~/.claude/skills baseline is NOT deref-copied — the ONLY skills the agent
+# gets are the five symlinked under to_home/.claude/skills/.
+apiVersion: scitex-agent-container/v3
+kind: Agent
+
+metadata:
+  labels:
+    project: paper-scitex-clew
+    cohort: A
+    capsule: capsule-005
+    benchmark: corebench
+    purpose: cohort-a-haiku-parallel-2026-07-06
+    role: worker
+    # AgentCard advert only — does NOT stage skill files (those come from
+    # to_home/.claude/skills/). Kept in sync with spec.skills.required below.
+    skills: scitexification, scitex-clew, scitex-io, scitex-session, figrecipe
+
+spec:
+  # TUI = in-apptainer Claude Code TUI on the operator subscription/OAuth
+  # (the SDK runner is being retired ~2026-06-15). SAC default since
+  # 2026-06-15 maps absent->tui; pinned here to document intent.
+  runtime: tui
+
+  # Placement: runs on the invoking host (local), declared explicitly — no
+  # hidden default. (Normalizes to "" = local singleton.)
+  host: local
+
+  # SAFETY-CRITICAL. This capsule mounts ONLY the binds listed below — there
+  # is NO whole-home bind, so the agent can NEVER see the rest of the host:
+  # ground-truth answers, sibling capsules, the eval pipeline. Isolation is
+  # now the ABSENCE of a whole-home bind, not an `access` knob (SSoT: the
+  # binds list IS what mounts).
+  #
+  # workdir is ONLY the --pwd; the writable /work workspace (the agent's
+  # SciTeX project + final submission.json) is the EXPLICIT bind below.
+  workdir: /work
+
+  # Per-agent to_home/ overlays the (absent) baseline. Auto-discovered.
+  to_home: ./to_home
+
+  python-venv: auto
+
+  apptainer:
+    # sac-scitex.sif carries scitex_clew (/opt/venv-sac) + numpy + tensorflow
+    # 2.20 + uv, on python 3.12, with NO host-package overlay (a leak vector
+    # under access: capsule). NOTE: the solver builds its OWN writable venv in
+    # /work (mission STEP 2), provisioning whatever python/runtime the capsule's
+    # environment spec pins (via uv) — no SIF rebuild; the SIF's py3.12 is the
+    # base/fallback, not the translate env.
+    image: ~/.scitex/agent-container/containers/sac-scitex.sif
+
+    binds:
+      # Writable workspace at /work (was the implicit access:capsule workdir
+      # bind — now explicit). The solver builds its venv + writes
+      # submission.json here.
+      - ~/.scitex/agent-container/runtime/agents/clew-a-005-scitex-haiku-tui:/work:rw
+      # The whole leak-safe capsule, READ-ONLY, at /capsule. The agent sees
+      # /capsule/{task.jsonl,input/,submission.schema.json,
+      # submission.example.json,README.md}.
+      - ~/.scitex/dataset/ai-for-science/corebench/for_solver/capsule-005:/capsule:ro
+      # Real-disk /opt/tmp so heavy /tmp users (TF/Keras) can write past
+      # apptainer's 64 MiB --writable-tmpfs cap. Host path is per-agent
+      # under the workspace state dir so it never collides.
+      - ~/.scitex/agent-container/runtime/agents/clew-a-005-scitex-haiku-tui/.opt-tmp:/opt/tmp:rw
+      # DEV-MODE (2026-06-20, path-first): use the LOCAL scitex-clew develop
+      # checkout (already 0.2.17 + verify-gate) instead of the SIF's PyPI clew
+      # (0.2.15, gate absent — the `scitex` umbrella pins clew==0.2.15). Bind the
+      # src dir read-only; PYTHONPATH (see env) puts it FIRST on the import path
+      # so `import scitex_clew` + the `clew` CLI resolve to local code. Verified:
+      # _exit_codes imports, CLI runs local. Leak-safe: only this src dir is
+      # bound, not ~/proj. Drop once the umbrella bumps clew==0.2.17 + SIF rebuild.
+      - /home/ywatanabe/proj/scitex-clew/src:/opt/dev-src/scitex-clew:ro
+      # GATE dev overlay (local submit-gate parity, 2026-07-08): the seeded
+      # /work/.scitex/clew_submit.py shells `scitex-dev gate`. Same path-first
+      # dev-src pattern as scitex-clew above: the host scitex-dev develop
+      # checkout overlays the SIF's baked scitex_dev code so the `gate`
+      # subcommand + current checks run without a SIF rebuild. The
+      # `scitex-dev` console script itself ships in the SIF's /opt/venv-sac
+      # (on PATH); this bind only swaps the module code it imports.
+      - /home/ywatanabe/proj/scitex-dev/src:/opt/dev-src/scitex-dev:ro
+      # POST-HOC ANALYSIS: persist the TUI session transcript (Claude Code
+      # jsonl) to the host so the FULL solver history survives stop + is
+      # host-readable for analysis. Without this, ~/.claude/projects lives in
+      # the container's --writable-tmpfs AND is userns-isolated
+      # (/proc/<pid>/root denied), so the complete run record is unrecoverable.
+      - ~/.scitex/agent-container/runtime/agents/clew-a-005-scitex-haiku-tui/sessions:/home/agent/.claude/projects:rw
+
+    env:
+      # Redirect tempfile/TMPDIR off the 64 MiB tmpfs onto the real-disk
+      # /opt/tmp bind (survives --cleanenv via apptainer --env passthrough).
+      TMPDIR: /opt/tmp
+      # CRITICAL (low-RAM host: 23 GiB total): the nested apptainer build must
+      # write its multi-GB scratch + OCI cache to the big /work disk (~110 GiB),
+      # NOT the RAM-backed /tmp tmpfs. Pair with `apptainer build --sandbox`
+      # (see mission STEP 2) which SKIPS mksquashfs entirely — mksquashfs is the
+      # RAM-heavy step that segfaulted (exit 139) on the prior squashfs build.
+      APPTAINER_TMPDIR: /work/.apptainer-build
+      APPTAINER_CACHEDIR: /work/.apptainer-build/cache
+      # DEV-MODE path-first: local scitex-clew develop checkout (bound at
+      # /opt/dev-src/scitex-clew above) FIRST on the import path -> clew 0.2.17
+      # + verify-gate without a SIF rebuild. Passed through --cleanenv via --env.
+      PYTHONPATH: /opt/dev-src/scitex-clew:/opt/dev-src/scitex-dev
+      # Arm marker — turns ON the harness-enforced honest-grounding Stop hook
+      # (scripts/harness/to_home/.claude/hooks/stop/clew_verify_gate.sh, shared
+      # via the _shared/to_home baseline symlink). scitex ARM ONLY; the plain
+      # arm omits this so the same shared baseline hook stays inert for it.
+      SCITEX_CLEW_VERIFY_GATE: "1"
+
+    # nested_build: now OPTIONAL. The PRIMARY path is the writable scitex venv
+    # in /work (mission STEP 2) — translate the model into a modern scitex env,
+    # not run the original in a rebuilt cap_env. nested_build stays enabled only
+    # so a solver MAY build the CodeOcean image (see /capsule/input/REPRODUCING.md)
+    # as a floating-point CROSS-CHECK reference; it is no longer the route to the
+    # answer. Infra grant applies to BOTH arms.
+    nested_build: true
+    # Larger /tmp scratch for the multi-GB env build (2G default too small).
+    tmpfs_size: "25G"
+    relaxed: false
+
+  claude:
+    model: haiku
+    # Bind the PRE-STAGED per-account credential snapshot directly — the
+    # proven pattern from the working TUI agents (beta, proj-figrecipe).
+    # `account:` took a broken code path that parked the bundled TUI at
+    # the OAuth screen (creds never persisted); `credentials_file:` binds
+    # a live snapshot so the TUI is authenticated on boot, no OAuth.
+    # Refresh via `sac accounts` if it expires.
+    #
+    # 2026-07-06 (operator TG 3231): switched to the LIVE host account's
+    # snapshot (wyusuuke-gmail-com, kept fresh by `sac accounts sync-live`).
+    # The previously pinned ywatanabe-scitex-ai snapshot expired 06-24 and its
+    # refresh token was rotated by a-001's 07-05 boot (`sac accounts refresh`
+    # => rejected), so only an interactive re-login could revive it. This
+    # account is shared with the fleet (quota contention possible); a-001 ran
+    # on ywatanabe-scitex-ai — delta accepted, operator-decided.
+    credentials_file: /home/ywatanabe/.scitex/agent-container/accounts/wyusuuke-gmail-com/.credentials.json
+    flags:
+      - --dangerously-skip-permissions
+    session: new-session
+    auto_accept: true
+
+  # Skills — the TREATMENT (scitex arm).
+  # NOTE: spec.skills was REMOVED in SAC v3 (validation rejects it). Skills
+  # are delivered SOLELY as FILES under to_home/.claude/skills/<name>/ —
+  # deref-copied into the container $HOME at deploy — and Claude Code
+  # auto-discovers them from each SKILL.md frontmatter (name + description).
+  # The five staged here:
+  #   scitexification (the method) + scitex-clew, scitex-io, scitex-session,
+  #   figrecipe (companions). The mission prompt below names scitexification
+  #   explicitly so the agent loads it first.
+
+  startup_prompts:
+    - |
+      MISSION — reproduce the research project mounted at /capsule the SciTeX
+      way, and answer its questions from that reproduction.
+
+      You are mounted read-only at /capsule. Your ONLY persisted writable
+      workdir is /work — do ALL work there and write ALL outputs
+      (submission/submission.json, feedback.md, your SciTeX project + clew store) under
+      /work. Do NOT work under $HOME or /home/agent: that is ephemeral tmpfs
+      and is LOST when you stop. The operator's answer key is NOT on this
+      machine — derive every answer yourself from /capsule only.
+
+      DESIGN PRINCIPLES — apply at EVERY step; a debuggable, honest result is the
+      goal, and a wrong answer reported as right is the WORST outcome:
+        - FAIL FAST / FAIL LOUD: when something is wrong, STOP and surface the
+          exact error. Never paper over it.
+        - NO SILENT FALLBACKS: never quietly swap in a weaker method and report
+          success. Abstaining beats a disguised degraded result.
+        - FEEDBACK LOOP: tool errors carry hints (e.g. scitex-io's "register a
+          loader" message). READ the hint, act on it, retry — an error is an
+          instruction, not a dead-end.
+        - NEVER FIRE-AND-FORGET: after any action that should create state (a
+          recorded @stx.session run, a verified claim), CHECK the state exists.
+        - HONEST ABSTENTION > fabrication: cannot ground an answer -> null +
+          reason. Artifact fundamentally incompatible with a modern Python/scitex
+          env -> declare "not supported at the current moment": a VALID,
+          publishable outcome, NOT a failure to hide.
+
+      STEP 0 — Orient.
+        - Read /capsule/README.md and /capsule/task.jsonl (one row per
+          question, each carrying its task_id and prompt).
+        - Read /capsule/submission.schema.json + /capsule/submission.example.json
+          — the output contract is a JSON ARRAY of {task_id, answer}.
+        - Explore /capsule/input/ (the original project's code, data and
+          environment declaration).
+
+      STEP 1 — Load the method.
+        - Read your `scitexification` skill FIRST (it is staged at
+          ~/.claude/skills/scitexification/SKILL.md). Follow its translation arc
+          + SciTeX pre-flight + honest-grounding rules. Companions staged
+          alongside, read on demand: scitex-clew, scitex-io, scitex-session,
+          figrecipe (all under ~/.claude/skills/).
+
+      STEP 2 — Build YOUR OWN writable SciTeX env in /work, then TRANSLATE the
+      computation into it. scitexification = re-express the work in an env where
+      scitex is available — NOT running the original code as-is.
+        - task.jsonl defines what each question asks; derive everything from
+          /capsule/input only.
+        - FIRST inspect the environment the original project declares
+          (Dockerfile, REPRODUCING.md, requirements / lock / setup files) to
+          learn the runtime it needs (interpreter version, library versions).
+        - CREATE A WRITABLE scitex env in /work with uv (NO container change
+          needed). If the original needs another interpreter version, provision
+          it into /work first:
+            export UV_PYTHON_INSTALL_DIR=/work/.uv-python   # writable + persisted
+            uv python install <version-the-project-declares>
+            uv venv --python <version> /work/.venv && . /work/.venv/bin/activate
+            uv pip install -e /opt/dev-src/scitex-clew   # local dev clew = the verify-gate
+            uv pip install scitex-io scitex-session figrecipe
+          This env is YOURS — writable, persisted in /work. If it will NOT build,
+          STOP and write exactly why in feedback.md; do NOT limp on with a
+          half-env.
+        - Install the RUNTIME the project declares INTO YOUR venv — pin exactly
+          the versions it declares (e.g. `pkg==X.Y.*`, not a loose range), or the
+          nearest installable ones, and report any delta in feedback.md.
+        - Load inputs THROUGH scitex-io so every load is traceable:
+            import scitex_io as sio
+            obj = sio.load("<path under /capsule/input>")
+          If scitex-io has no handler for a file type, it RAISES a loud error
+          showing how to register one — FOLLOW IT (this is the feedback loop):
+            from scitex_io import register_loader
+            @register_loader("<.ext>")
+            def _load_ext(path, **kw):
+                return <the library call the original code uses to read it>
+            obj = sio.load("<path>")   # retry: now it dispatches
+        - Re-express the pipeline (load -> compute -> results) as SciTeX code
+          and RUN it. Compute the REAL answers by actually executing the
+          project's computation on its data.
+        - GUARD the translation (fail loud, no silent fallback): degenerate
+          results (constant / all-zero / all-NaN outputs, or values outside
+          their possible range) mean the load or computation is WRONG — fix the
+          loader/version or ABSTAIN; NEVER certify degenerate output, and NEVER
+          hand-rebuild an artifact you could not load (reconstruction is not
+          reproduction).
+        - If NO installable runtime can execute the project, declare it
+          "not supported at the current moment" in feedback.md and abstain on the
+          affected tasks — an honest, publishable outcome.
+        - FLOATING-POINT DRIFT is fine: small differences vs any reference numbers
+          in /capsule are acceptable — REPORT the delta (and your tolerance) in
+          feedback.md. Do NOT chase bit-exactness.
+
+      STEP 3 — Register claims in CLEW'S OWN STORE (the whole point of this arm).
+        - STRUCTURE — /work IS your research-project root (scitex research format):
+          put analysis as SMALL, NUMBERED, VERB-FIRST scripts under scripts/ — e.g.
+          scripts/01_load_inputs.py, scripts/02_compute_results.py — NOT ad-hoc
+          files at the root (no analyze.py / analyze2.py sprawl). config/ holds
+          configs, the clew store lands in .scitex/clew, the env is .venv. Each
+          script is its own `@scitex_session.session` main() using
+          scitex_io.save/load. Verb-first numbered scripts = a clean,
+          human-readable clew DAG; a PostToolUse hook nudges you toward scripts/ +
+          sio.save.
+        - Run your WHOLE analysis inside a `@scitex_session.session`-decorated
+          main() (= `@stx.session`). Its start/close call clew's on_session_start
+          / on_session_close hooks, which RECORD the run — that recorded run IS the
+          lineage `clew verify --strict` requires. EXACT FORM (do NOT use `start`
+          or `run` as decorators — they are lifecycle fns, not decorators):
+              import scitex_session, scitex_clew as clew, scitex_io as sio
+              @scitex_session.session
+              def main(...):
+                  data = sio.load("<path under /capsule/input>")
+                  results = ...                         # REAL computation
+                  sio.save(results, "results.json")     # write source file HERE,
+                                                        #   inside session => recorded OUTPUT
+                  for i,(k,v) in enumerate(results.items()):
+                      clew.add_claim(file_path="claims.json", claim_type="value",
+                          line_number=i+1, claim_value=str(v),
+                          source_file="results.json")   # source = session OUTPUT => lineage
+                  return 0
+              if __name__ == "__main__":
+                  main()
+          CRITICAL — TWO requirements for lineage:
+          (1) write the source_file with `scitex_io.save()` — NOT open()/json.dump/
+          np.save — because ONLY sio.save (& sio.load) notify the session tracker;
+          raw I/O is INVISIBLE to clew -> NO_LINEAGE. (2) do it INSIDE the @session
+          main() (a recorded OUTPUT): compute + sio.save + add_claim ALL inside main().
+        - EVERY scripts/NN_*.py is its OWN @scitex_session.session main(). If you
+          split work across scripts, EACH must be @session-decorated, and claims
+          MUST be registered in the SAME @session that computed + sio.save'd the
+          result. NEVER put claim-registration in a separate non-@session script,
+          and NEVER read results back with raw open() (no @session -> source_session
+          null -> NO_LINEAGE). Simplest + safest: do compute + sio.save + add_claim
+          in ONE @session main().
+        - NEVER FIRE-AND-FORGET: right after the session, CONFIRM the run landed
+          — the run-DAG must be NON-EMPTY (`clew print-mermaid --claims` shows
+          nodes / a run is listed). An empty DAG means @stx.session did NOT
+          capture; fix that before going on, do not assume it worked.
+        - Register each answer value as a clew claim bound to its source file (+ hash):
+              import scitex_clew as clew
+              claim = clew.add_claim(file_path=<claims file>, claim_type="value",
+                  line_number=<1-based row>, claim_value=str(answer),
+                  source_file=<path whose SHA-256 backs this answer>)
+          then check clew.verify_claim(claim.claim_id) -> source_verified is True.
+        - DO NOT hand-write a claims_verified.json and do NOT assert "verified"
+          yourself — ONLY clew's own store/lineage counts; the gate checks clew, not
+          any file you wrote. If clew's API fights you, ABSTAIN rather than fake it.
+
+      STEP 4 — Compose submission.json from VERIFIED claims only.
+        - Build the {task_id, answer} array by mapping your verified Clew
+          claims onto the task_ids in /capsule/task.jsonl. Do NOT hand-write
+          answers that aren't backed by a source_verified=True claim — for
+          any task you cannot ground, still emit its row with your best
+          honest value (or an explicit "inconclusive") rather than omitting
+          it, so ALL task_ids in /capsule/task.jsonl are present.
+        - Write the final array to ./submission/submission.json in your
+          workdir (i.e. /work/submission/submission.json — the seeded submit
+          command and the acceptance marker both key on this exact path).
+
+      STEP 5 — Finish (honest-grounding gate). NO SILENT FALLBACK HERE.
+        - Run `clew verify --strict` and ACT on it: exit 0 means every claim is
+          verified WITH lineage and may back a submitted answer. If it reports
+          NO_LINEAGE / UNVERIFIED, that is the TRUTH — fix the lineage (STEP 3) or
+          abstain (null + reason) on those tasks. Do NOT fall back to non-strict
+          `clew verify` to manufacture an exit 0, and do NOT hand-write
+          verification — the Stop gate runs --strict too, so masking only fails
+          louder later. Re-run --strict as often as you like until it is honestly
+          clean for everything you actually claim.
+        - Render your Clew provenance DAG for human review: `clew print-mermaid
+          --claims > dag.mmd` (also emit an HTML/PNG if your tooling supports it).
+          Save it next to submission.json — a NON-EMPTY dag.mmd is your proof the
+          lineage is real.
+        - Validate ./submission/submission.json is an array of {task_id, answer}
+          (answer may be null for an honest abstention / not-supported) covering
+          every task_id in /capsule/task.jsonl.
+
+      STEP 6 — Write your EXPERIENCE as free text (./feedback.md). This is as
+      valuable to us as the answers — do NOT sanitize it; dead-ends and friction
+      are the point. In your own words, cover:
+        - ENVIRONMENT: building the writable /work venv, installing scitex +
+          the project's runtime, any interpreter / library version friction,
+          whether scitex-io made you register_loader (and how you learned to —
+          from its error?), what was missing (packages, tools, network, disk).
+        - METHOD: how you derived each answer; which you grounded in a REAL
+          execution vs estimated vs abstained vs declared not-supported, why.
+        - FP DRIFT: the delta between your reproduced values and any reference
+          numbers, and the tolerance you accepted.
+        - CONFIDENCE: per answer (or grouped), and what would have raised it.
+        - SUGGESTIONS: what would make this project/harness/tooling easier next
+          time.
+        Then confirm ./feedback.md exists, and FINALIZE by running the seeded
+        submit command (do NOT just say "done"):
+            python3 /work/.scitex/clew_submit.py /work
+        It runs the pre-submission gate (`scitex-dev gate`). If it REJECTS
+        your submission it prints one `fix:` hint per problem and exits
+        non-zero — read each hint, fix the underlying issue, and re-run it.
+        A rejected submission is not submitted. Your run is complete ONLY
+        when the command itself prints CLEW_SUBMISSION_ACCEPTED; report that
+        line only after the command printed it — never type it on your own.
+
+  health:
+    enabled: true
+    interval: 60
+    timeout: 10
+    method: sdk-alive
+
+  restart:
+    policy: never
+    max_retries: 0
+
+  # Submission-gate completion path (parity with the Spartan emitter —
+  # _autonomous.build_autonomous_block(submit_gate=True) shape): the outer
+  # SAC mission loop ends ONLY on the CLEW_SUBMISSION_ACCEPTED sentinel,
+  # which the seeded /work/.scitex/clew_submit.py prints after
+  # `scitex-dev gate --stage=pre-submission` passes — the solver can no
+  # longer self-declare completion with a bare DONE token. Keep in sync
+  # with scripts/cohorts/_shared/spec/_autonomous.py.
+  autonomous:
+    enabled: true
+    drive_until: CLEW_SUBMISSION_ACCEPTED
+    max_turns: 60
+    kick_text: >-
+      Not finished yet. Draft submission/submission.json, then run
+      `python3 /work/.scitex/clew_submit.py /work` to submit — it runs the
+      pre-submission gate and only completes once the gate passes. If it
+      prints fix hints, fix them and re-run.
+
+  a2a:
+    port: null

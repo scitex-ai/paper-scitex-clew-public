@@ -1,0 +1,49 @@
+# Project-pinned TEST environment for tests/ (`make test`).
+#
+# Compiled into requirements-dev.lock by `make test-lock`:
+#
+#   uv pip compile --python-version 3.12 --no-header \
+#       --override scripts/solver_image/agent-overrides.txt \
+#       requirements-dev.in -o requirements-dev.lock
+#
+# The SciTeX stack is the SOLVER IMAGE's: scripts/solver_image/
+# agent-requirements.in + agent-overrides.txt are used as-is, so clew /
+# session / io / dev and the umbrella resolve to exactly the image's pins
+# (single source: agent-requirements.in). agent-lock.txt is deliberately NOT
+# a constraint: the image's agent venv never co-installs SAC (SAC lives in its
+# own venv, scripts/_sac_runner/_layout.py SAC_VENV), and SAC needs
+# protobuf<6 / websockets<16 where the image floats to 7.x / 17.x. Only those
+# leaf third-party pins differ from the image lock.
+-r scripts/solver_image/agent-requirements.in
+
+# Test runner.
+pytest
+
+# Host-side instrument dependencies (not in the solver image).
+#   scitex-dataset: scoring helpers imported by scripts/_batch_eval/_bix_ideal.py
+#     (BixBench str/range + sig-fig scoring), the guarded solver-project
+#     builder (scripts/_runner/_neutral.py) and its operator-file names
+#     (scripts/_read_eval/_packets.py). >=0.12.0: build_solver_project /
+#     assert_solver_project_clean; >=0.14.0: eligibility screening
+#     (load_eligibility_config, read by tests/test_eligibility_configs.py for
+#     config/eligibility/*.yaml); the lock records the exact resolved release.
+scitex-dataset>=0.14.0
+#   cryptography: _seed_signed (signed-seed verification).
+cryptography
+#   crossref-local: scripts/scitex_packages/exp_scholar_citations.py imports
+#     it at module load (tests/scripts/_shared/test_paths.py reads its
+#     OUTPUT_DIR by importing it).
+crossref-local
+#   scitex-agent-container: the SAC release the driver requires
+#     (scripts/_sac_runner/_layout.py SAC_VERSION, from PyPI);
+#     scripts/_runner/_keys.py uses its api_key_liveness classifier. The solver
+#     image's BASE layer stays the SAC v0.39.3 build (solver_image/build.sh
+#     SAC_TAG): SAC 0.40.1 pins the same Hermes commit.
+scitex-agent-container==0.40.1
+#   scitex-writer: the SAME release as the engine vendored under
+#     .scitex/writer (00_shared/.scitex-writer-vendored-version). render_claims
+#     and scripts/register_claims.py import the installed package while the
+#     compile runs the vendored engine; `python -m scripts._enforce
+#     engine-drift` (error) fails when the two disagree. Re-vendor and bump
+#     this pin together. It needs bibtexparser<2 (the lock resolves 1.4.4).
+scitex-writer==2.47.1

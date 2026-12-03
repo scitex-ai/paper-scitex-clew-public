@@ -1,0 +1,5 @@
+# The solver GENERATES these when it runs make solve — never commit them.
+scripts/agent/*_out/
+.scitex/clew/
+claims.json
+answers.json

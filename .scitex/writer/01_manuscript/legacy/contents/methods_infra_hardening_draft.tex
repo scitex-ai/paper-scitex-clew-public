@@ -1,0 +1,183 @@
+%% -*- coding: utf-8 -*-
+%% File: methods_infra_hardening_draft.tex
+%% Draft of §2.6 + §2.7 for the cohort-A structural-rerun realization
+%% on Spartan + SAC. Not yet wired into the main include chain — to be
+%% reviewed + merged into methods.tex once §3.1's plain-vs-scitex numbers
+%% land.
+
+%% =====================================================================
+%% §2.6 — Structural oracle masking, four-layer realization
+%% (expands the existing "Structural oracle masking" paragraph in
+%% methods.tex by enumerating the four defenses concretely as they
+%% actually execute on the Spartan + SAC reference deployment).
+%% =====================================================================
+
+\subsection{Structural Oracle Masking on SAC: A Four-Layer Realization}
+\label{sec:methods_structural_mask}
+
+Honor-system masking---asking the agent not to read a file it can
+technically open---is fragile under bypass-permission execution. We
+therefore enforce the agent/verifier split structurally as four
+mutually reinforcing defenses, evaluated in series so that a failure
+at any one layer is caught by the next.
+
+\textbf{Layer 1 (process identity).} The agent and the verifier run as
+distinct SAC agents with separate \texttt{agent\_name}s, separate
+runtime directories, separate session identifiers, and separate state
+records in SAC's per-agent state database. The agent process cannot
+discover the verifier's existence through the SAC bus---each cohort-A
+capsule emits \texttt{spec.claude.channels: []}, locking the agent out
+of every bus channel including the per-host \texttt{server:sac} inbox
+(\texttt{ClaudeSpec.channels} default-empty in the SAC config schema,
+plus an explicit empty-list emission so any future SAC default change
+cannot silently relax the lockout).
+
+\textbf{Layer 2 (mount discipline).} The agent's apptainer container
+mounts exactly four bind sources: the read-only capsule directory at
+\texttt{/input}, the read-only masked-questions file at
+\texttt{/questions}, the read-only skill bundle at \texttt{/prompts},
+and the writable per-capsule workdir at \texttt{/workdir}. The oracle
+file lives outside the union of these mount sources; SAC's
+\texttt{relaxed: false} mode renders to \texttt{apptainer exec
+--containall --cleanenv --writable-tmpfs}, so \texttt{\$HOME} on the
+host is not implicitly bound and a directory traversal from inside
+the agent cannot reach the oracle path. Two additional mounts are
+required by current Spartan tooling and are documented as
+non-evidence-bearing: a read-only host-side overlay of the
+\texttt{scitex\_agent\_container}, \texttt{scitex}, and
+\texttt{scitex\_clew} Python packages (so the in-SIF runtime tracks
+the develop branch without a SIF rebuild) and a per-agent
+\texttt{/opt/tmp} bind for non-tmpfs temporary storage
+(Section~\ref{sec:methods_infra_hardening}).
+
+\textbf{Layer 3 (environment isolation).} The agent receives exactly
+the four inputs $\{\mathrm{CAPSULE\_ID}, \mathrm{CAPSULE\_PATH},
+\mathrm{QUESTIONS\_PATH}, \mathrm{WORKDIR}\}$ as environment
+variables. \texttt{ORACLE\_PATH} is set by neither the launcher nor
+the SAC runtime; the apptainer \texttt{--cleanenv} flag prunes every
+other environment variable the operator might have exported on the
+calling shell, including any \texttt{SCITEX\_ORACLES\_ROOT}.
+Configuration files (\texttt{spec.yaml},
+\texttt{settings.local.json}) are pre-rendered before the apptainer
+launch and contain no oracle reference. Together with Layer~2, this
+means an agent that decides to look for the oracle has neither a path
+to traverse nor an env var to read.
+
+\textbf{Layer 4 (provenance audit).} The verifier (a plain Python
+process running outside the agent's container) consumes the agent's
+\texttt{submission.json} as an opaque artefact, looks the oracle up by
+\texttt{capsule\_id}, scores each claim against the 95\% prediction
+interval rule, and writes \texttt{score.json}. The verifier's score
+output never re-enters the agent's filesystem view, so the agent
+cannot read back its own grade; subsequent retries (when needed,
+e.g.\ for context-window exceedance) start from a wiped workdir
+without any prior \texttt{score.json} carryover. Score artefacts are
+checked in to the manuscript repository, so any reviewer can
+reconstruct the agent/verifier split by inspecting commit history
+rather than trusting the experimenter's word.
+
+Layer 1 alone defeats prompt injection that tries to talk the agent
+into asking another agent for the oracle; Layer 2 alone defeats a
+generic ``\texttt{find / -name oracle*}'' sweep; Layer 3 alone defeats
+an agent that knows where to look but lacks the path; Layer 4 alone
+defeats a successful exfiltration by ensuring it cannot influence the
+recorded score. The composition is what makes the four-layer claim
+load-bearing.
+
+%% =====================================================================
+%% §2.7 — Infrastructure hardening from the cohort-A rerun (NEW)
+%% =====================================================================
+
+\subsection{Infrastructure Hardening from the Cohort-A Rerun}
+\label{sec:methods_infra_hardening}
+
+The cohort-A SAC-from-SAC realization surfaced three latent failure
+modes whose mitigations are now part of the cohort-A reference
+deployment and whose root-cause analyses are checked in to
+\texttt{GITIGNORED/FAILED\_PATTERNS.md} (entries~\#20--\#22). Each
+mitigation is described here with the diagnostic that produced it,
+the wire-level fix, and the invariant under which it remains valid;
+the manuscript's headline accuracy
+(\(\mathrm{Section}~\ref{sec:results_corebench}\)) is realized
+\emph{under these defaults}, not absent them.
+
+\textbf{Hardening~\#1: writable-tmpfs cap on \texttt{/tmp}.} Under
+\texttt{apptainer --writable-tmpfs}, \texttt{/tmp} inside the
+container is a kernel-default tmpfs of \(\approx\!64\) MiB,
+independent of the host \texttt{/tmp} size. Heavy-ML capsules (e.g.\
+TensorFlow + Keras pipelines under capsule-0238624, the BERT
+fine-tune under capsule-4807644) write datasets, tokenizer caches,
+and pickled checkpoints through \texttt{tempfile.gettempdir()} and
+fill the tmpfs within seconds. The next write blocks silently---SAC's
+\texttt{--one-shot --foreground} runner waits forever on the inner
+workload---and no STARTUP\_FAILED marker is emitted, so a naive
+poll-guard observes an apparently healthy capsule that simply never
+produces a submission. We mitigate at two layers: the agent's
+\texttt{spec.apptainer.env.TMPDIR=/opt/tmp} redirects Python
+\texttt{tempfile} to \texttt{/opt/tmp}, and a per-agent
+\texttt{<workdir>/.opt-tmp:/opt/tmp:rw} bind anchors that path to
+real host disk rather than the same writable-tmpfs overlay. The bind
+is per-agent so cap-A's temporary files never collide with
+cap-B's. (The durable upstream fix---SAC PR~\#337---auto-injects the
+same redirect at the runtime layer for every \texttt{relaxed: false}
+agent; the per-capsule emit-side override is retired once that PR
+merges and the new SAC tag propagates to Spartan.)
+
+\textbf{Hardening~\#2: NFS-backed SAC state database under
+concurrent init.} SAC's state database default resolves to
+\texttt{\$HOME/.scitex/agent-container/runtime/state.db}; on the
+Spartan deployment \texttt{\$HOME/.scitex} symlinks into the
+operator's dotfiles tree, which is NFSv4-mounted. When the cohort-A
+launcher dispatches eight concurrent \texttt{sac agents start} calls
+across two CPU nodes within a three-second window, the first SAC
+process to call \texttt{state\_db.init\_schema} wins the NFS file
+lock and successfully runs \texttt{executescript(SCHEMA\_REGISTRY)};
+the remaining seven race the NFSv4 lock implementation against
+SQLite's concurrent-init protocol and return
+\texttt{sqlite3.OperationalError: disk I/O error}. The mitigation is
+a one-line preamble export,
+\texttt{SCITEX\_AGENT\_CONTAINER\_STATE\_DB=\$\{SCITEX\_HOME\}/agent-container/runtime/state.db},
+where \texttt{SCITEX\_HOME} resolves to the project's GPFS area;
+SQLite over GPFS does not exhibit the same race. The redirect was
+proposed by the SAC owner and verified against the SAC source at
+\texttt{\_state/state\_db.py} (lines~58--60); subsequent SLURM-array
+launches at \texttt{xargs -P 4} per node show zero recurrences of
+the race.
+
+\textbf{Hardening~\#3: context-window exceedance under long agent
+loops.} The cohort-A capsules run an autonomous loop that issues up
+to 60 rounds of \texttt{(user-turn, assistant-reply)} per capsule;
+the SAC manifest's \texttt{spec.autonomous.max\_turns=60} bounds the
+loop but does not bound the accumulated history token count. Two
+capsules in the first cohort-A wave (capsule-3497606,
+capsule-7156696) accumulated histories of \(\sim\!254{,}000\) input
+tokens, which combined with the 8192-token output cap exceeded
+Qwen3.6's 262{,}144-token context window by one token and returned
+\texttt{ContextWindowExceededError}. We mitigate structurally rather
+than symptomatically: a per-agent \texttt{settings.local.json}
+emitted next to the SAC spec sets
+\texttt{autoCompactEnabled=true} and \texttt{autoCompactThreshold=
+205000} (80\% of the model context), instructing the Claude SDK to
+summarize accumulated history before it overflows and leaving
+\(\sim\!57{,}000\) tokens of headroom for the summarizer's own
+prompt + reply and the first post-compact turn. A defensive
+4096-token output cap remains as a backstop. SAC threads the
+settings file via its existing
+\texttt{runtimes/\_sdk\_common.\_container\_settings\_path()} hook
+($\rightarrow$ Claude CLI \texttt{--settings}), so the wire is
+already in place; the cohort-A launcher only has to drop the JSON
+into the agent's \texttt{to\_home/.claude/} tree before SAC start.
+
+\textbf{Why the hardenings are reportable as Methods rather than
+deferred to Supplementary.} A reviewer assessing whether the
+cohort-A scitex headline replicates needs each hardening to know
+\emph{why} the fleet drains to completion rather than wedging at
+\(\sim\!19/47\) or \(\sim\!36/47\); the three failure modes above
+correspond exactly to the three pre-hardening stalls observed during
+the 2026-06-07 rerun. The fixes also predict the failure shapes a
+sibling deployment (e.g.\ \texttt{neurovista-qwen} on the same Qwen
+endpoint) must defend against, and they fix the per-cohort cost: each
+mitigation is a one-line declaration in the launcher or the spec,
+no SAC change.
+
+%%%% EOF

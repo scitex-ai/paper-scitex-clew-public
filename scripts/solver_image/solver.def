@@ -1,0 +1,117 @@
+Bootstrap: localimage
+From: {{ BASE_SIF }}
+
+# Solver image: the ONE image every solver arm runs in (scripts/solver_image).
+#
+# Base: SAC's own base layer (apptainer-base.def at the pinned SAC tag; OS,
+# dev tools, Hermes). Experiments must run the CURRENT SciTeX stack, so this
+# image adds a dedicated venv /opt/venv-agent installed from a pinned lock and
+# makes it the default python for every shell an agent can spawn — including
+# the LOGIN shells Hermes' terminal tool uses (/etc/profile.d below).
+#
+# Build with scripts/solver_image/build.sh, never by hand: it fills BASE_SIF,
+# copies the lock into the build context and writes image.lock.json.
+
+%files
+    agent-lock.txt /opt/agent-lock.txt
+    agent-overrides.txt /opt/agent-overrides.txt
+
+%post
+    set -eu
+    UV=$(command -v uv || true)
+    [ -n "$UV" ] || UV=/root/.local/bin/uv
+    test -x "$UV"
+    PY=$(command -v python3.12 || true)
+    test -n "$PY"
+    case "$PY" in /opt/venv-*) PY=/usr/bin/python3.12 ;; esac
+    test -x "$PY"
+    rm -rf /opt/venv-agent
+    "$UV" venv --python "$PY" --seed /opt/venv-agent
+    # --compile-bytecode: the SIF is read-only at run time, so without .pyc
+    # files baked in, EVERY python process recompiles every module it
+    # imports (measured: ~2.4 s of a 7 s @session start-up, E5 2026-11-18).
+    # uv skips files that do not compile (scitex-core 0.2.8's dead
+    # dt/_normalize_timestamp.py) instead of failing the build.
+    UV_CACHE_DIR=/tmp/agent-uv-cache "$UV" pip install --compile-bytecode \
+        --python /opt/venv-agent/bin/python --no-deps -r /opt/agent-lock.txt
+    rm -rf /tmp/agent-uv-cache
+    # The lock is fully pinned and installed --no-deps; prove it is complete.
+    # The ONLY tolerated complaints are the umbrella's own pins of the
+    # packages agent-overrides.txt deliberately replaces.
+    /opt/venv-agent/bin/python -m pip check > /tmp/pip-check.txt || true
+    cat /tmp/pip-check.txt
+    /opt/venv-agent/bin/python - <<'PY'
+import re, sys
+over = {re.split(r"[=<>!~\[ ]", l.strip(), 1)[0].lower()
+        for l in open("/opt/agent-overrides.txt") if l.strip() and not l.startswith("#")}
+bad = []
+for line in open("/tmp/pip-check.txt"):
+    line = line.strip()
+    if not line or line == "No broken requirements found.":
+        continue
+    m = re.match(r"^scitex \S+ has requirement ([A-Za-z0-9_.-]+)==\S+, but you have \1 \S+\.$", line)
+    if not (m and m.group(1).lower() in over):
+        bad.append(line)
+if bad:
+    sys.exit("pip check: unexpected broken requirements:\n" + "\n".join(bad))
+PY
+    rm -f /tmp/pip-check.txt
+
+    /opt/venv-agent/bin/python - <<'PY'
+import hashlib, importlib.metadata as md, json, sys
+lock = open("/opt/agent-lock.txt", "rb").read()
+pkgs = {d.metadata["Name"].lower(): d.version for d in md.distributions()}
+json.dump(
+    {
+        "python": sys.executable,
+        "python_version": sys.version.split()[0],
+        "lock_sha256": hashlib.sha256(lock).hexdigest(),
+        "packages": dict(sorted(pkgs.items())),
+    },
+    open("/opt/agent-versions.json", "w"),
+    indent=1,
+)
+import scitex_clew, scitex_io, scitex_session  # noqa: F401  (import smoke)
+# The umbrella's submodules are LAZY: a bare `import scitex` proves nothing.
+# Touch the exact attributes a SciTeX script uses so a missing extra fails
+# the BUILD, not an agent run.
+import scitex as stx
+stx.io.load, stx.io.save, stx.session.INJECTED  # noqa: B018
+# stx.io must BE the scitex_io leaf (its clew observers record outputs);
+# a stale umbrella-internal copy silently records nothing.
+assert stx.io.save.__module__.startswith("scitex_io"), stx.io.save.__module__
+PY
+
+    # Hermes' managed tools (node, npm, ripgrep, ffmpeg) are installed at
+    # BUILD time into the image's HERMES_RUNTIME_DIR. Otherwise Hermes' TUI
+    # downloads them from nodejs.org / GitHub on first start, which a sealed
+    # run (SAC spec.sandbox: egress = model endpoint + package index only)
+    # refuses — measured 2026-11-19: "node: install failed ... 403".
+    HERMES_RUNTIME_DIR=/opt/hermes-tools hermes pm install node npm ripgrep ffmpeg
+    HERMES_RUNTIME_DIR=/opt/hermes-tools hermes pm doctor > /tmp/pm-doctor.txt 2>&1 || true
+    cat /tmp/pm-doctor.txt
+    for t in node npm ripgrep ffmpeg; do
+        grep -q "✓ $t " /tmp/pm-doctor.txt || { echo "hermes tool missing: $t" >&2; exit 1; }
+    done
+    rm -f /tmp/pm-doctor.txt
+
+    # Default python for login AND non-login shells. zz- sorts last so no
+    # other profile.d snippet can prepend in front of it.
+    cat > /etc/profile.d/zz-agent-venv.sh <<'SH'
+export VIRTUAL_ENV=/opt/venv-agent
+case ":$PATH:" in
+  /opt/venv-agent/bin:*) ;;
+  *) PATH="/opt/venv-agent/bin:$PATH" ;;
+esac
+export PATH
+SH
+    cat /etc/profile.d/zz-agent-venv.sh >> /etc/bash.bashrc
+    chmod 0644 /etc/profile.d/zz-agent-venv.sh /opt/agent-versions.json
+
+%environment
+    export VIRTUAL_ENV=/opt/venv-agent
+    export PATH="/opt/venv-agent/bin:$PATH"
+
+%labels
+    org.scitex.paper-clew.solver.image solver
+    org.scitex.paper-clew.solver.venv /opt/venv-agent

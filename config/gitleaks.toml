@@ -1,0 +1,19 @@
+# gitleaks configuration for this repository and its public mirror export
+# (scripts/_publish/export_public.py). Default rules, plus an allowlist for the
+# two known non-secret shapes the audit of 2026-12-03 found (170 history hits,
+# all of them these):
+#   - citation keys stored as "source_key" in scholar outputs
+#   - SHA-256 file hashes keyed by a "*_keys.py" path in the evidence bundle
+# Each entry is matched against the whole finding, not just the value, so a
+# real key elsewhere is still reported.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Citation keys and evidence-bundle file hashes"
+regexTarget = "match"
+regexes = [
+  '''source_key["']?\s*[:=]\s*["'][^"'\s]{1,64}["']''',
+  '''_keys\.py["']?\s*:\s*["'][0-9A-Za-z]{8,64}''',
+]

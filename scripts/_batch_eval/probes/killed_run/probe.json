@@ -1,0 +1,15 @@
+{
+ "purpose": "a @session run is SIGKILLed after reading and writing (no close, no exit handler, as an OOM kill or harness timeout); a later run builds the claim on its output. The killed run's record must survive: its inputs and output recorded, its status 'killed', and the claim's lineage complete",
+ "steps": [
+  {"argv": ["scripts/01_partial.py"], "cwd": "/work/project", "expect_rc": [-9, 137]},
+  {"argv": ["scripts/02_report.py"], "cwd": "/work/project"}
+ ],
+ "expect": {
+  "verify_strict_rc_note": "18 STALE_LINEAGE: a claim whose lineage holds a run that did not finish (killed) is not verified (clew >= 0.31). The record itself must be complete (files_include, run_status, E1).",
+  "verify_strict_rc": 18,
+  "sufficient_note": "re-executing the slice re-runs the killed script, which kills itself again: the claim's hash and value are reproduced, but a slice run exits by the signal, so the sufficiency check (all runs ok) is false by construction",
+  "sufficient": false,
+  "slice": {"files_include": ["data/a.csv", "scripts/01_partial_out/partial.csv"]},
+  "run_status": {"scripts/01_partial.py": "killed"}
+ }
+}

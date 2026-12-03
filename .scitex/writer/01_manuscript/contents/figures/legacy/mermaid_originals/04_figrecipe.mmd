@@ -1,0 +1,37 @@
+%%{init: {"theme": "default"}}%%
+flowchart LR
+    subgraph Data["Data Layer"]
+        CSV["data.csv<br/>x, y values"]
+        HASH1["SHA256:<br/>abc123..."]
+    end
+
+    subgraph Style["Style Layer"]
+        YAML["style.yaml<br/>colors, fonts,<br/>dimensions"]
+        HASH2["SHA256:<br/>def456..."]
+    end
+
+    subgraph FigRecipe["FigRecipe Engine"]
+        RENDER["Combine &<br/>Render"]
+    end
+
+    subgraph Output["Reproducible Output"]
+        PNG["figure.png"]
+        CSV2["figure.csv<br/>(auto-export)"]
+        META["figure_meta.json"]
+    end
+
+    CSV --> RENDER
+    YAML --> RENDER
+    RENDER --> PNG
+    RENDER --> CSV2
+    RENDER --> META
+
+    CSV --> HASH1
+    YAML --> HASH2
+    HASH1 --> META
+    HASH2 --> META
+
+    style Data fill:#E6FFE6,stroke:#228B22
+    style Style fill:#E6E6FF,stroke:#4169E1
+    style FigRecipe fill:#FFE6CC,stroke:#FF8C00
+    style Output fill:#F0F0F0,stroke:#696969

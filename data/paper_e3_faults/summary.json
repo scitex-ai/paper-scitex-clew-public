@@ -1,0 +1,87 @@
+{
+    "material": "development (archived run, seen before any freeze)",
+    "n_fault_classes": 9,
+    "n_fault_copies": 257,
+    "n_control_copies": 46,
+    "n_projects_scored": 23,
+    "n_projects_excluded": 2,
+    "seed": 20261118,
+    "seeds": [
+        20261118
+    ],
+    "n_reached": 480,
+    "n_correct": 476,
+    "n_judged": 476,
+    "correct_frac": 1.0,
+    "n_value_unchanged": 4,
+    "n_wrong_supported": 0,
+    "n_not_checkable": 16,
+    "n_other_state": 0,
+    "controls_unchanged": 138,
+    "controls_claims": 138,
+    "unreached_unchanged": 517,
+    "unreached_claims": 517,
+    "copy_level": {
+        "altered_input": {
+            "planted": 45,
+            "detected": 45
+        },
+        "stale_output": {
+            "planted": 26,
+            "detected": 26
+        },
+        "wrong_binding": {
+            "planted": 34,
+            "detected": 25
+        },
+        "value_transcription": {
+            "planted": 42,
+            "detected": 37
+        },
+        "transcription_text": {
+            "planted": 28,
+            "detected": 28
+        },
+        "capture_loss": {
+            "planted": 45,
+            "detected": 36
+        },
+        "external_changed": {
+            "planted": 1,
+            "detected": 1
+        },
+        "external_missing": {
+            "planted": 1,
+            "detected": 1
+        },
+        "code_edited": {
+            "planted": 35,
+            "detected": 35
+        }
+    },
+    "copy_false_alarms": 0,
+    "copy_controls": 46,
+    "target_detection_pct": 95,
+    "target_false_alarm_pct": 2,
+    "provenance": {
+        "run_dir": "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034",
+        "config_key": "CONFIG.DEV_RUNS.DEV_RUNS.E3_FAULTS",
+        "dev_run_doc": "docs/dev-runs/2026-11-19-e3-rerun-clew034.md",
+        "inputs": [
+            "claims_summary.json",
+            "summary.json"
+        ],
+        "instrument": [
+            "scripts._fault_eval._claims.fault_table",
+            "scripts._fault_eval._claims.untouched_table",
+            "scripts._fault_eval._claims._verdict_row",
+            "scripts._fault_eval._score.table (archived output in summary.json)"
+        ],
+        "versions": {
+            "scitex": "2.30.8",
+            "scitex-session": "0.7.0",
+            "scitex-clew": "0.38.1",
+            "scitex-io": "0.7.0"
+        }
+    }
+}

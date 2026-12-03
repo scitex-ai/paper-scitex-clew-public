@@ -1,0 +1,18 @@
+# Timestamp: "2026-11-29"
+# File: ./config/BOOTSTRAP.yaml
+#
+# Parameters of the bootstrap confidence intervals the paper's producers
+# report (scitex_stats.bootstrap_ci, scitex-stats >= 1.2.0). Config constants,
+# so the manuscript cites them as claims instead of typing them, and a change
+# here re-runs every interval with the same settings.
+# Auto-loaded into CONFIG.BOOTSTRAP by @stx.session.
+#
+# Read by: scripts/paper/summarise_e1_e2_slices.py (E2 minimality and size).
+
+BOOTSTRAP:
+  SEED: 20261129          # numpy.random.default_rng seed, fixed per interval
+  N_RESAMPLES: 10000      # bootstrap resamples per interval
+  CONFIDENCE: 0.95        # two-sided confidence level
+  METHOD: percentile      # scitex_stats.bootstrap_ci method
+
+# EOF

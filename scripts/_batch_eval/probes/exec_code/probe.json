@@ -1,0 +1,9 @@
+{
+ "purpose": "project code loaded without import: exec(open(p).read()), runpy.run_path, spec_from_file_location + exec_module",
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"files_include": ["lib/base.py", "lib/offset.py", "lib/scale.py"]}
+ }
+}

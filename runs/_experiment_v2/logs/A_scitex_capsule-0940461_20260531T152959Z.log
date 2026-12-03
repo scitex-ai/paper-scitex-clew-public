@@ -1,0 +1,5 @@
+[wrapper 2026-05-31T15:29:59Z] start cohort=A arm=scitex capsule=capsule-0940461 engine=http://spartan-gpgpu011:4000
+[runner] cohort=A arm=scitex capsules=1 parallel=1 timeout=540s
+[done] capsule-0940461 ok           n_claims=6
+[runner] FINISHED arm=scitex: 1/1 produced claims
+[wrapper 2026-05-31T15:30:36Z] runner exit rc=0 wall=37s

@@ -1,0 +1,25 @@
+{
+  "env_a": "/home/ywatanabe/.cache/tmp/clew_l2_envA_5ecm_y1w",
+  "env_b": "/home/ywatanabe/.cache/tmp/clew_l2_envB_kcf4tpy4",
+  "host_env": "Python 3.11.0rc1",
+  "files": {
+    "processed_data.csv": {
+      "host_hash": "b7435b5b9d8bc68084b4c98403bd8cfc",
+      "venv_hash": "b7435b5b9d8bc68084b4c98403bd8cfc",
+      "match": true
+    },
+    "raw_data.npy": {
+      "host_hash": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+      "venv_hash": "8ad678fcc7ab9cf62e43aefaad9e5cd0",
+      "match": true
+    },
+    "stats.json": {
+      "host_hash": "b5f73cedcf2e4e6c514974825e628d4f",
+      "venv_hash": "b5f73cedcf2e4e6c514974825e628d4f",
+      "match": true
+    }
+  },
+  "n_match": 3,
+  "n_differ": 0,
+  "n_missing": 0
+}

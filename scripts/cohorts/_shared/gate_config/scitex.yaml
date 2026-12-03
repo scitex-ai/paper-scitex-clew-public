@@ -1,0 +1,12 @@
+# Per-arm submission-gate config for the SCITEX arm (submission-gate PR).
+# The launcher seeds this into <workdir>/.scitex/dev/config.yaml so the
+# in-capsule `scitex-dev gate` (config walk starts at the workdir) finds
+# the enforce list. Warn-DEFAULT; only ids listed under `enforce` BLOCK.
+#
+# scitex arm = scitexification/provenance IS expected, so BOTH the clew
+# provenance check AND the dataset format check hard-block.
+project-type: research
+gate:
+  enforce:
+    - clew-source-reachability
+    - dataset-submission-format

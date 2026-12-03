@@ -1,0 +1,6 @@
+[proof 2026-05-31T19:43:29Z] capsule-7156696 scitex with new harness
+engine=http://spartan-gpgpu011:4000 max_output=8192 timeout=14400s
+[runner] cohort=A arm=scitex capsules=1 parallel=1 timeout=540s
+[done] capsule-7156696 error        n_claims=0
+[runner] FINISHED arm=scitex: 0/1 produced claims
+[proof] runner rc=0 wall=177s

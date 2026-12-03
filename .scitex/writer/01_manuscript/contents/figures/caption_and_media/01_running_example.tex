@@ -1,0 +1,9 @@
+%% Figure caption
+%% Media: 01_running_example.jpg (symlink), drawn by scripts/paper/plot_fig1_running_example.py
+%% from the clew slice of e3_reached_correct and data/paper_fig1/slice_counts.csv.
+%% Every number is a registered claim (scripts/_register_claims/_specs_fig1.py).
+\caption{\textbf{One claim, its slice, and the material it replaces (development values).}\\
+\smallskip
+\textbf{A,} The level-1 slice of the claim \texttt{e3\_reached\_correct}, as returned by \texttt{clew slice e3\_reached\_correct}. The claim names its source, the table \texttt{e3\_claim\_states.csv}, and the row and column that hold its value. A recorded run (\texttt{@stx.session}) of \texttt{summarise\_e3\_claims.py} wrote that table. The run's inputs are \vclaim{slice_example_config_l1} configuration files, \vclaim{slice_example_code_l1} imported project modules and \vclaim{slice_example_external_l1} files read from outside the project, which the slice lists but cannot include. The run's other output, \texttt{summary.json}, does not lead to the claim and is dropped at level 1. Arrows indicate the recorded reads and writes.
+\textbf{B,} Files (left) and size in MB (right), on log scales, of the archived run directory of the planted-fault experiment (Archive; \vclaim{slice_example_raw_files} files, \vclaim{slice_example_raw_mb}~MB) and of the claim's slice at level 0 (\vclaim{slice_example_runs_l0} run, \vclaim{slice_example_files_l0} files) and level 1 (\vclaim{slice_example_runs_l1} run, \vclaim{slice_example_files_l1} files, \vclaim{slice_example_mb_l1}~MB). Files in the archived directory were counted from directory entries, without opening them; symbolic links were not counted.}
+\label{fig:running_example}

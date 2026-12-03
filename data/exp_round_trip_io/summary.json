@@ -1,0 +1,203 @@
+{
+    "experiment": "exp_round_trip_io",
+    "description": "save\u2192load\u2192compare fidelity for all both-direction extensions",
+    "n_total_both_formats": 27,
+    "n_tested": 20,
+    "n_pass": 19,
+    "n_fail": 0,
+    "n_error": 1,
+    "n_skipped": 7,
+    "extensions_tested_both": [
+        ".bib",
+        ".csv",
+        ".h5",
+        ".hdf5",
+        ".joblib",
+        ".jpg",
+        ".json",
+        ".mat",
+        ".md",
+        ".npy",
+        ".npz",
+        ".pdf",
+        ".pickle",
+        ".pkl",
+        ".png",
+        ".pt",
+        ".pth",
+        ".py",
+        ".tex",
+        ".tif",
+        ".tiff",
+        ".txt",
+        ".xls",
+        ".xlsx",
+        ".yaml",
+        ".yml",
+        ".zarr"
+    ],
+    "per_format": [
+        {
+            "ext": ".bib",
+            "status": "skipped",
+            "reason": "bib: asymmetric (structured load vs raw-text save)",
+            "file_hash": null
+        },
+        {
+            "ext": ".csv",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "d10bb8452ac33a4019ab13789ee74cbf88942072788fde48f8349fb84d7904e9"
+        },
+        {
+            "ext": ".h5",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "22cb1af083887aefd38d69c6b522e592c36f123b282dc40cdbf7f7df89854050"
+        },
+        {
+            "ext": ".hdf5",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "22cb1af083887aefd38d69c6b522e592c36f123b282dc40cdbf7f7df89854050"
+        },
+        {
+            "ext": ".joblib",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "86a2c3cff5c682e0cfc2cd56a1e6b9ad76b60032a0be9d67de3d169c344037f0"
+        },
+        {
+            "ext": ".jpg",
+            "status": "skipped",
+            "reason": "image/video: lossy or asymmetric",
+            "file_hash": null
+        },
+        {
+            "ext": ".json",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "c6fa0b201bef4ba573e5ca4cd73c9ad1ccc12bfb2245393587cb999f687a6947"
+        },
+        {
+            "ext": ".mat",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "48e468df2e8dcc8ba4264d2a671444cbcdfb1bb64de134f4f2afb20a03685eb4"
+        },
+        {
+            "ext": ".md",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "4e08634bc78e60642999c36b79b381006606739591a144f4685e3b325ccb1b7a"
+        },
+        {
+            "ext": ".npy",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "d4527f6b3061eb636796c8343fa55690843b423063c32c4506be611a678d9fc2"
+        },
+        {
+            "ext": ".npz",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "00f5f0f74f729606526126ef02937bf52f171cc362c6fa0751097518cfa197ce"
+        },
+        {
+            "ext": ".pdf",
+            "status": "skipped",
+            "reason": "image/video: lossy or asymmetric",
+            "file_hash": null
+        },
+        {
+            "ext": ".pickle",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "2334b0dae319e1191af0618f1395bfeeecc49a8e6be0b25939eb7e2ebc4fc72d"
+        },
+        {
+            "ext": ".pkl",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "2334b0dae319e1191af0618f1395bfeeecc49a8e6be0b25939eb7e2ebc4fc72d"
+        },
+        {
+            "ext": ".png",
+            "status": "skipped",
+            "reason": "image/video: lossy or asymmetric",
+            "file_hash": null
+        },
+        {
+            "ext": ".pt",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "6a5ebb65f1ac514873a5d112f531292c0add2f13e32b8de6dc279285b097b327"
+        },
+        {
+            "ext": ".pth",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "6a5ebb65f1ac514873a5d112f531292c0add2f13e32b8de6dc279285b097b327"
+        },
+        {
+            "ext": ".py",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "4e08634bc78e60642999c36b79b381006606739591a144f4685e3b325ccb1b7a"
+        },
+        {
+            "ext": ".tex",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "4e08634bc78e60642999c36b79b381006606739591a144f4685e3b325ccb1b7a"
+        },
+        {
+            "ext": ".tif",
+            "status": "skipped",
+            "reason": "image/video: lossy or asymmetric",
+            "file_hash": null
+        },
+        {
+            "ext": ".tiff",
+            "status": "skipped",
+            "reason": "image/video: lossy or asymmetric",
+            "file_hash": null
+        },
+        {
+            "ext": ".txt",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "4e08634bc78e60642999c36b79b381006606739591a144f4685e3b325ccb1b7a"
+        },
+        {
+            "ext": ".xls",
+            "status": "error",
+            "reason": "FileNotFoundError: File not found: /home/ywatanabe/.cache/tmp/rt_io_9dw72hy4/test.xls",
+            "file_hash": null
+        },
+        {
+            "ext": ".xlsx",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "b9b70a46360ceb366da7585a62e5994908cae89cac6ca9bc6c9c314ed0b13f1a"
+        },
+        {
+            "ext": ".yaml",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "262fba5087429ff5e156457cdfd04497ee07fbb8717fa3ef6516138b6b75be4f"
+        },
+        {
+            "ext": ".yml",
+            "status": "pass",
+            "reason": null,
+            "file_hash": "262fba5087429ff5e156457cdfd04497ee07fbb8717fa3ef6516138b6b75be4f"
+        },
+        {
+            "ext": ".zarr",
+            "status": "skipped",
+            "reason": "zarr test needs array setup, skipped in smoke",
+            "file_hash": null
+        }
+    ]
+}

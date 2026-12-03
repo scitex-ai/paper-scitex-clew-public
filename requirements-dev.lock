@@ -1,0 +1,1222 @@
+a2a-sdk==1.3.1
+    # via scitex-agent-container
+aiofile==3.12.3
+    # via py-key-value-aio
+aiohappyeyeballs==2.7.1
+    # via aiohttp
+aiohttp==3.14.5
+    # via
+    #   litellm
+    #   scitex-browser
+    #   scitex-scholar
+aiologic==0.17.1
+    # via culsans
+aiosignal==1.4.0
+    # via aiohttp
+annotated-types==0.8.0
+    # via pydantic
+anthropic==2.9.0
+    # via scitex-genai
+anyio==4.16.0
+    # via
+    #   anthropic
+    #   claude-agent-sdk
+    #   google-genai
+    #   groq
+    #   httpx
+    #   httpx2
+    #   litellm
+    #   mcp
+    #   openai
+    #   py-key-value-aio
+    #   sse-starlette
+    #   starlette
+    #   watchfiles
+asgiref==3.13.0
+    # via django
+asttokens==3.0.2
+    # via stack-data
+attrs==26.1.0
+    # via
+    #   aiohttp
+    #   cyclopts
+    #   jsonschema
+    #   jsonschema-path
+    #   referencing
+authlib==1.9.8
+    # via fastmcp-slim
+beartype==0.23.1
+    # via py-key-value-aio
+beautifulsoup4==4.15.0
+    # via
+    #   nbconvert
+    #   scitex
+    #   scitex-scholar
+bibtexparser==1.4.4
+    # via
+    #   scitex-scholar
+    #   scitex-writer
+bleach==6.4.0
+    # via nbconvert
+boto3==1.44.4
+    # via litellm
+botocore==1.44.4
+    # via
+    #   boto3
+    #   s3transfer
+cachetools==8.0.0
+    # via py-key-value-aio
+caio==0.12.10
+    # via aiofile
+certifi==2026.10.23
+    # via
+    #   fastmcp-slim
+    #   httpcore
+    #   httpx
+    #   litellm
+    #   requests
+cffi==2.1.1
+    # via
+    #   cryptography
+    #   soundfile
+charset-normalizer==3.5.2
+    # via
+    #   pdfminer-six
+    #   requests
+claude-agent-sdk==0.2.183
+    # via
+    #   newb
+    #   scitex-agent-container
+click==8.5.1
+    # via
+    #   crossref-local
+    #   figrecipe
+    #   huggingface-hub
+    #   litellm
+    #   newb
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-app
+    #   scitex-audio
+    #   scitex-audit
+    #   scitex-cards
+    #   scitex-clew
+    #   scitex-container
+    #   scitex-dataset
+    #   scitex-db
+    #   scitex-dev
+    #   scitex-io
+    #   scitex-live-paper
+    #   scitex-msword
+    #   scitex-notebook
+    #   scitex-notification
+    #   scitex-scholar
+    #   scitex-sdk
+    #   scitex-ssh
+    #   scitex-stats
+    #   scitex-ui
+    #   scitex-writer
+    #   uvicorn
+cloudpickle==3.1.2
+    # via joblib
+colorama==0.4.6
+    # via scitex-core
+comm==0.2.3
+    # via ipykernel
+contourpy==1.4.0
+    # via matplotlib
+crossref-local==0.8.1
+    # via -r requirements-dev.in
+cryptography==50.0.2
+    # via
+    #   -r requirements-dev.in
+    #   authlib
+    #   google-auth
+    #   joserfc
+    #   pdfminer-six
+    #   pyjwt
+    #   secretstorage
+culsans==0.11.0
+    # via a2a-sdk
+cycler==0.12.1
+    # via matplotlib
+cyclopts==5.5.2
+    # via fastmcp-slim
+debugpy==1.8.22
+    # via ipykernel
+defusedxml==0.7.1
+    # via nbconvert
+distro==1.9.0
+    # via
+    #   google-genai
+    #   groq
+django==6.1.3
+    # via
+    #   scitex-cards
+    #   scitex-ui
+    #   scitex-writer
+dnspython==2.9.2
+    # via email-validator
+docstring-parser==0.18.0
+    # via
+    #   anthropic
+    #   cyclopts
+donfig==0.8.1.post1
+    # via zarr
+email-validator==2.4.0
+    # via pydantic
+et-xmlfile==2.0.0
+    # via openpyxl
+exceptiongroup==1.3.1
+    # via fastmcp-slim
+executing==2.3.0
+    # via stack-data
+fastjsonschema==2.22.3
+    # via nbformat
+fastmcp==3.4.11
+    # via
+    #   scitex-cards
+    #   scitex-dev
+    #   scitex-stats
+    #   scitex-writer
+fastmcp-slim==3.4.11
+    # via fastmcp
+fastuuid==0.14.0
+    # via litellm
+feedparser==6.0.14
+    # via scitex-scholar
+feedparser-sgmllib==2.1.0
+    # via feedparser
+figrecipe==0.45.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-plt
+filelock==4.2.11
+    # via
+    #   huggingface-hub
+    #   litellm
+flatbuffers==25.12.19
+    # via onnxruntime
+fonttools==4.68.0
+    # via matplotlib
+formulaic==1.2.2
+    # via statsmodels
+frozenlist==1.8.0
+    # via
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via huggingface-hub
+gitdb==4.0.12
+    # via gitpython
+gitpython==3.2.1
+    # via scitex
+google-api-core==2.33.0
+    # via a2a-sdk
+google-auth==2.62.2
+    # via
+    #   google-api-core
+    #   google-genai
+google-crc32c==1.9.0
+    # via zarr
+google-genai==3.4.0
+    # via scitex-genai
+googleapis-common-protos==1.75.0
+    # via
+    #   a2a-sdk
+    #   google-api-core
+greenlet==3.5.6
+    # via playwright
+griffelib==2.4.1
+    # via fastmcp-slim
+groq==1.7.0
+    # via scitex-genai
+h11==0.16.0
+    # via
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+h2==4.4.1
+    # via httpx
+h5py==3.16.0
+    # via
+    #   pymatreader
+    #   scitex
+hf-xet==1.8.0
+    # via huggingface-hub
+hpack==4.2.0
+    # via h2
+html2text==2025.4.15
+    # via scitex
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.16.2
+    # via httpx2
+httpx==0.28.1
+    # via
+    #   a2a-sdk
+    #   fastmcp-slim
+    #   groq
+    #   huggingface-hub
+    #   litellm
+    #   mcp
+    #   scitex-agent-container
+    #   scitex-dataset
+    #   scitex-scholar
+httpx-sse==0.4.3
+    # via mcp
+httpx2==2.16.2
+    # via
+    #   anthropic
+    #   google-genai
+    #   openai
+huggingface-hub==1.33.0
+    # via
+    #   litellm
+    #   tokenizers
+hyperframe==6.1.0
+    # via h2
+idna==3.20
+    # via
+    #   anyio
+    #   email-validator
+    #   httpx
+    #   httpx2
+    #   requests
+    #   yarl
+importlib-metadata==8.9.0
+    # via litellm
+iniconfig==2.3.1
+    # via pytest
+interface-meta==2.0.1
+    # via formulaic
+ipykernel==7.4.0
+    # via -r scripts/solver_image/agent-requirements.in
+ipython==9.18.1
+    # via ipykernel
+ipython-pygments-lexers==1.1.1
+    # via ipython
+jaraco-classes==3.4.0
+    # via keyring
+jaraco-context==6.1.2
+    # via keyring
+jaraco-functools==4.6.0
+    # via keyring
+jedi==0.20.1
+    # via ipython
+jeepney==0.9.0
+    # via
+    #   keyring
+    #   secretstorage
+jinja2==3.1.6
+    # via
+    #   litellm
+    #   nbconvert
+    #   scitex-live-paper
+jiter==0.19.0
+    # via
+    #   anthropic
+    #   openai
+jmespath==1.1.0
+    # via
+    #   boto3
+    #   botocore
+joblib==1.6.0
+    # via
+    #   scikit-learn
+    #   scitex
+    #   scitex-decorators
+joserfc==1.8.0
+    # via
+    #   authlib
+    #   fastmcp-slim
+json-rpc==1.15.0
+    # via a2a-sdk
+jsonref==1.1.0
+    # via fastmcp-slim
+jsonschema==4.26.0
+    # via
+    #   claude-agent-sdk
+    #   litellm
+    #   mcp
+    #   nbformat
+jsonschema-path==0.5.0
+    # via fastmcp-slim
+jsonschema-specifications==2025.9.1
+    # via jsonschema
+jupyter-client==8.10.0
+    # via
+    #   ipykernel
+    #   nbclient
+jupyter-core==5.9.1
+    # via
+    #   ipykernel
+    #   jupyter-client
+    #   nbclient
+    #   nbconvert
+    #   nbformat
+jupyterlab-pygments==0.3.0
+    # via nbconvert
+keyring==25.7.0
+    # via py-key-value-aio
+kiwisolver==1.5.1
+    # via matplotlib
+linkify-it-py==2.2.0
+    # via markdown-it-py
+litellm==1.109.1
+    # via scitex-genai
+lxml==6.1.3
+    # via
+    #   lxml-html-clean
+    #   python-docx
+    #   scitex
+lxml-html-clean==0.4.6
+    # via scitex
+markdown==3.11.3
+    # via scitex
+markdown-it-py==4.3.0
+    # via
+    #   mdit-py-plugins
+    #   rich
+    #   textual
+markdown2==2.5.5
+    # via scitex-genai
+markupsafe==3.0.4
+    # via
+    #   jinja2
+    #   nbconvert
+matplotlib==3.11.2
+    # via
+    #   figrecipe
+    #   pingouin
+    #   scitex
+    #   scitex-core
+    #   scitex-genai
+    #   scitex-scholar
+    #   scitex-session
+    #   scitex-stats
+    #   scitex-tex
+    #   seaborn
+matplotlib-inline==0.2.2
+    # via
+    #   ipykernel
+    #   ipython
+mcp==1.30.0
+    # via
+    #   claude-agent-sdk
+    #   fastmcp-slim
+    #   scitex-audio
+    #   scitex-scholar
+    #   scitex-stats
+mdit-py-plugins==0.7.0
+    # via textual
+mdurl==0.1.2
+    # via markdown-it-py
+mistune==3.4.0
+    # via nbconvert
+more-itertools==11.2.1
+    # via
+    #   jaraco-classes
+    #   jaraco-functools
+msgspec==0.22.0
+    # via zarr
+multidict==7.2.1
+    # via
+    #   aiohttp
+    #   yarl
+narwhals==2.29.0
+    # via
+    #   formulaic
+    #   plotly
+    #   scikit-learn
+natsort==8.4.0
+    # via
+    #   scitex
+    #   scitex-core
+    #   scitex-io
+    #   scitex-str
+nbclient==0.11.0
+    # via nbconvert
+nbconvert==7.17.2
+    # via -r scripts/solver_image/agent-requirements.in
+nbformat==5.11.1
+    # via
+    #   nbclient
+    #   nbconvert
+nest-asyncio==1.6.0
+    # via scitex-scholar
+nest-asyncio2==1.7.4
+    # via ipykernel
+networkx==3.7
+    # via pymupdf
+newb==0.26.7
+    # via scitex-dev
+numcodecs==0.17.1
+    # via
+    #   scitex
+    #   zarr
+numpy==2.5.5
+    # via
+    #   contourpy
+    #   figrecipe
+    #   formulaic
+    #   h5py
+    #   matplotlib
+    #   numcodecs
+    #   onnxruntime
+    #   opencv-python-headless
+    #   pandas
+    #   patsy
+    #   pingouin
+    #   pymatreader
+    #   pymupdf
+    #   scikit-learn
+    #   scipy
+    #   scitex
+    #   scitex-benchmark
+    #   scitex-core
+    #   scitex-cv
+    #   scitex-db
+    #   scitex-decorators
+    #   scitex-io
+    #   scitex-path
+    #   scitex-pd
+    #   scitex-repro
+    #   scitex-stats
+    #   scitex-str
+    #   scitex-tex
+    #   seaborn
+    #   soundfile
+    #   statsmodels
+    #   xarray
+    #   zarr
+onnxruntime==1.32.0
+    # via pymupdf
+openai==3.52.0
+    # via
+    #   litellm
+    #   scitex-genai
+openapi-pydantic==0.6.0
+    # via fastmcp-slim
+opencv-python-headless==5.0.0.93
+    # via scitex-cv
+openpyxl==3.1.5
+    # via scitex
+opentelemetry-api==1.45.2
+    # via
+    #   anthropic
+    #   fastmcp-slim
+packaging==26.3
+    # via
+    #   a2a-sdk
+    #   fastmcp-slim
+    #   huggingface-hub
+    #   ipykernel
+    #   litellm
+    #   matplotlib
+    #   nbconvert
+    #   onnxruntime
+    #   patsy
+    #   plotly
+    #   pytest
+    #   scitex
+    #   scitex-container
+    #   scitex-dev
+    #   statsmodels
+    #   xarray
+    #   zarr
+pandas==3.1.1
+    # via
+    #   figrecipe
+    #   formulaic
+    #   pandas-flavor
+    #   pingouin
+    #   scitex
+    #   scitex-benchmark
+    #   scitex-db
+    #   scitex-decorators
+    #   scitex-introspect
+    #   scitex-io
+    #   scitex-pd
+    #   scitex-plt
+    #   scitex-scholar
+    #   scitex-stats
+    #   scitex-writer
+    #   seaborn
+    #   statsmodels
+    #   xarray
+pandas-flavor==0.8.1
+    # via pingouin
+pandocfilters==1.5.1
+    # via nbconvert
+parso==0.8.7
+    # via jedi
+pathable==0.6.0
+    # via jsonschema-path
+patsy==1.0.3
+    # via statsmodels
+pdfminer-six==20260107
+    # via pdfplumber
+pdfplumber==0.11.10
+    # via scitex
+pexpect==4.9.0
+    # via ipython
+piexif==1.1.3
+    # via scitex
+pillow==13.0.0
+    # via
+    #   matplotlib
+    #   pdfplumber
+    #   qrcode
+    #   scitex
+    #   scitex-cv
+    #   scitex-dev
+    #   scitex-genai
+    #   scitex-writer
+pingouin==0.7.0
+    # via scitex-stats
+platformdirs==4.14.5
+    # via
+    #   fastmcp-slim
+    #   jupyter-core
+    #   textual
+playwright==1.65.2
+    # via
+    #   scitex-browser
+    #   scitex-scholar
+plotly==7.1.0
+    # via scitex
+pluggy==1.7.0
+    # via pytest
+prompt-toolkit==3.0.53
+    # via ipython
+propcache==0.5.4
+    # via
+    #   aiohttp
+    #   yarl
+proto-plus==1.28.2
+    # via google-api-core
+protobuf==5.29.6
+    # via
+    #   a2a-sdk
+    #   google-api-core
+    #   googleapis-common-protos
+    #   onnxruntime
+    #   proto-plus
+    #   scitex-agent-container
+psutil==7.2.2
+    # via
+    #   ipython
+    #   pymupdf
+    #   scitex-agent-container
+    #   scitex-benchmark
+psycopg==3.3.9
+    # via
+    #   scitex-agent-container
+    #   scitex-cards
+    #   scitex-dev
+psycopg-binary==3.3.9
+    # via psycopg
+ptyprocess==0.7.0
+    # via pexpect
+pure-eval==0.2.4
+    # via stack-data
+py-key-value-aio==0.4.6
+    # via fastmcp-slim
+pyarrow==26.0.1
+    # via scitex
+pyasn1==0.6.5
+    # via pyasn1-modules
+pyasn1-modules==0.4.2
+    # via google-auth
+pycparser==3.12
+    # via cffi
+pydantic==2.14.3
+    # via
+    #   a2a-sdk
+    #   anthropic
+    #   fastmcp-slim
+    #   google-genai
+    #   groq
+    #   litellm
+    #   mcp
+    #   openai
+    #   openapi-pydantic
+    #   pydantic-settings
+    #   scitex-agent-container
+    #   scitex-cards
+    #   scitex-dataset
+    #   scitex-scholar
+pydantic-core==2.50.4
+    # via pydantic
+pydantic-settings==2.16.3
+    # via
+    #   fastmcp-slim
+    #   litellm
+    #   mcp
+pydub==0.25.1
+    # via scitex-audio
+pygments==2.21.0
+    # via
+    #   ipython
+    #   ipython-pygments-lexers
+    #   nbconvert
+    #   pytest
+    #   rich
+    #   rich-rst
+    #   textual
+pyjwt==2.15.1
+    # via mcp
+pymatreader==1.3.2
+    # via scitex
+pymupdf==2.1
+    # via
+    #   pymupdf-layout
+    #   pymupdf4llm
+    #   scitex
+    #   scitex-scholar
+pymupdf-layout==2.1
+    # via
+    #   pymupdf
+    #   pymupdf4llm
+pymupdf4llm==2.1
+    # via
+    #   pymupdf
+    #   pymupdf-layout
+pyparsing==3.3.3
+    # via
+    #   bibtexparser
+    #   matplotlib
+pypdf==7.1.0
+    # via scitex
+pypdfium2==5.15.2
+    # via pdfplumber
+pyperclip==1.11.0
+    # via fastmcp-slim
+pytest==9.2.0
+    # via -r requirements-dev.in
+python-dateutil==2.9.0.post0
+    # via
+    #   botocore
+    #   jupyter-client
+    #   matplotlib
+    #   pandas
+python-docx==1.2.0
+    # via
+    #   scitex
+    #   scitex-msword
+python-dotenv==1.2.4
+    # via
+    #   fastmcp-slim
+    #   litellm
+    #   pydantic-settings
+python-multipart==0.0.34
+    # via
+    #   fastmcp-slim
+    #   mcp
+pyyaml==6.0.3
+    # via
+    #   donfig
+    #   fastmcp-slim
+    #   figrecipe
+    #   huggingface-hub
+    #   jsonschema-path
+    #   litellm
+    #   pymupdf
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-cards
+    #   scitex-config
+    #   scitex-container
+    #   scitex-dev
+    #   scitex-io
+    #   scitex-live-paper
+    #   scitex-scholar
+    #   scitex-session
+    #   scitex-ssh
+    #   scitex-writer
+pyzmq==27.3.0
+    # via
+    #   ipykernel
+    #   jupyter-client
+qrcode==8.2
+    # via scitex
+readchar==4.2.2
+    # via scitex-etc
+referencing==0.37.0
+    # via
+    #   jsonschema
+    #   jsonschema-path
+    #   jsonschema-specifications
+regex==2026.11.15
+    # via tiktoken
+requests==2.34.2
+    # via
+    #   google-api-core
+    #   google-auth
+    #   google-genai
+    #   scitex-scholar
+    #   tiktoken
+rich==15.0.0
+    # via
+    #   crossref-local
+    #   cyclopts
+    #   fastmcp-slim
+    #   figrecipe
+    #   rich-rst
+    #   scitex-agent-container
+    #   scitex-app
+    #   scitex-dev
+    #   scitex-io
+    #   scitex-sdk
+    #   textual
+rich-rst==2.2.0
+    # via cyclopts
+rpds-py==2026.9.1
+    # via
+    #   jsonschema
+    #   referencing
+ruamel-yaml==0.19.1
+    # via
+    #   figrecipe
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-cards
+    #   scitex-io
+s3transfer==0.19.3
+    # via boto3
+scikit-learn==1.9.1
+    # via pingouin
+scipy==1.18.1
+    # via
+    #   figrecipe
+    #   formulaic
+    #   pingouin
+    #   pymatreader
+    #   scikit-learn
+    #   scitex
+    #   scitex-stats
+    #   statsmodels
+scitex==2.30.8
+    # via
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex-core
+scitex-agent-container==0.40.1
+    # via -r requirements-dev.in
+scitex-app==0.26.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-audio==0.3.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-audit==0.2.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-benchmark==0.1.5
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-browser==0.1.15
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-scholar
+scitex-cards==0.56.23
+    # via scitex-agent-container
+scitex-clew==0.38.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex
+    #   scitex-notebook
+scitex-compat==0.1.9
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-config==0.3.11
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   crossref-local
+    #   figrecipe
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-app
+    #   scitex-browser
+    #   scitex-cards
+    #   scitex-container
+    #   scitex-core
+    #   scitex-dataset
+    #   scitex-decorators
+    #   scitex-dev
+    #   scitex-genai
+    #   scitex-sdk
+    #   scitex-stats
+    #   scitex-writer
+scitex-container==0.4.4
+    # via scitex-agent-container
+scitex-context==0.1.5
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-io
+    #   scitex-session
+scitex-core==0.2.8
+    # via scitex-db
+scitex-cv==0.4.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-dataset==0.14.0
+    # via -r requirements-dev.in
+scitex-db==0.2.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-decorators==0.1.12
+    # via -r scripts/solver_image/agent-requirements.in
+scitex-dev==0.68.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   crossref-local
+    #   figrecipe
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-audio
+    #   scitex-cards
+    #   scitex-clew
+    #   scitex-compat
+    #   scitex-container
+    #   scitex-context
+    #   scitex-dataset
+    #   scitex-decorators
+    #   scitex-dict
+    #   scitex-genai
+    #   scitex-gists
+    #   scitex-io
+    #   scitex-live-paper
+    #   scitex-notification
+    #   scitex-os
+    #   scitex-scholar
+    #   scitex-session
+    #   scitex-sh
+    #   scitex-stats
+    #   scitex-str
+    #   scitex-tex
+    #   scitex-types
+    #   scitex-writer
+scitex-dict==0.1.8
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-session
+    #   scitex-str
+scitex-etc==0.2.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-genai==0.2.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-agent-container
+scitex-gists==0.1.8
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-introspect==0.1.8
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-io==0.7.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex
+    #   scitex-genai
+    #   scitex-scholar
+    #   scitex-session
+scitex-live-paper==0.4.0
+    # via -r scripts/solver_image/agent-requirements.in
+scitex-logging==0.2.5
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex
+    #   scitex-agent-container
+    #   scitex-browser
+    #   scitex-cards
+    #   scitex-clew
+    #   scitex-config
+    #   scitex-dataset
+    #   scitex-dev
+    #   scitex-introspect
+    #   scitex-io
+    #   scitex-live-paper
+    #   scitex-notebook
+    #   scitex-os
+    #   scitex-scholar
+    #   scitex-sdk
+    #   scitex-session
+    #   scitex-stats
+    #   scitex-str
+    #   scitex-writer
+scitex-msword==0.3.2
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-notebook==0.1.4
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-notification==0.2.9
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-os==0.1.9
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-parallel==0.1.9
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-path==0.1.7
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-pd==0.1.6
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-plt==0.24.6
+    # via
+    #   scitex-session
+    #   scitex-tex
+scitex-repro==0.1.7
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-session
+scitex-scholar==1.29.2
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-dev
+scitex-sdk==0.3.24
+    # via
+    #   -r scripts/solver_image/agent-requirements.in
+    #   figrecipe
+    #   scitex-cards
+    #   scitex-live-paper
+    #   scitex-writer
+scitex-session==0.7.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex
+    #   scitex-scholar
+scitex-sh==0.2.0
+    # via -r scripts/solver_image/agent-requirements.in
+scitex-ssh==1.2.1
+    # via
+    #   scitex-agent-container
+    #   scitex-dev
+scitex-stats==1.2.0
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-str==0.1.14
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-genai
+    #   scitex-session
+scitex-tex==0.1.8
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+scitex-types==0.1.7
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   scitex
+    #   scitex-pd
+scitex-ui==0.23.1
+    # via
+    #   --override scripts/solver_image/agent-overrides.txt
+    #   -r scripts/solver_image/agent-requirements.in
+    #   scitex
+scitex-writer==2.47.1
+    # via -r requirements-dev.in
+seaborn==0.13.2
+    # via pingouin
+secretstorage==3.5.0
+    # via keyring
+six==1.17.0
+    # via python-dateutil
+smmap==5.0.3
+    # via gitdb
+sniffio==1.3.1
+    # via
+    #   aiologic
+    #   anthropic
+    #   claude-agent-sdk
+    #   google-genai
+    #   groq
+    #   openai
+soundfile==0.14.0
+    # via scitex-audio
+soupsieve==4.1.1
+    # via beautifulsoup4
+sqlparse==0.6.1
+    # via django
+sse-starlette==3.7.0
+    # via
+    #   a2a-sdk
+    #   mcp
+stack-data==0.6.3
+    # via ipython
+starlette==1.10.0
+    # via
+    #   a2a-sdk
+    #   fastmcp-slim
+    #   mcp
+    #   sse-starlette
+statsmodels==0.15.0
+    # via
+    #   pingouin
+    #   scitex-stats
+tabulate==0.10.0
+    # via
+    #   pingouin
+    #   pymupdf
+tenacity==9.1.4
+    # via
+    #   google-genai
+    #   scitex-scholar
+textual==8.2.8
+    # via scitex-dev
+threadpoolctl==3.8.0
+    # via scikit-learn
+tiktoken==0.14.0
+    # via litellm
+tinycss2==1.5.1
+    # via bleach
+tokenizers==0.23.3
+    # via litellm
+tomlkit==0.15.2
+    # via scitex-dev
+tornado==6.6.1
+    # via
+    #   ipykernel
+    #   jupyter-client
+tqdm==4.70.1
+    # via
+    #   huggingface-hub
+    #   scitex
+    #   scitex-core
+    #   scitex-decorators
+    #   scitex-genai
+    #   scitex-io
+    #   scitex-parallel
+    #   scitex-scholar
+traitlets==5.16.1
+    # via
+    #   ipykernel
+    #   ipython
+    #   jupyter-client
+    #   jupyter-core
+    #   matplotlib-inline
+    #   nbclient
+    #   nbconvert
+    #   nbformat
+truststore==0.10.5
+    # via
+    #   httpcore2
+    #   httpx2
+typing-extensions==4.16.0
+    # via
+    #   aiohttp
+    #   aiologic
+    #   aiosignal
+    #   anthropic
+    #   anyio
+    #   beautifulsoup4
+    #   culsans
+    #   exceptiongroup
+    #   fastmcp-slim
+    #   formulaic
+    #   google-genai
+    #   groq
+    #   httpx2
+    #   huggingface-hub
+    #   jupyter-client
+    #   litellm
+    #   mcp
+    #   numcodecs
+    #   openai
+    #   opentelemetry-api
+    #   psycopg
+    #   py-key-value-aio
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
+    #   python-docx
+    #   referencing
+    #   soundfile
+    #   starlette
+    #   textual
+    #   typing-inspection
+    #   zarr
+typing-inspection==0.4.5
+    # via
+    #   mcp
+    #   pydantic
+    #   pydantic-settings
+uncalled-for==0.6.1
+    # via fastmcp-slim
+urllib3==2.8.0
+    # via
+    #   botocore
+    #   requests
+uvicorn==0.54.0
+    # via
+    #   fastmcp-slim
+    #   mcp
+    #   scitex-agent-container
+watchfiles==1.3.0
+    # via fastmcp-slim
+wcwidth==0.9.4
+    # via prompt-toolkit
+webencodings==0.6.1
+    # via
+    #   bleach
+    #   tinycss2
+websockets==15.0.1
+    # via
+    #   fastmcp-slim
+    #   google-genai
+    #   scitex-agent-container
+wrapt==2.5.2
+    # via
+    #   aiologic
+    #   formulaic
+xarray==2026.9.0
+    # via
+    #   pandas-flavor
+    #   scitex
+    #   scitex-decorators
+xlrd==2.0.2
+    # via scitex
+xmltodict==1.0.4
+    # via pymatreader
+yarl==1.25.1
+    # via aiohttp
+zarr==3.4.2
+    # via scitex
+zipp==4.1.2
+    # via importlib-metadata

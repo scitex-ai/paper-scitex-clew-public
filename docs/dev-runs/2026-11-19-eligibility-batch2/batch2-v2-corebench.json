@@ -1,0 +1,4323 @@
+{
+  "benchmark": "corebench",
+  "config": {
+    "benchmark": "corebench",
+    "description": "batch-2 amendment v2 (CORE-Bench); recorded result = capsule-0396930",
+    "on_unknown": "exclude",
+    "order": {
+      "keys": [
+        {
+          "descending": true,
+          "fact": "n_questions"
+        },
+        {
+          "descending": true,
+          "fact": "archive_bytes"
+        },
+        {
+          "descending": false,
+          "fact": "unit_id"
+        }
+      ],
+      "seed": null
+    },
+    "rules": [
+      {
+        "fact": "split",
+        "id": "1_split",
+        "in": [
+          "train"
+        ],
+        "stage": "metadata"
+      },
+      {
+        "fact": "unit_id",
+        "id": "2_not_batch1",
+        "not_in": [
+          "capsule-4098236",
+          "capsule-6460826"
+        ],
+        "stage": "metadata"
+      },
+      {
+        "fact": "declared_language",
+        "id": "3_language",
+        "in": [
+          "Python"
+        ],
+        "stage": "metadata"
+      },
+      {
+        "fact": "n_figure_questions",
+        "id": "4_text_answers",
+        "max": 0,
+        "stage": "metadata"
+      },
+      {
+        "fact": "n_questions",
+        "id": "5_questions",
+        "min": 1,
+        "stage": "metadata"
+      },
+      {
+        "fact": "archive_bytes",
+        "id": "6_size_cap",
+        "max": 1000000000,
+        "stage": "metadata"
+      },
+      {
+        "equals": false,
+        "fact": "gpu_in_environment",
+        "id": "7_cpu_only",
+        "stage": "archive"
+      },
+      {
+        "all": [
+          {
+            "fact": "dl_frameworks",
+            "none_of": [
+              "tensorflow",
+              "torch",
+              "keras",
+              "jax"
+            ]
+          },
+          {
+            "fact": "code_languages",
+            "none_of": [
+              "r"
+            ]
+          }
+        ],
+        "id": "8_light_deps",
+        "stage": "archive"
+      },
+      {
+        "any_of": [
+          "python"
+        ],
+        "fact": "entry_kinds",
+        "id": "9_script_entry",
+        "stage": "archive"
+      },
+      {
+        "fact": "n_entry_steps",
+        "id": "10_multi_step",
+        "min": 2,
+        "stage": "archive"
+      }
+    ],
+    "schema": "scitex-dataset/eligibility-config-v1",
+    "source": {},
+    "target": 4
+  },
+  "config_sha256": "c7d26a485e31578991a1ddfdf3f545b4eb419d7299e71f193495f903a07bbc6a",
+  "counts": {
+    "excluded": 89,
+    "selected": 1
+  },
+  "n_candidates": 17,
+  "n_units": 90,
+  "schema": "scitex-dataset/eligibility-result-v1",
+  "scitex_dataset_version": "0.14.0",
+  "selected": [
+    "capsule-0396930"
+  ],
+  "selected_labels": [
+    "capsule-0396930"
+  ],
+  "shortfall": 3,
+  "source": {
+    "benchmark": "corebench",
+    "manifests": {
+      "core_test.json": "b93d7fda4cba27a074c9717d89c7a0ffa5e0e197322cc27bcd1d3d8a5bedf8d4",
+      "core_train.json": "3df47f1b3fa1cb60045018eb1a0f1ad4ecf6a53f72318c845a879ce0313b0730"
+    }
+  },
+  "target": 4,
+  "units": [
+    {
+      "facts": {
+        "archive_bytes": 744775734,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "tensorflow"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: tensorflow==2.0.0 \\",
+            "import tensorflow"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u main.py $@"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-0201225",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 8,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-0201225"
+      },
+      "failed_rules": [
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-0201225",
+      "position": 1,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "tensorflow",
+              "torch",
+              "keras",
+              "jax"
+            ],
+            "fact": "dl_frameworks",
+            "ok": false,
+            "op": "none_of",
+            "value": [
+              "tensorflow"
+            ]
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "code_languages",
+            "ok": true,
+            "op": "none_of",
+            "value": [
+              "python"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "8_light_deps"
+      },
+      "unit_id": "capsule-0201225",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 276105388,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 36,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "notebook: jupyter nbconvert --to html --ExecutePreprocessor.allow_errors=True --ExecutePreprocessor.timeout=-1 --FilesWriter.build_directory=../results --execute Synthetic Electrocardiogram Attack Method.ipynb"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "capsule-9166182",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-9166182"
+      },
+      "failed_rules": [
+        "9_script_entry",
+        "10_multi_step"
+      ],
+      "label": "capsule-9166182",
+      "position": 2,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": [
+              "notebook"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "9_script_entry"
+      },
+      "unit_id": "capsule-9166182",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 53745815,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 1,
+        "entry_notebook_local_imports": 3,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "notebook: jupyter nbconvert --ExecutePreprocessor.allow_errors=True --ExecutePreprocessor.timeout=-1 --FilesWriter.build_directory=../results --execute run.ipynb --to html"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "capsule-5367566",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-5367566"
+      },
+      "failed_rules": [
+        "9_script_entry",
+        "10_multi_step"
+      ],
+      "label": "capsule-5367566",
+      "position": 3,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": [
+              "notebook"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "9_script_entry"
+      },
+      "unit_id": "capsule-5367566",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 11833285,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "keras",
+          "tensorflow"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: keras==2.3.1 \\",
+            "environment/Dockerfile: tensorflow==2.0.0",
+            "import keras",
+            "import tensorflow"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u evaluation.py $@"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-1854976",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-1854976"
+      },
+      "failed_rules": [
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-1854976",
+      "position": 4,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "tensorflow",
+              "torch",
+              "keras",
+              "jax"
+            ],
+            "fact": "dl_frameworks",
+            "ok": false,
+            "op": "none_of",
+            "value": [
+              "keras",
+              "tensorflow"
+            ]
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "code_languages",
+            "ok": true,
+            "op": "none_of",
+            "value": [
+              "python"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "8_light_deps"
+      },
+      "unit_id": "capsule-1854976",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 11531455,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: torch-geometric==2.1.0.post1 \\",
+            "environment/Dockerfile: torch==1.13.0",
+            "environment/Dockerfile: torch_scatter torch_sparse -f https://data.pyg.org/whl/torch-1.13.0+cu116.html \\",
+            "import torch",
+            "import torch_geometric"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u VisGIN.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.9.2-cuda11.7.0-cudnn8-ubuntu20.04",
+            "environment/Dockerfile: cudatoolkit==11.3.1 \\",
+            "environment/Dockerfile: torch_scatter torch_sparse -f https://data.pyg.org/whl/torch-1.13.0+cu116.html \\",
+            "code: device(\"cuda"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-3272782",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-3272782"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-3272782",
+      "position": 5,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-3272782",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 10173640,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run.sh"
+          ],
+          "entry_steps": [
+            "python: python3 -m spacy evaluate /data/gernermed_pipeline /data/ner_medical.test.spacy -o /results/eval_scores.json",
+            "python: python3 /code/example_simple.py > /results/annotation_example.txt"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-0396930",
+        "magic_languages": [],
+        "n_entry_steps": 2,
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-0396930"
+      },
+      "failed_rules": [],
+      "label": "capsule-0396930",
+      "position": 6,
+      "reason": null,
+      "unit_id": "capsule-0396930",
+      "verdict": "selected"
+    },
+    {
+      "facts": {
+        "archive_bytes": 1864041,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "keras",
+          "tensorflow"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: keras==2.4.3 \\",
+            "environment/Dockerfile: tensorflow-gpu==2.4.1",
+            "import keras"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u ensemble.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.7.10-cuda10.1-cudnn7-ubuntu18.04",
+            "environment/Dockerfile: tensorflow-gpu==2.4.1"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-0238624",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-0238624"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-0238624",
+      "position": 7,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-0238624",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 303245,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "keras",
+          "tensorflow",
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: keras==2.15.0 \\",
+            "environment/Dockerfile: tensorflow==2.15.0.post1 \\",
+            "environment/Dockerfile: torch==2.1.1",
+            "import keras",
+            "import tensorflow"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u ExPSOWithClassicalBenchmark02.py $@"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-5975162",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-5975162"
+      },
+      "failed_rules": [
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-5975162",
+      "position": 8,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "tensorflow",
+              "torch",
+              "keras",
+              "jax"
+            ],
+            "fact": "dl_frameworks",
+            "ok": false,
+            "op": "none_of",
+            "value": [
+              "keras",
+              "tensorflow",
+              "torch"
+            ]
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "code_languages",
+            "ok": true,
+            "op": "none_of",
+            "value": [
+              "python"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "8_light_deps"
+      },
+      "unit_id": "capsule-5975162",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 107572,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "notebook"
+        ],
+        "entry_notebook_code_cells": 1,
+        "entry_notebook_local_imports": 2,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "notebook: jupyter nbconvert --to html --ExecutePreprocessor.allow_errors=True --ExecutePreprocessor.timeout=-1 --FilesWriter.build_directory=../results --execute FGBR_OC.ipynb"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "capsule-0940461",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-0940461"
+      },
+      "failed_rules": [
+        "9_script_entry",
+        "10_multi_step"
+      ],
+      "label": "capsule-0940461",
+      "position": 9,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "python"
+            ],
+            "fact": "entry_kinds",
+            "ok": false,
+            "op": "any_of",
+            "value": [
+              "notebook"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "9_script_entry"
+      },
+      "unit_id": "capsule-0940461",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 235262208,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "keras",
+          "tensorflow"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/tensorflow:2.11-python3.10.12-cuda11.7.1-runtime-ubuntu22.04-tensorrt8.5.3",
+            "environment/Dockerfile: keras-tuner==1.1.3 \\",
+            "environment/Dockerfile: tensorflow-probability==0.19.0",
+            "environment/Dockerfile: tensorflow==2.11.0 \\",
+            "import keras",
+            "import tensorflow"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u main_hyper.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/tensorflow:2.11-python3.10.12-cuda11.7.1-runtime-ubuntu22.04-tensorrt8.5.3",
+            "code: list_physical_devices('GPU"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [
+          "python"
+        ],
+        "label": "capsule-4645832",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-4645832"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-4645832",
+      "position": 10,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-4645832",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 85584320,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: pytorch==1.6.0 \\",
+            "import torch"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u fed_dual_att.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.7.10-cuda10.1-cudnn7-ubuntu18.04",
+            "code: 'cuda'",
+            "code: 'cuda'",
+            "code: 'cuda'",
+            "code: 'cuda'",
+            "code: 'cuda'"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-4884085",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-4884085"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-4884085",
+      "position": 11,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-4884085",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 57092043,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/postInstall: pip install torch-geometric",
+            "environment/postInstall: pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.0+cu102.html",
+            "environment/postInstall: pip install torch-sparse -f https://data.pyg.org/whl/torch-1.12.0+cu102.html",
+            "import torch",
+            "import torch_geometric"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u sybilflyover_model.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.9.2-cuda11.7.0-cudnn8-ubuntu20.04",
+            "environment/postInstall: pip install torch-scatter -f https://data.pyg.org/whl/torch-1.12.0+cu102.html",
+            "environment/postInstall: pip install torch-sparse -f https://data.pyg.org/whl/torch-1.12.0+cu102.html",
+            "code: device('cuda"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-3249574",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-3249574"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-3249574",
+      "position": 12,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-3249574",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 38762956,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "code/Dockerfile: FROM pytorch/pytorch:1.5.1-cuda10.1-cudnn7-runtime",
+            "code/Dockerfile: RUN pip install -i https://pypi.tuna.tsinghua.edu.cn/simple pandas==1.0.5 networkx==2.4 matplotlib==3.3.0 scipy==1.5.1 scikit-learn==0.23.1 torch-geometric==1.6.0",
+            "environment/postInstall: pip install torch-geometric==1.6.0",
+            "environment/postInstall: pip install torch==1.5.0+cu101 torchvision==0.6.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html",
+            "import torch",
+            "import torch_geometric"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u main.py --config=config/uci.json --task=preprocessing --method=CTGCN-C",
+            "python: python -u main.py --config=config/uci.json --task=embedding --method=CTGCN-C",
+            "python: python3 main.py --config=config/uci.json --task=link_pred"
+          ],
+          "gpu": [
+            "code/Dockerfile: FROM pytorch/pytorch:1.5.1-cuda10.1-cudnn7-runtime",
+            "code/Dockerfile: RUN wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_scatter-2.0.5%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_scatter-2.0.5+cu101-cp37-cp37m-linux_x86_64.whl",
+            "code/Dockerfile: RUN wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_cluster-1.5.6%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_cluster-1.5.6+cu101-cp37-cp37m-linux_x86_64.whl",
+            "code/Dockerfile: RUN wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_sparse-0.6.6%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_sparse-0.6.6+cu101-cp37-cp37m-linux_x86_64.whl",
+            "code/Dockerfile: RUN wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_spline_conv-1.2.0%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_spline_conv-1.2.0+cu101-cp37-cp37m-linux_x86_64.whl",
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.7.10-cuda10.1-cudnn7-ubuntu18.04",
+            "environment/postInstall: pip install torch==1.5.0+cu101 torchvision==0.6.0+cu101 -f https://download.pytorch.org/whl/torch_stable.html",
+            "environment/postInstall: wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_scatter-2.0.5%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_scatter-2.0.5+cu101-cp37-cp37m-linux_x86_64.whl",
+            "environment/postInstall: wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_cluster-1.5.6%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_cluster-1.5.6+cu101-cp37-cp37m-linux_x86_64.whl",
+            "environment/postInstall: wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_sparse-0.6.6%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_sparse-0.6.6+cu101-cp37-cp37m-linux_x86_64.whl",
+            "environment/postInstall: wget -P /tmp -c https://pytorch-geometric.com/whl/torch-1.5.0/torch_spline_conv-1.2.0%2Bcu101-cp37-cp37m-linux_x86_64.whl && pip install /tmp/torch_spline_conv-1.2.0+cu101-cp37-cp37m-linux_x86_64.whl",
+            "code: .cuda()",
+            "code: .cuda()",
+            "code: 'cuda'",
+            "code: 'cuda'",
+            "code: device('cuda",
+            "code: .cuda()"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-7038571",
+        "magic_languages": [],
+        "n_entry_steps": 3,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-7038571"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps"
+      ],
+      "label": "capsule-7038571",
+      "position": 13,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-7038571",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 11634431,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "keras",
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: keras==2.3.1 \\",
+            "environment/Dockerfile: pytorch==1.3.1 \\",
+            "environment/Dockerfile: torchvision==0.4.2 \\",
+            "import torch"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u CHL_clamped.py $@"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.7.10-cuda10.1-cudnn7-ubuntu18.04",
+            "code: .cuda()"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-9370340",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-9370340"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-9370340",
+      "position": 14,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-9370340",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 3334686,
+        "code_languages": [
+          "python",
+          "r"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "python",
+          "r"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "r: Rscript -e rmarkdown::render(input = 'dp_survival.Rmd', output_dir = '../results', clean = TRUE)",
+            "python: python -u correlation.py $@"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": [
+            "environment/Dockerfile: r-base==4.2.0 \\",
+            "environment/Dockerfile: r-dplyr==1.0.9 \\",
+            "environment/Dockerfile: r-rjava==1.0_6 \\",
+            "environment/Dockerfile: r-rmarkdown==2.14 \\",
+            "environment/Dockerfile: r-survival==3.3_1 \\",
+            "environment/Dockerfile: r-survminer==0.4.9 \\",
+            "environment/Dockerfile: r-xlsx==0.6.5 \\"
+          ]
+        },
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python",
+          "r"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-3894632",
+        "magic_languages": [],
+        "n_entry_steps": 2,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [
+          "r"
+        ],
+        "unit_id": "capsule-3894632"
+      },
+      "failed_rules": [
+        "8_light_deps"
+      ],
+      "label": "capsule-3894632",
+      "position": 15,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "tensorflow",
+              "torch",
+              "keras",
+              "jax"
+            ],
+            "fact": "dl_frameworks",
+            "ok": true,
+            "op": "none_of",
+            "value": []
+          },
+          {
+            "expected": [
+              "r"
+            ],
+            "fact": "code_languages",
+            "ok": false,
+            "op": "none_of",
+            "value": [
+              "python",
+              "r"
+            ]
+          }
+        ],
+        "outcome": "fail",
+        "rule": "8_light_deps"
+      },
+      "unit_id": "capsule-3894632",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 761393,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [
+          "torch"
+        ],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [
+            "environment/Dockerfile: torch==1.2.0 \\",
+            "import torch"
+          ],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python train_2D3D.py --dataset 2D"
+          ],
+          "gpu": [
+            "environment/Dockerfile: FROM registry.codeocean.com/codeocean/miniconda3:4.7.10-cuda10.1-cudnn7-ubuntu18.04",
+            "code: .cuda()"
+          ],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": true,
+        "gpu_in_environment": true,
+        "gpu_required": true,
+        "kernel_languages": [],
+        "label": "capsule-5286757",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-5286757"
+      },
+      "failed_rules": [
+        "7_cpu_only",
+        "8_light_deps",
+        "10_multi_step"
+      ],
+      "label": "capsule-5286757",
+      "position": 16,
+      "reason": {
+        "checks": [
+          {
+            "expected": false,
+            "fact": "gpu_in_environment",
+            "ok": false,
+            "op": "equals",
+            "value": true
+          }
+        ],
+        "outcome": "fail",
+        "rule": "7_cpu_only"
+      },
+      "unit_id": "capsule-5286757",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 246776,
+        "code_languages": [
+          "python"
+        ],
+        "declared_language": "Python",
+        "dl_frameworks": [],
+        "entry_kinds": [
+          "python"
+        ],
+        "entry_notebook_code_cells": 0,
+        "entry_notebook_local_imports": 0,
+        "evidence": {
+          "dl_frameworks": [],
+          "entry": [
+            "code/run"
+          ],
+          "entry_steps": [
+            "python: python -u algorithms/border_tgraank.py"
+          ],
+          "gpu": [],
+          "magic": [],
+          "toolchain": []
+        },
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "local archive size",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "file_languages": [
+          "python"
+        ],
+        "gpu_in_code": false,
+        "gpu_in_environment": false,
+        "gpu_required": false,
+        "kernel_languages": [],
+        "label": "capsule-2011424",
+        "magic_languages": [],
+        "n_entry_steps": 1,
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "toolchain_languages": [],
+        "unit_id": "capsule-2011424"
+      },
+      "failed_rules": [
+        "10_multi_step"
+      ],
+      "label": "capsule-2011424",
+      "position": 17,
+      "reason": {
+        "checks": [
+          {
+            "expected": 2,
+            "fact": "n_entry_steps",
+            "ok": false,
+            "op": "min",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "10_multi_step"
+      },
+      "unit_id": "capsule-2011424",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "archive_bytes": 1892342752,
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "archive_bytes": "HTTP HEAD Content-Length",
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-0220918",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-0220918"
+      },
+      "failed_rules": [
+        "6_size_cap"
+      ],
+      "label": "capsule-0220918",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 1000000000,
+            "fact": "archive_bytes",
+            "ok": false,
+            "op": "max",
+            "value": 1892342752
+          }
+        ],
+        "outcome": "fail",
+        "rule": "6_size_cap"
+      },
+      "unit_id": "capsule-0220918",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-0325493",
+        "n_figure_questions": 1,
+        "n_questions": 3,
+        "split": "train",
+        "unit_id": "capsule-0325493"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-0325493",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-0325493",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-0504157",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-0504157"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-0504157",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-0504157",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-0851068",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-0851068"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-0851068",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-0851068",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-0921079",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-0921079"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-0921079",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-0921079",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1108125",
+        "n_figure_questions": 1,
+        "n_questions": 4,
+        "split": "train",
+        "unit_id": "capsule-1108125"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-1108125",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-1108125",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1175539",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-1175539"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-1175539",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-1175539",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1324693",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-1324693"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-1324693",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-1324693",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1394704",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-1394704"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-1394704",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-1394704",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1624349",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-1624349"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-1624349",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-1624349",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1683542",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-1683542"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-1683542",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-1683542",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1724988",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-1724988"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-1724988",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-1724988",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1900704",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-1900704"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-1900704",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-1900704",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-1906954",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-1906954"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-1906954",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-1906954",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2061060",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-2061060"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-2061060",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-2061060",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2345790",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-2345790"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-2345790",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-2345790",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2414499",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-2414499"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-2414499",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-2414499",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2708693",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-2708693"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-2708693",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-2708693",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2804717",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-2804717"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-2804717",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-2804717",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2816027",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-2816027"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-2816027",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-2816027",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-2916503",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "train",
+        "unit_id": "capsule-2916503"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-2916503",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-2916503",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3137115",
+        "n_figure_questions": 1,
+        "n_questions": 4,
+        "split": "train",
+        "unit_id": "capsule-3137115"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-3137115",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-3137115",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3262218",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-3262218"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3262218",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3262218",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3269870",
+        "n_figure_questions": 1,
+        "n_questions": 3,
+        "split": "train",
+        "unit_id": "capsule-3269870"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-3269870",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-3269870",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3301293",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-3301293"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3301293",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3301293",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3418007",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-3418007"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3418007",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3418007",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3449234",
+        "n_figure_questions": 1,
+        "n_questions": 3,
+        "split": "test",
+        "unit_id": "capsule-3449234"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3449234",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3449234",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3497606",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-3497606"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-3497606",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 1
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-3497606",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3593259",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-3593259"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3593259",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3593259",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3639589",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-3639589"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3639589",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3639589",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3821950",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-3821950"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3821950",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3821950",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-3849634",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-3849634"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-3849634",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-3849634",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4098236",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-4098236"
+      },
+      "failed_rules": [
+        "2_not_batch1"
+      ],
+      "label": "capsule-4098236",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "capsule-4098236",
+              "capsule-6460826"
+            ],
+            "fact": "unit_id",
+            "ok": false,
+            "op": "not_in",
+            "value": "capsule-4098236"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "2_not_batch1"
+      },
+      "unit_id": "capsule-4098236",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4180912",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-4180912"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4180912",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4180912",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4252248",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-4252248"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4252248",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4252248",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4299879",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-4299879"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4299879",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4299879",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4600160",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-4600160"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-4600160",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-4600160",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4671827",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-4671827"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4671827",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4671827",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4728591",
+        "n_figure_questions": 0,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-4728591"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4728591",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4728591",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4807644",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-4807644"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-4807644",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-4807644",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-4933686",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-4933686"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-4933686",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-4933686",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-5136217",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-5136217"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-5136217",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-5136217",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-5496369",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-5496369"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-5496369",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-5496369",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-5507257",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-5507257"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-5507257",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-5507257",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-5777882",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-5777882"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-5777882",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-5777882",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-6003668",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-6003668"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-6003668",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-6003668",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-6049678",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "test",
+        "unit_id": "capsule-6049678"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-6049678",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-6049678",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-6133093",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-6133093"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-6133093",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-6133093",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-6460826",
+        "n_figure_questions": 0,
+        "n_questions": 6,
+        "split": "train",
+        "unit_id": "capsule-6460826"
+      },
+      "failed_rules": [
+        "2_not_batch1"
+      ],
+      "label": "capsule-6460826",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "capsule-4098236",
+              "capsule-6460826"
+            ],
+            "fact": "unit_id",
+            "ok": false,
+            "op": "not_in",
+            "value": "capsule-6460826"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "2_not_batch1"
+      },
+      "unit_id": "capsule-6460826",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-6746514",
+        "n_figure_questions": 3,
+        "n_questions": 3,
+        "split": "train",
+        "unit_id": "capsule-6746514"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-6746514",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 3
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-6746514",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-7156696",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-7156696"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-7156696",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-7156696",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-7186268",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-7186268"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-7186268",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-7186268",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-7716865",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-7716865"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-7716865",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-7716865",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-7935517",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-7935517"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-7935517",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-7935517",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-7981862",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-7981862"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-7981862",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-7981862",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-8197429",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-8197429"
+      },
+      "failed_rules": [
+        "4_text_answers"
+      ],
+      "label": "capsule-8197429",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": 0,
+            "fact": "n_figure_questions",
+            "ok": false,
+            "op": "max",
+            "value": 2
+          }
+        ],
+        "outcome": "fail",
+        "rule": "4_text_answers"
+      },
+      "unit_id": "capsule-8197429",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-8234136",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-8234136"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-8234136",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-8234136",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-8536428",
+        "n_figure_questions": 0,
+        "n_questions": 8,
+        "split": "test",
+        "unit_id": "capsule-8536428"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-8536428",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-8536428",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-8807709",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-8807709"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-8807709",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-8807709",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-8912293",
+        "n_figure_questions": 3,
+        "n_questions": 3,
+        "split": "train",
+        "unit_id": "capsule-8912293"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-8912293",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-8912293",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9022937",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-9022937"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-9022937",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-9022937",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9052293",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-9052293"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9052293",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9052293",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9054015",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-9054015"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9054015",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9054015",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9070543",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "train",
+        "unit_id": "capsule-9070543"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-9070543",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-9070543",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9137200",
+        "n_figure_questions": 0,
+        "n_questions": 3,
+        "split": "test",
+        "unit_id": "capsule-9137200"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9137200",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9137200",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9168639",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-9168639"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-9168639",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-9168639",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9240688",
+        "n_figure_questions": 1,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-9240688"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9240688",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9240688",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9348218",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "train",
+        "unit_id": "capsule-9348218"
+      },
+      "failed_rules": [
+        "3_language"
+      ],
+      "label": "capsule-9348218",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "Python"
+            ],
+            "fact": "declared_language",
+            "ok": false,
+            "op": "in",
+            "value": "R"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "3_language"
+      },
+      "unit_id": "capsule-9348218",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9641396",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-9641396"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9641396",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9641396",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9660931",
+        "n_figure_questions": 0,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-9660931"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9660931",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9660931",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "Python",
+        "extra": {
+          "field": "Computer Science"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9670283",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-9670283"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9670283",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9670283",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Social Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9832712",
+        "n_figure_questions": 2,
+        "n_questions": 2,
+        "split": "test",
+        "unit_id": "capsule-9832712"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9832712",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9832712",
+      "verdict": "excluded"
+    },
+    {
+      "facts": {
+        "declared_language": "R",
+        "extra": {
+          "field": "Medical Sciences"
+        },
+        "fact_sources": {
+          "n_figure_questions": "upstream fig key marker"
+        },
+        "label": "capsule-9911222",
+        "n_figure_questions": 1,
+        "n_questions": 1,
+        "split": "test",
+        "unit_id": "capsule-9911222"
+      },
+      "failed_rules": [
+        "1_split"
+      ],
+      "label": "capsule-9911222",
+      "position": null,
+      "reason": {
+        "checks": [
+          {
+            "expected": [
+              "train"
+            ],
+            "fact": "split",
+            "ok": false,
+            "op": "in",
+            "value": "test"
+          }
+        ],
+        "outcome": "fail",
+        "rule": "1_split"
+      },
+      "unit_id": "capsule-9911222",
+      "verdict": "excluded"
+    }
+  ]
+}

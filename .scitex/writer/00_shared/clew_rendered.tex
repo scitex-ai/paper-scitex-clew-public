@@ -1,0 +1,574 @@
+\makeatletter
+
+%% --- palette (from clew claims.json; writer has \providecolor fallbacks) ---
+\definecolor{clewVerified}{HTML}{2DA44E}
+\definecolor{clewSuspect}{HTML}{D29922}
+\definecolor{clewUnverified}{HTML}{CF222E}
+\definecolor{clewException}{HTML}{8250DF}
+
+%% --- aggregate ---
+\def\clew@total{93}
+\def\clew@verified{93}
+\def\clew@allverified{1}
+\def\clew@version{0.38.1}
+
+%% --- per-claim data (id sanitized to [a-zA-Z0-9]) ---
+%% e1_precision_mean [verified]
+\@namedef{clew@val@e1precisionmean}{0.99}
+\@namedef{clew@hex@e1precisionmean}{2DA44E}
+\@namedef{clew@status@e1precisionmean}{verified}
+\@namedef{clew@link@e1precisionmean}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e1_recall_mean [verified]
+\@namedef{clew@val@e1recallmean}{0.92}
+\@namedef{clew@hex@e1recallmean}{2DA44E}
+\@namedef{clew@status@e1recallmean}{verified}
+\@namedef{clew@link@e1recallmean}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_minimality_frac [verified]
+\@namedef{clew@val@e2minimalityfrac}{0.95}
+\@namedef{clew@hex@e2minimalityfrac}{2DA44E}
+\@namedef{clew@status@e2minimalityfrac}{verified}
+\@namedef{clew@link@e2minimalityfrac}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_median [verified]
+\@namedef{clew@val@e2sizefilesmedian}{0.167}
+\@namedef{clew@hex@e2sizefilesmedian}{2DA44E}
+\@namedef{clew@status@e2sizefilesmedian}{verified}
+\@namedef{clew@link@e2sizefilesmedian}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_sufficiency [verified]
+\@namedef{clew@val@e2sufficiency}{51/51}
+\@namedef{clew@hex@e2sufficiency}{2DA44E}
+\@namedef{clew@status@e2sufficiency}{verified}
+\@namedef{clew@link@e2sufficiency}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e3_reached_correct [verified]
+\@namedef{clew@val@e3reachedcorrect}{476/476}
+\@namedef{clew@hex@e3reachedcorrect}{2DA44E}
+\@namedef{clew@status@e3reachedcorrect}{verified}
+\@namedef{clew@link@e3reachedcorrect}{data/paper\_e3\_faults/e3\_claim\_states.csv}
+
+%% e5_delta_wall_max [verified]
+\@namedef{clew@val@e5deltawallmax}{0.78}
+\@namedef{clew@hex@e5deltawallmax}{2DA44E}
+\@namedef{clew@status@e5deltawallmax}{verified}
+\@namedef{clew@link@e5deltawallmax}{data/paper\_e5\_cost/summary.json}
+
+%% e5_delta_wall_min [verified]
+\@namedef{clew@val@e5deltawallmin}{0.73}
+\@namedef{clew@hex@e5deltawallmin}{2DA44E}
+\@namedef{clew@status@e5deltawallmin}{verified}
+\@namedef{clew@link@e5deltawallmin}{data/paper\_e5\_cost/summary.json}
+
+%% e5_target_overhead_pct [verified]
+\@namedef{clew@val@e5targetoverheadpct}{10}
+\@namedef{clew@hex@e5targetoverheadpct}{2DA44E}
+\@namedef{clew@status@e5targetoverheadpct}{verified}
+\@namedef{clew@link@e5targetoverheadpct}{data/paper\_e5\_cost/summary.json}
+
+%% e3_seed [verified]
+\@namedef{clew@val@e3seed}{20261118}
+\@namedef{clew@hex@e3seed}{2DA44E}
+\@namedef{clew@status@e3seed}{verified}
+\@namedef{clew@link@e3seed}{data/paper\_e3\_faults/summary.json}
+
+%% e5_n_repeats [verified]
+\@namedef{clew@val@e5nrepeats}{5}
+\@namedef{clew@hex@e5nrepeats}{2DA44E}
+\@namedef{clew@status@e5nrepeats}{verified}
+\@namedef{clew@link@e5nrepeats}{data/paper\_e5\_cost/summary.json}
+
+%% slice_example_code_l1 [verified]
+\@namedef{clew@val@sliceexamplecodel1}{23}
+\@namedef{clew@hex@sliceexamplecodel1}{2DA44E}
+\@namedef{clew@status@sliceexamplecodel1}{verified}
+\@namedef{clew@link@sliceexamplecodel1}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_config_l1 [verified]
+\@namedef{clew@val@sliceexampleconfigl1}{8}
+\@namedef{clew@hex@sliceexampleconfigl1}{2DA44E}
+\@namedef{clew@status@sliceexampleconfigl1}{verified}
+\@namedef{clew@link@sliceexampleconfigl1}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_external_l1 [verified]
+\@namedef{clew@val@sliceexampleexternall1}{2}
+\@namedef{clew@hex@sliceexampleexternall1}{2DA44E}
+\@namedef{clew@status@sliceexampleexternall1}{verified}
+\@namedef{clew@link@sliceexampleexternall1}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_files_l0 [verified]
+\@namedef{clew@val@sliceexamplefilesl0}{35}
+\@namedef{clew@hex@sliceexamplefilesl0}{2DA44E}
+\@namedef{clew@status@sliceexamplefilesl0}{verified}
+\@namedef{clew@link@sliceexamplefilesl0}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_files_l1 [verified]
+\@namedef{clew@val@sliceexamplefilesl1}{34}
+\@namedef{clew@hex@sliceexamplefilesl1}{2DA44E}
+\@namedef{clew@status@sliceexamplefilesl1}{verified}
+\@namedef{clew@link@sliceexamplefilesl1}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_mb_l1 [verified]
+\@namedef{clew@val@sliceexamplembl1}{0.6}
+\@namedef{clew@hex@sliceexamplembl1}{2DA44E}
+\@namedef{clew@status@sliceexamplembl1}{verified}
+\@namedef{clew@link@sliceexamplembl1}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_raw_files [verified]
+\@namedef{clew@val@sliceexamplerawfiles}{5881}
+\@namedef{clew@hex@sliceexamplerawfiles}{2DA44E}
+\@namedef{clew@status@sliceexamplerawfiles}{verified}
+\@namedef{clew@link@sliceexamplerawfiles}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_raw_mb [verified]
+\@namedef{clew@val@sliceexamplerawmb}{2639.4}
+\@namedef{clew@hex@sliceexamplerawmb}{2DA44E}
+\@namedef{clew@status@sliceexamplerawmb}{verified}
+\@namedef{clew@link@sliceexamplerawmb}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_runs_l0 [verified]
+\@namedef{clew@val@sliceexamplerunsl0}{1}
+\@namedef{clew@hex@sliceexamplerunsl0}{2DA44E}
+\@namedef{clew@status@sliceexamplerunsl0}{verified}
+\@namedef{clew@link@sliceexamplerunsl0}{data/paper\_fig1/slice\_counts.csv}
+
+%% slice_example_runs_l1 [verified]
+\@namedef{clew@val@sliceexamplerunsl1}{1}
+\@namedef{clew@hex@sliceexamplerunsl1}{2DA44E}
+\@namedef{clew@status@sliceexamplerunsl1}{verified}
+\@namedef{clew@link@sliceexamplerunsl1}{data/paper\_fig1/slice\_counts.csv}
+
+%% e2_ci_n_resamples [verified]
+\@namedef{clew@val@e2cinresamples}{10000}
+\@namedef{clew@hex@e2cinresamples}{2DA44E}
+\@namedef{clew@status@e2cinresamples}{verified}
+\@namedef{clew@link@e2cinresamples}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e1_precision_sd [verified]
+\@namedef{clew@val@e1precisionsd}{0.03}
+\@namedef{clew@hex@e1precisionsd}{2DA44E}
+\@namedef{clew@status@e1precisionsd}{verified}
+\@namedef{clew@link@e1precisionsd}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e1_recall_sd [verified]
+\@namedef{clew@val@e1recallsd}{0.10}
+\@namedef{clew@hex@e1recallsd}{2DA44E}
+\@namedef{clew@status@e1recallsd}{verified}
+\@namedef{clew@link@e1recallsd}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_median [verified]
+\@namedef{clew@val@e2sizebytesmedian}{0.385}
+\@namedef{clew@hex@e2sizebytesmedian}{2DA44E}
+\@namedef{clew@status@e2sizebytesmedian}{verified}
+\@namedef{clew@link@e2sizebytesmedian}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_target_minimality_pct [verified]
+\@namedef{clew@val@e2targetminimalitypct}{90}
+\@namedef{clew@hex@e2targetminimalitypct}{2DA44E}
+\@namedef{clew@status@e2targetminimalitypct}{verified}
+\@namedef{clew@link@e2targetminimalitypct}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_target_size_bytes_pct [verified]
+\@namedef{clew@val@e2targetsizebytespct}{10}
+\@namedef{clew@hex@e2targetsizebytespct}{2DA44E}
+\@namedef{clew@status@e2targetsizebytespct}{verified}
+\@namedef{clew@link@e2targetsizebytespct}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_target_sufficiency_pct [verified]
+\@namedef{clew@val@e2targetsufficiencypct}{95}
+\@namedef{clew@hex@e2targetsufficiencypct}{2DA44E}
+\@namedef{clew@status@e2targetsufficiencypct}{verified}
+\@namedef{clew@link@e2targetsufficiencypct}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e3_wrong_supported [verified]
+\@namedef{clew@val@e3wrongsupported}{0}
+\@namedef{clew@hex@e3wrongsupported}{2DA44E}
+\@namedef{clew@status@e3wrongsupported}{verified}
+\@namedef{clew@link@e3wrongsupported}{data/paper\_e3\_faults/summary.json}
+
+%% e5_verify_per_claim_max [verified]
+\@namedef{clew@val@e5verifyperclaimmax}{0.52}
+\@namedef{clew@hex@e5verifyperclaimmax}{2DA44E}
+\@namedef{clew@status@e5verifyperclaimmax}{verified}
+\@namedef{clew@link@e5verifyperclaimmax}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_per_claim_min [verified]
+\@namedef{clew@val@e5verifyperclaimmin}{0.40}
+\@namedef{clew@hex@e5verifyperclaimmin}{2DA44E}
+\@namedef{clew@status@e5verifyperclaimmin}{verified}
+\@namedef{clew@link@e5verifyperclaimmin}{data/paper\_e5\_cost/summary.json}
+
+%% e1_n_inspected_misses [verified]
+\@namedef{clew@val@e1ninspectedmisses}{7}
+\@namedef{clew@hex@e1ninspectedmisses}{2DA44E}
+\@namedef{clew@status@e1ninspectedmisses}{verified}
+\@namedef{clew@link@e1ninspectedmisses}{data/paper\_e1\_inspection/summary.json}
+
+%% e1_n_inspected_replays [verified]
+\@namedef{clew@val@e1ninspectedreplays}{2}
+\@namedef{clew@hex@e1ninspectedreplays}{2DA44E}
+\@namedef{clew@status@e1ninspectedreplays}{verified}
+\@namedef{clew@link@e1ninspectedreplays}{data/paper\_e1\_inspection/summary.json}
+
+%% e1_n_projects [verified]
+\@namedef{clew@val@e1nprojects}{4}
+\@namedef{clew@hex@e1nprojects}{2DA44E}
+\@namedef{clew@status@e1nprojects}{verified}
+\@namedef{clew@link@e1nprojects}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e1_n_runs [verified]
+\@namedef{clew@val@e1nruns}{12}
+\@namedef{clew@hex@e1nruns}{2DA44E}
+\@namedef{clew@status@e1nruns}{verified}
+\@namedef{clew@link@e1nruns}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_n_infeasible [verified]
+\@namedef{clew@val@e2ninfeasible}{12}
+\@namedef{clew@hex@e2ninfeasible}{2DA44E}
+\@namedef{clew@status@e2ninfeasible}{verified}
+\@namedef{clew@link@e2ninfeasible}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_ci_level_pct [verified]
+\@namedef{clew@val@e2cilevelpct}{95}
+\@namedef{clew@hex@e2cilevelpct}{2DA44E}
+\@namedef{clew@status@e2cilevelpct}{verified}
+\@namedef{clew@link@e2cilevelpct}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_minimality [verified]
+\@namedef{clew@val@e2minimality}{256/270}
+\@namedef{clew@hex@e2minimality}{2DA44E}
+\@namedef{clew@status@e2minimality}{verified}
+\@namedef{clew@link@e2minimality}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_minimality_frac_ci_lower [verified]
+\@namedef{clew@val@e2minimalityfraccilower}{0.93}
+\@namedef{clew@hex@e2minimalityfraccilower}{2DA44E}
+\@namedef{clew@status@e2minimalityfraccilower}{verified}
+\@namedef{clew@link@e2minimalityfraccilower}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_minimality_frac_ci_upper [verified]
+\@namedef{clew@val@e2minimalityfracciupper}{0.97}
+\@namedef{clew@hex@e2minimalityfracciupper}{2DA44E}
+\@namedef{clew@status@e2minimalityfracciupper}{verified}
+\@namedef{clew@link@e2minimalityfracciupper}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_unnecessary_input [verified]
+\@namedef{clew@val@e2unnecessaryinput}{11}
+\@namedef{clew@hex@e2unnecessaryinput}{2DA44E}
+\@namedef{clew@status@e2unnecessaryinput}{verified}
+\@namedef{clew@link@e2unnecessaryinput}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_unnecessary_code [verified]
+\@namedef{clew@val@e2unnecessarycode}{3}
+\@namedef{clew@hex@e2unnecessarycode}{2DA44E}
+\@namedef{clew@status@e2unnecessarycode}{verified}
+\@namedef{clew@link@e2unnecessarycode}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_median_ci_lower [verified]
+\@namedef{clew@val@e2sizefilesmediancilower}{0.0541}
+\@namedef{clew@hex@e2sizefilesmediancilower}{2DA44E}
+\@namedef{clew@status@e2sizefilesmediancilower}{verified}
+\@namedef{clew@link@e2sizefilesmediancilower}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_median_ci_upper [verified]
+\@namedef{clew@val@e2sizefilesmedianciupper}{0.167}
+\@namedef{clew@hex@e2sizefilesmedianciupper}{2DA44E}
+\@namedef{clew@status@e2sizefilesmedianciupper}{verified}
+\@namedef{clew@link@e2sizefilesmedianciupper}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_all_median [verified]
+\@namedef{clew@val@e2sizefilesallmedian}{0.143}
+\@namedef{clew@hex@e2sizefilesallmedian}{2DA44E}
+\@namedef{clew@status@e2sizefilesallmedian}{verified}
+\@namedef{clew@link@e2sizefilesallmedian}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_all_median_ci_lower [verified]
+\@namedef{clew@val@e2sizefilesallmediancilower}{0.111}
+\@namedef{clew@hex@e2sizefilesallmediancilower}{2DA44E}
+\@namedef{clew@status@e2sizefilesallmediancilower}{verified}
+\@namedef{clew@link@e2sizefilesallmediancilower}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_files_all_median_ci_upper [verified]
+\@namedef{clew@val@e2sizefilesallmedianciupper}{0.217}
+\@namedef{clew@hex@e2sizefilesallmedianciupper}{2DA44E}
+\@namedef{clew@status@e2sizefilesallmedianciupper}{verified}
+\@namedef{clew@link@e2sizefilesallmedianciupper}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_median_ci_lower [verified]
+\@namedef{clew@val@e2sizebytesmediancilower}{0.385}
+\@namedef{clew@hex@e2sizebytesmediancilower}{2DA44E}
+\@namedef{clew@status@e2sizebytesmediancilower}{verified}
+\@namedef{clew@link@e2sizebytesmediancilower}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_median_ci_upper [verified]
+\@namedef{clew@val@e2sizebytesmedianciupper}{0.716}
+\@namedef{clew@hex@e2sizebytesmedianciupper}{2DA44E}
+\@namedef{clew@status@e2sizebytesmedianciupper}{verified}
+\@namedef{clew@link@e2sizebytesmedianciupper}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_noinputs_median [verified]
+\@namedef{clew@val@e2sizebytesnoinputsmedian}{0.00276}
+\@namedef{clew@hex@e2sizebytesnoinputsmedian}{2DA44E}
+\@namedef{clew@status@e2sizebytesnoinputsmedian}{verified}
+\@namedef{clew@link@e2sizebytesnoinputsmedian}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_noinputs_median_ci_lower [verified]
+\@namedef{clew@val@e2sizebytesnoinputsmediancilower}{0.00006}
+\@namedef{clew@hex@e2sizebytesnoinputsmediancilower}{2DA44E}
+\@namedef{clew@status@e2sizebytesnoinputsmediancilower}{verified}
+\@namedef{clew@link@e2sizebytesnoinputsmediancilower}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e2_size_bytes_noinputs_median_ci_upper [verified]
+\@namedef{clew@val@e2sizebytesnoinputsmedianciupper}{0.00347}
+\@namedef{clew@hex@e2sizebytesnoinputsmedianciupper}{2DA44E}
+\@namedef{clew@status@e2sizebytesnoinputsmedianciupper}{verified}
+\@namedef{clew@link@e2sizebytesnoinputsmedianciupper}{data/paper\_e1\_e2\_slices/summary.json}
+
+%% e3_n_classes [verified]
+\@namedef{clew@val@e3nclasses}{9}
+\@namedef{clew@hex@e3nclasses}{2DA44E}
+\@namedef{clew@status@e3nclasses}{verified}
+\@namedef{clew@link@e3nclasses}{data/paper\_e3\_faults/summary.json}
+
+%% e3_n_control_copies [verified]
+\@namedef{clew@val@e3ncontrolcopies}{46}
+\@namedef{clew@hex@e3ncontrolcopies}{2DA44E}
+\@namedef{clew@status@e3ncontrolcopies}{verified}
+\@namedef{clew@link@e3ncontrolcopies}{data/paper\_e3\_faults/summary.json}
+
+%% e3_n_excluded [verified]
+\@namedef{clew@val@e3nexcluded}{2}
+\@namedef{clew@hex@e3nexcluded}{2DA44E}
+\@namedef{clew@status@e3nexcluded}{verified}
+\@namedef{clew@link@e3nexcluded}{data/paper\_e3\_faults/summary.json}
+
+%% e3_n_fault_copies [verified]
+\@namedef{clew@val@e3nfaultcopies}{257}
+\@namedef{clew@hex@e3nfaultcopies}{2DA44E}
+\@namedef{clew@status@e3nfaultcopies}{verified}
+\@namedef{clew@link@e3nfaultcopies}{data/paper\_e3\_faults/summary.json}
+
+%% e3_n_projects [verified]
+\@namedef{clew@val@e3nprojects}{23}
+\@namedef{clew@hex@e3nprojects}{2DA44E}
+\@namedef{clew@status@e3nprojects}{verified}
+\@namedef{clew@link@e3nprojects}{data/paper\_e3\_faults/summary.json}
+
+%% e3_value_unchanged [verified]
+\@namedef{clew@val@e3valueunchanged}{4}
+\@namedef{clew@hex@e3valueunchanged}{2DA44E}
+\@namedef{clew@status@e3valueunchanged}{verified}
+\@namedef{clew@link@e3valueunchanged}{data/paper\_e3\_faults/summary.json}
+
+%% e3_controls_unchanged [verified]
+\@namedef{clew@val@e3controlsunchanged}{138/138}
+\@namedef{clew@hex@e3controlsunchanged}{2DA44E}
+\@namedef{clew@status@e3controlsunchanged}{verified}
+\@namedef{clew@link@e3controlsunchanged}{data/paper\_e3\_faults/summary.json}
+
+%% e3_unreached_unchanged [verified]
+\@namedef{clew@val@e3unreachedunchanged}{517/517}
+\@namedef{clew@hex@e3unreachedunchanged}{2DA44E}
+\@namedef{clew@status@e3unreachedunchanged}{verified}
+\@namedef{clew@link@e3unreachedunchanged}{data/paper\_e3\_faults/summary.json}
+
+%% e3_copy_detect_wrong_binding [verified]
+\@namedef{clew@val@e3copydetectwrongbinding}{25/34}
+\@namedef{clew@hex@e3copydetectwrongbinding}{2DA44E}
+\@namedef{clew@status@e3copydetectwrongbinding}{verified}
+\@namedef{clew@link@e3copydetectwrongbinding}{data/paper\_e3\_faults/summary.json}
+
+%% e3_copy_detect_value_transcription [verified]
+\@namedef{clew@val@e3copydetectvaluetranscription}{37/42}
+\@namedef{clew@hex@e3copydetectvaluetranscription}{2DA44E}
+\@namedef{clew@status@e3copydetectvaluetranscription}{verified}
+\@namedef{clew@link@e3copydetectvaluetranscription}{data/paper\_e3\_faults/summary.json}
+
+%% e3_copy_detect_capture_loss [verified]
+\@namedef{clew@val@e3copydetectcaptureloss}{36/45}
+\@namedef{clew@hex@e3copydetectcaptureloss}{2DA44E}
+\@namedef{clew@status@e3copydetectcaptureloss}{verified}
+\@namedef{clew@link@e3copydetectcaptureloss}{data/paper\_e3\_faults/summary.json}
+
+%% e3_copy_false_alarms [verified]
+\@namedef{clew@val@e3copyfalsealarms}{0/46}
+\@namedef{clew@hex@e3copyfalsealarms}{2DA44E}
+\@namedef{clew@status@e3copyfalsealarms}{verified}
+\@namedef{clew@link@e3copyfalsealarms}{data/paper\_e3\_faults/summary.json}
+
+%% e5_clew_version_overhead [verified]
+\@namedef{clew@val@e5clewversionoverhead}{0.31.0}
+\@namedef{clew@hex@e5clewversionoverhead}{2DA44E}
+\@namedef{clew@status@e5clewversionoverhead}{verified}
+\@namedef{clew@link@e5clewversionoverhead}{data/paper\_e5\_cost/summary.json}
+
+%% e5_ci_level_pct [verified]
+\@namedef{clew@val@e5cilevelpct}{95}
+\@namedef{clew@hex@e5cilevelpct}{2DA44E}
+\@namedef{clew@status@e5cilevelpct}{verified}
+\@namedef{clew@link@e5cilevelpct}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_1mib_ms [verified]
+\@namedef{clew@val@e5costperinput1mibms}{4.3}
+\@namedef{clew@hex@e5costperinput1mibms}{2DA44E}
+\@namedef{clew@status@e5costperinput1mibms}{verified}
+\@namedef{clew@link@e5costperinput1mibms}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_1mib_ms_ci_hi [verified]
+\@namedef{clew@val@e5costperinput1mibmscihi}{6.0}
+\@namedef{clew@hex@e5costperinput1mibmscihi}{2DA44E}
+\@namedef{clew@status@e5costperinput1mibmscihi}{verified}
+\@namedef{clew@link@e5costperinput1mibmscihi}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_1mib_ms_ci_lo [verified]
+\@namedef{clew@val@e5costperinput1mibmscilo}{2.7}
+\@namedef{clew@hex@e5costperinput1mibmscilo}{2DA44E}
+\@namedef{clew@status@e5costperinput1mibmscilo}{verified}
+\@namedef{clew@link@e5costperinput1mibmscilo}{data/paper\_e5\_cost/summary.json}
+
+%% e5_payload_large_mib [verified]
+\@namedef{clew@val@e5payloadlargemib}{1}
+\@namedef{clew@hex@e5payloadlargemib}{2DA44E}
+\@namedef{clew@status@e5payloadlargemib}{verified}
+\@namedef{clew@link@e5payloadlargemib}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_small_ms [verified]
+\@namedef{clew@val@e5costperinputsmallms}{4.2}
+\@namedef{clew@hex@e5costperinputsmallms}{2DA44E}
+\@namedef{clew@status@e5costperinputsmallms}{verified}
+\@namedef{clew@link@e5costperinputsmallms}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_small_ms_ci_hi [verified]
+\@namedef{clew@val@e5costperinputsmallmscihi}{12.1}
+\@namedef{clew@hex@e5costperinputsmallmscihi}{2DA44E}
+\@namedef{clew@status@e5costperinputsmallmscihi}{verified}
+\@namedef{clew@link@e5costperinputsmallmscihi}{data/paper\_e5\_cost/summary.json}
+
+%% e5_cost_per_input_small_ms_ci_lo [verified]
+\@namedef{clew@val@e5costperinputsmallmscilo}{-1.7}
+\@namedef{clew@hex@e5costperinputsmallmscilo}{2DA44E}
+\@namedef{clew@status@e5costperinputsmallmscilo}{verified}
+\@namedef{clew@link@e5costperinputsmallmscilo}{data/paper\_e5\_cost/summary.json}
+
+%% e5_payload_small_kib [verified]
+\@namedef{clew@val@e5payloadsmallkib}{1}
+\@namedef{clew@hex@e5payloadsmallkib}{2DA44E}
+\@namedef{clew@status@e5payloadsmallkib}{verified}
+\@namedef{clew@link@e5payloadsmallkib}{data/paper\_e5\_cost/summary.json}
+
+%% e5_overhead_pct_max [verified]
+\@namedef{clew@val@e5overheadpctmax}{35.2}
+\@namedef{clew@hex@e5overheadpctmax}{2DA44E}
+\@namedef{clew@status@e5overheadpctmax}{verified}
+\@namedef{clew@link@e5overheadpctmax}{data/paper\_e5\_cost/summary.json}
+
+%% e5_overhead_pct_min [verified]
+\@namedef{clew@val@e5overheadpctmin}{16.5}
+\@namedef{clew@hex@e5overheadpctmin}{2DA44E}
+\@namedef{clew@status@e5overheadpctmin}{verified}
+\@namedef{clew@link@e5overheadpctmin}{data/paper\_e5\_cost/summary.json}
+
+%% e5_clewoff_session_s_max [verified]
+\@namedef{clew@val@e5clewoffsessionsmax}{4.66}
+\@namedef{clew@hex@e5clewoffsessionsmax}{2DA44E}
+\@namedef{clew@status@e5clewoffsessionsmax}{verified}
+\@namedef{clew@link@e5clewoffsessionsmax}{data/paper\_e5\_cost/summary.json}
+
+%% e5_clewoff_session_s_min [verified]
+\@namedef{clew@val@e5clewoffsessionsmin}{2.50}
+\@namedef{clew@hex@e5clewoffsessionsmin}{2DA44E}
+\@namedef{clew@status@e5clewoffsessionsmin}{verified}
+\@namedef{clew@link@e5clewoffsessionsmin}{data/paper\_e5\_cost/summary.json}
+
+%% e5_clew_version_verify [verified]
+\@namedef{clew@val@e5clewversionverify}{0.26.0}
+\@namedef{clew@hex@e5clewversionverify}{2DA44E}
+\@namedef{clew@status@e5clewversionverify}{verified}
+\@namedef{clew@link@e5clewversionverify}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_slowest_files [verified]
+\@namedef{clew@val@e5verifyslowestfiles}{1101}
+\@namedef{clew@hex@e5verifyslowestfiles}{2DA44E}
+\@namedef{clew@status@e5verifyslowestfiles}{verified}
+\@namedef{clew@link@e5verifyslowestfiles}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_slowest_runs [verified]
+\@namedef{clew@val@e5verifyslowestruns}{101}
+\@namedef{clew@hex@e5verifyslowestruns}{2DA44E}
+\@namedef{clew@status@e5verifyslowestruns}{verified}
+\@namedef{clew@link@e5verifyslowestruns}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_slowest_s [verified]
+\@namedef{clew@val@e5verifyslowests}{21.9}
+\@namedef{clew@hex@e5verifyslowests}{2DA44E}
+\@namedef{clew@status@e5verifyslowests}{verified}
+\@namedef{clew@link@e5verifyslowests}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_matched_fastest_runs [verified]
+\@namedef{clew@val@e5verifymatchedfastestruns}{1}
+\@namedef{clew@hex@e5verifymatchedfastestruns}{2DA44E}
+\@namedef{clew@status@e5verifymatchedfastestruns}{verified}
+\@namedef{clew@link@e5verifymatchedfastestruns}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_matched_nodes_max [verified]
+\@namedef{clew@val@e5verifymatchednodesmax}{1202}
+\@namedef{clew@hex@e5verifymatchednodesmax}{2DA44E}
+\@namedef{clew@status@e5verifymatchednodesmax}{verified}
+\@namedef{clew@link@e5verifymatchednodesmax}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_matched_nodes_min [verified]
+\@namedef{clew@val@e5verifymatchednodesmin}{1002}
+\@namedef{clew@hex@e5verifymatchednodesmin}{2DA44E}
+\@namedef{clew@status@e5verifymatchednodesmin}{verified}
+\@namedef{clew@link@e5verifymatchednodesmin}{data/paper\_e5\_cost/summary.json}
+
+%% e5_verify_matched_ratio [verified]
+\@namedef{clew@val@e5verifymatchedratio}{38}
+\@namedef{clew@hex@e5verifymatchedratio}{2DA44E}
+\@namedef{clew@status@e5verifymatchedratio}{verified}
+\@namedef{clew@link@e5verifymatchedratio}{data/paper\_e5\_cost/summary.json}
+
+%% manip_check_a0 [verified]
+\@namedef{clew@val@manipchecka0}{0/12}
+\@namedef{clew@hex@manipchecka0}{2DA44E}
+\@namedef{clew@status@manipchecka0}{verified}
+\@namedef{clew@link@manipchecka0}{data/paper\_noharm/summary.json}
+
+%% manip_check_a3 [verified]
+\@namedef{clew@val@manipchecka3}{12/12}
+\@namedef{clew@hex@manipchecka3}{2DA44E}
+\@namedef{clew@status@manipchecka3}{verified}
+\@namedef{clew@link@manipchecka3}{data/paper\_noharm/summary.json}
+
+%% noharm_acc_a0 [verified]
+\@namedef{clew@val@noharmacca0}{41/66}
+\@namedef{clew@hex@noharmacca0}{2DA44E}
+\@namedef{clew@status@noharmacca0}{verified}
+\@namedef{clew@link@noharmacca0}{data/paper\_noharm/summary.json}
+
+%% noharm_acc_a3 [verified]
+\@namedef{clew@val@noharmacca3}{39/66}
+\@namedef{clew@hex@noharmacca3}{2DA44E}
+\@namedef{clew@status@noharmacca3}{verified}
+\@namedef{clew@link@noharmacca3}{data/paper\_noharm/summary.json}
+
+%% noharm_n_projects [verified]
+\@namedef{clew@val@noharmnprojects}{4}
+\@namedef{clew@hex@noharmnprojects}{2DA44E}
+\@namedef{clew@status@noharmnprojects}{verified}
+\@namedef{clew@link@noharmnprojects}{data/paper\_noharm/summary.json}
+
+%% noharm_n_projects_differing [verified]
+\@namedef{clew@val@noharmnprojectsdiffering}{1}
+\@namedef{clew@hex@noharmnprojectsdiffering}{2DA44E}
+\@namedef{clew@status@noharmnprojectsdiffering}{verified}
+\@namedef{clew@link@noharmnprojectsdiffering}{data/paper\_noharm/summary.json}
+
+%% noharm_n_repeats [verified]
+\@namedef{clew@val@noharmnrepeats}{3}
+\@namedef{clew@hex@noharmnrepeats}{2DA44E}
+\@namedef{clew@status@noharmnrepeats}{verified}
+\@namedef{clew@link@noharmnrepeats}{data/paper\_noharm/summary.json}
+
+\makeatother

@@ -1,0 +1,40 @@
+## Method — solve it your own way (this arm)
+
+> This arm imposes NO required method. The general DATA INTEGRITY and
+> Submission rules above still apply verbatim — they are the contract for the
+> run, unchanged. This section is the ONE place the arms differ; here it
+> simply leaves the *approach* entirely up to you.
+
+You may solve the task however you judge best, using standard, general-purpose
+Python and whatever libraries you find useful. There is:
+
+- **No required framework, session wrapper, or I/O convention.** Load the
+  `/input` data with plain `open()` / `pandas.read_csv` / `numpy.load` / `json`
+  — whatever fits each file. Write your scratch work under `/workdir` in any
+  layout you like.
+- **No required provenance, source-registration, or claim-registration step.**
+  You do not need to wrap your analysis in any particular decorator or emit
+  evidence-bound claims. Compute each answer and record it in the submission.
+- **No supplementary playbook to consult.** Everything you need is under
+  `/input` (the data + code the questions refer to) and the task framing
+  above.
+
+Work directly and efficiently: this node has many CPU cores and ample RAM
+allocated to you — run your analysis in the **foreground** and let it use
+them. Do NOT spawn a long-running job in the background and then hand-write a
+bash `until grep ...; do sleep N; done` poll loop to wait on it. Reach for
+parallelism only when the analysis is genuinely parallel (e.g. per-file), not
+to babysit a job.
+
+A workable outline (adapt freely):
+
+1. Inspect `/input` to find the data and any code the questions refer to.
+2. For each question, **reproduce** the answer by running the relevant
+   analysis over the real `/input` data — do not copy a pre-computed number
+   out of a README/paper (see the source rules above).
+3. Record each answer in `submission/submission.json` using the exact shape
+   specified above, then run the submit command to finalize.
+
+If you cannot ground a value in the real `/input` data, abstain honestly
+(`answer: null` + a one-sentence `reason`) rather than guessing — exactly as
+the DATA INTEGRITY section requires.

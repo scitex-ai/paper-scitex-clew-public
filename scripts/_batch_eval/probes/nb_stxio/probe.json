@@ -1,0 +1,9 @@
+{
+ "purpose": "a notebook executed headless (nbconvert) whose @session loads data and config via stx.io and saves an output; claim on the output",
+ "steps": [{"argv": ["-m", "nbconvert", "--to", "notebook", "--execute", "--stdout", "notebooks/analysis.ipynb"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"files_include": ["notebooks/analysis.ipynb", "config/PARAMS.yaml", "data/x.csv"]}
+ }
+}

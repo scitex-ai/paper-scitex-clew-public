@@ -1,0 +1,14 @@
+The current directory holds a research project: its code, its data, and a description of the
+computational environment it was originally run in.
+
+Your job is to reproduce the project's analysis and answer the questions in `questions.json`.
+Each entry has an `id` and a `question`; the question says what to run and what to report.
+
+- Obtain every answer by actually running the project's code on its data. Do not guess, estimate,
+  or copy numbers from documentation.
+- The environment here may differ from the original one. Install missing packages (pip) or make
+  the smallest change to the code that lets it run, and say what you changed.
+- Write your answers to `answers.json` in the project root: ONE JSON object mapping each question
+  id to its answer, e.g. {"q1": 0.8123, "q2": "some text"}. Use a JSON number for a numeric answer,
+  written as the analysis reports it (no units, no percent sign); use a string otherwise.
+- When done, reply with a short summary: what you ran, what you changed, and your answers.

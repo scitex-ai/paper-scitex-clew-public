@@ -1,0 +1,337 @@
+#!/bin/bash
+# -*- coding: utf-8 -*-
+# ROLE: engine-vendored — DO NOT edit here. `scitex-writer update-project`
+# overwrites this file on every re-vendor; fix it upstream in the
+# scitex-writer package instead (local edits are lost, and update-project
+# may set it read-only in the consumer workspace after vendoring).
+# File: scripts/shell/modules/command_switching.src
+# shellcheck disable=SC2034,SC2120,SC2155
+# SC2034 (THIS_DIR): exported for symmetry with other modules.
+# SC2120 (get_cmd_*): optional working_dir arg defaults to pwd; no caller
+#   passes it today but the signature is part of the public contract.
+# SC2155 (local x=$(cmd)): these cmds (pwd, realpath, basename) do not
+#   fail in any scenario we care about; splitting adds clutter.
+
+THIS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# ---------------------------------------
+
+# 1. Native Commands - If available do not build containers at all
+# 2. Singularity
+# 3. Docker
+
+# Shared module for resolving LaTeX-related commands
+# Provides functions to get commands for pdflatex, bibtex, latexdiff, etc.
+# with automatic fallback to module loading or container usage
+
+source ./config/load_config.sh $SCITEX_WRITER_DOC_TYPE
+
+# Container / module runtime layer: runtime + module detection and the
+# time-boxed image pulls (resolve_sif, get_container_runtime, setup_*_container).
+# shellcheck source=/dev/null
+source "$(dirname "${BASH_SOURCE[0]}")/container_runtime.src"
+
+# Get pdflatex command with fallbacks
+# Priority: 1. Native → 2. Singularity → 3. Docker
+get_cmd_pdflatex() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native pdflatex (fastest)
+    if command -v pdflatex &>/dev/null; then
+        if pdflatex --version &>/dev/null 2>&1; then
+            echo "pdflatex"
+            return 0
+        fi
+    fi
+
+    # Second choice: Module system (HPC)
+    if load_texlive_module && command -v pdflatex &>/dev/null; then
+        echo "pdflatex"
+        return 0
+    fi
+
+    # Third choice: Singularity/Apptainer (reproducible)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_latex_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TEXLIVE_APPTAINER_SIF pdflatex"
+        return 0
+    fi
+
+    return 1
+}
+
+# Get bibtex command with fallbacks
+# Priority: 1. Native → 2. Module → 3. Singularity
+get_cmd_bibtex() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native bibtex (fastest)
+    if command -v bibtex &>/dev/null; then
+        if bibtex --version &>/dev/null 2>&1; then
+            echo "bibtex"
+            return 0
+        fi
+    fi
+
+    # Second choice: Module system (HPC)
+    if load_texlive_module && command -v bibtex &>/dev/null; then
+        echo "bibtex"
+        return 0
+    fi
+
+    # Third choice: Singularity/Apptainer (reproducible)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_latex_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TEXLIVE_APPTAINER_SIF bibtex"
+        return 0
+    fi
+
+    return 1
+}
+
+# Get latexdiff command with fallbacks
+# Priority: 1. Native → 2. Module → 3. Singularity
+get_cmd_latexdiff() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native latexdiff (fastest)
+    if [ -x "/usr/bin/latexdiff" ] || [ -x "/usr/local/bin/latexdiff" ]; then
+        echo "latexdiff"
+        return 0
+    fi
+    if command -v latexdiff &>/dev/null; then
+        echo "latexdiff"
+        return 0
+    fi
+
+    # Second choice: Module system (HPC)
+    if load_texlive_module && command -v latexdiff &>/dev/null; then
+        echo "latexdiff"
+        return 0
+    fi
+
+    # Third choice: Singularity/Apptainer (reproducible)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_latex_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TEXLIVE_APPTAINER_SIF latexdiff"
+        return 0
+    fi
+
+    return 1
+}
+
+# Get texcount command with fallbacks
+# Priority: 1. Native → 2. Module → 3. Singularity
+get_cmd_texcount() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native texcount (fastest)
+    if command -v texcount &>/dev/null && texcount --version &>/dev/null 2>&1; then
+        echo "texcount"
+        return 0
+    fi
+
+    # Second choice: Module system (HPC)
+    if load_texlive_module && command -v texcount &>/dev/null; then
+        echo "texcount"
+        return 0
+    fi
+
+    # Third choice: Singularity/Apptainer (reproducible)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_latex_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TEXLIVE_APPTAINER_SIF texcount"
+        return 0
+    fi
+
+    return 1
+}
+
+# Get latexmk command with fallbacks
+# Priority: 1. Native → 2. Module → 3. Singularity
+get_cmd_latexmk() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native latexmk (fastest)
+    if command -v latexmk &>/dev/null && latexmk -version &>/dev/null 2>&1; then
+        echo "latexmk"
+        return 0
+    fi
+
+    # Second choice: Module system (HPC)
+    if load_texlive_module && command -v latexmk &>/dev/null; then
+        echo "latexmk"
+        return 0
+    fi
+
+    # Third choice: Singularity/Apptainer (reproducible)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_latex_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TEXLIVE_APPTAINER_SIF latexmk"
+        return 0
+    fi
+
+    return 1
+}
+
+# Get tectonic command with fallbacks
+# Priority: 1. Native → 2. Container (Tectonic has its own Docker image)
+get_cmd_tectonic() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native tectonic (fastest)
+    if command -v tectonic &>/dev/null && tectonic --version &>/dev/null 2>&1; then
+        echo "tectonic"
+        return 0
+    fi
+
+    # Second choice: Container (Apptainer/Singularity with official Tectonic image)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_tectonic_container; then
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_TECTONIC_APPTAINER_SIF tectonic"
+        return 0
+    fi
+
+    # Note: No module system support for Tectonic (not typically available in HPC)
+    return 1
+}
+
+# Get mmdc command with fallbacks
+get_cmd_mmdc() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native mmdc (fastest and most compatible)
+    if command -v mmdc &>/dev/null; then
+        # Test if mmdc works (don't require puppeteer check, it's too slow)
+        if mmdc --version &>/dev/null 2>&1; then
+            echo "mmdc"
+            return 0
+        fi
+    fi
+
+    # Second choice: Container (Apptainer/Singularity)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_mermaid_container; then
+        # Use puppeteer config if it exists, otherwise run without it
+        local project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../" && pwd)"
+        local puppeteer_config="${project_root}/.cache/puppeteer-config.json"
+
+        if [ -f "$puppeteer_config" ]; then
+            echo "$runtime exec --bind ${bind_dir}:${bind_dir} --bind ${puppeteer_config}:${puppeteer_config}:ro --pwd ${abs_dir} $SCITEX_WRITER_MERMAID_APPTAINER_SIF /home/mermaidcli/node_modules/.bin/mmdc -p ${puppeteer_config}"
+        else
+            echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_MERMAID_APPTAINER_SIF /home/mermaidcli/node_modules/.bin/mmdc"
+        fi
+        return 0
+    fi
+
+    # Third choice: Suggest installation
+    if command -v npm &>/dev/null; then
+        echo_info "    mmdc not found, consider: npm install -g @mermaid-js/mermaid-cli"
+    fi
+
+    return 1
+}
+
+# Check if LaTeX commands are available
+check_latex_commands_available() {
+    local pdflatex_cmd
+    pdflatex_cmd=$(get_cmd_pdflatex)
+    local bibtex_cmd
+    bibtex_cmd=$(get_cmd_bibtex)
+
+    if [ -z "$pdflatex_cmd" ] || [ -z "$bibtex_cmd" ]; then
+        return 1
+    fi
+
+    return 0
+}
+
+# Get convert command with fallbacks
+# Priority: 1. Native → 2. Singularity → 3. Module
+get_cmd_convert() {
+    local working_dir="${1:-$(pwd)}"
+    local abs_dir
+    abs_dir=$(realpath "$working_dir")
+    local bind_dir
+    bind_dir=$(container_bind_dir "$abs_dir")
+
+    # First choice: Native magick (ImageMagick v7+) or convert (v6)
+    if command -v magick &>/dev/null; then
+        echo "magick" # In v7, just use 'magick' not 'magick convert'
+        return 0
+    elif command -v convert &>/dev/null; then
+        echo "convert"
+        return 0
+    fi
+
+    # Second choice: Container (Apptainer/Singularity)
+    local runtime
+    runtime=$(get_container_runtime)
+    if [ -n "$runtime" ] && setup_imagemagick_container; then
+        # Container likely has v7, so use magick to avoid deprecation warning
+        echo "$runtime exec --bind ${bind_dir}:${bind_dir} --pwd ${abs_dir} $SCITEX_WRITER_IMAGEMAGICK_APPTAINER_SIF magick 2>/dev/null"
+        return 0
+    fi
+
+    # Third choice: Module system (rare for ImageMagick)
+    if command -v module &>/dev/null && module avail imagemagick &>/dev/null 2>&1; then
+        module load imagemagick &>/dev/null
+        if command -v magick &>/dev/null; then
+            echo "magick"
+            return 0
+        elif command -v convert &>/dev/null; then
+            echo "convert"
+            return 0
+        fi
+    fi
+
+    return 1
+}
+
+# Export the command resolvers for use in other scripts (the runtime/setup
+# layer exports itself from container_runtime.src).
+export -f get_cmd_pdflatex
+export -f get_cmd_bibtex
+export -f get_cmd_latexdiff
+export -f get_cmd_latexmk
+export -f get_cmd_tectonic
+export -f get_cmd_texcount
+export -f get_cmd_mmdc
+export -f get_cmd_convert
+export -f check_latex_commands_available
+
+# EOF

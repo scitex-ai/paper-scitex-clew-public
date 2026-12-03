@@ -1,0 +1,23 @@
+import scitex as stx
+import scitex_clew as clew
+
+OUT = "/work/project/results/dash_c.json"
+
+
+@stx.session
+def main(CONFIG=stx.INJECTED):
+    with open("data/rows.csv") as fh:
+        total = sum(int(x) for x in fh.read().split()[1:])
+    stx.io.save({"sum": total}, OUT)
+    clew.add_claim(
+        "paper.tex",
+        "value",
+        claim_value=str(total),
+        source_file=OUT,
+        claim_id="probe_dash_c_sum",
+        source_keys={".": "/sum"},
+    )
+    return 0
+
+
+main()

@@ -1,0 +1,9 @@
+workflow_stage,n_tools,pct_of_total,domains
+Data Acquisition,15,4.8,"Data Acquisition(8), Data I/O(7)"
+Analysis & Computation,24,7.7,"Statistics(12), Introspection(12)"
+Visualization,73,23.5,Visualization(73)
+Literature Review,41,13.2,"Literature(22), Citations(19)"
+Manuscript Preparation,48,15.4,"Manuscript(40), Documentation(4), Templates(4)"
+Reproducibility & Provenance,14,4.5,"Provenance (CLEW)(9), Code Quality(5)"
+Collaboration & Deployment,66,21.2,"Cloud Platform(55), Notification(5), Social Media(3), Networking(3)"
+Project & Workflow,30,9.6,"Project Management(6), Development(13), Skills System(2), Usage Tracking(2), UI / Frontend(4), Audio(1), Browser(2)"

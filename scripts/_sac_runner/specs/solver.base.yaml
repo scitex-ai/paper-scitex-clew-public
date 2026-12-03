@@ -1,0 +1,163 @@
+# SAC solver spec — the part SHARED by every arm (DATA, read by
+# scripts/_sac_runner/_spec.py). An arm overlay (specs/arms/<ARM>.yaml) may
+# only add the DECLARED factors: AGENTS.md, Hermes skills, Hermes hooks/plugins.
+# Everything else — image, model, keys, budgets, binds, isolation — is here,
+# so arms cannot differ by anything undeclared.
+#
+# Placeholders filled by the driver per run (scripts/_sac_runner/_spec.py):
+#   {{ REPO }}       the fresh per-run project repo under a NEUTRAL /scratch
+#                    root, bound rw at its OWN path: SAC's worktree policy
+#                    requires a git checkout, and the agent's linked worktree
+#                    (below) must resolve its .git inside the container.
+#   {{ WORKDIR }}    <REPO>/.worktrees/task, the agent's linked worktree (--pwd)
+#   {{ SAC_PREFIX }} / {{ SAC_PYTHON_ROOT }}  the launching SAC venv + the dir of
+#                    its managed Python (neutral /scratch root; never /home)
+#   {{ MODEL_KEY }}  the ONE model key variable this run may see (the driver
+#                    rotates runs over the key pool; a run never sees two)
+#   {{ SANDBOX_ROOT }} SAC's per-run layer root (spec.sandbox.run.root)
+#   {{ PG_DIR }}     per-run Postgres pin socket dir (scripts/_runner/_egress.PgPin:
+#                    admits only the run's NOSUPERUSER role on the run's DB)
+#   {{ STORE_DSN }}  that role/DB as seen in the container. WITHOUT it clew
+#                    falls back to the FLEET store (fleet-store-host:55432),
+#                    reachable on SAC's host network — never acceptable.
+#   {{ IMAGE }}      image_path from scripts/solver_image/image.lock.json
+#   {{ PROMPT }}     task text + finish_protocol.txt (identical per arm)
+#   {{ BUDGET_S }}   Hermes run_budget_seconds
+# The agent NAME (pscl-solver-<run id>) carries no arm label: it appears in
+# the worktree path, which the agent sees.
+apiVersion: scitex-agent-container/v3
+kind: Agent
+
+metadata:
+  labels:
+    role: solver
+    groups: [solver]          # -> SAC auto-jail (runtimes/_apptainer_jail.py)
+    description: solver run (one task, one arm)   # neutral: labels can reach the agent env
+    # opt OUT of SAC's builtin control plane (sac MCP tools + server:sac
+    # channel, injected into every agent by default): a solver talks to no one.
+    sac-builtin: "off"
+
+spec:
+  runtime: tui
+  harness: hermes
+  host: ${HOSTNAME}
+  secret_scope: capsule       # declared inference keys only, not the operator pool
+  residency: resident         # one-shot is refused on runtime: tui
+  workdir: '{{ WORKDIR }}'    # linked worktree (SAC: reuse-explicit)
+  engine: opencode-go-muse-spark-1.3-contributor
+  # NOTE skills: SAC projects every skill of the packages installed NEXT TO
+  # SAC into each Hermes home. `exclude_skills` is parsed but rejected by the
+  # v0.39.3 validator, so the driver disables them through scitex-dev's
+  # supported knob (SCITEX_DEV_KNOB_STATE) and asserts zero were projected.
+  # Arm skills come from the IMAGE's venv via to_home/.hermes/skills.
+
+  available_engines:
+    opencode-go-muse-spark-1.3-contributor:
+      model: muse-spark-1.3-contributor
+      provider:
+        base_url: https://opencode.ai/zen/go/v1/responses   # Muse: responses API only (chat/completions = 405)
+        auth_token_env: '{{ MODEL_KEY }}'
+        extra_headers:
+          User-Agent: stx-oneshot
+          x-opencode-session: ${sac:session_id}
+
+  available_harnesses:
+    hermes:
+      # `yolo: true` is parsed (config/_hermes_yolo.py) but rejected by the
+      # v0.39.3 validator; SAC already renders approvals off for Hermes
+      # (compile_hermes_config(approval_mode="off")) — asserted by the driver.
+      session:
+        mode: fresh
+        max_age_minutes: null
+      background_review: false
+      run_budget_seconds: {{ BUDGET_S }}
+      failover:
+        strategy: round_robin
+        accounts:
+          opencode-go-muse-spark-1.3-contributor:
+            - '{{ MODEL_KEY }}'   # spec.sandbox admits ONE model key per run
+        engines: []
+
+  # SEALED RUN (SAC >= 0.40.0, docs/sandbox.md): --network none + an
+  # allowlisting host proxy (blocked/allowed attempts logged per run), only
+  # the declared env + ONE model key in the container, no fleet binds/env,
+  # a fresh per-run writable layer + $HOME, and SAC's outcome.json.
+  sandbox:
+    egress:
+      allow: [opencode.ai:443, pypi.org:443, files.pythonhosted.org:443]
+    env:
+      allow: []                 # spec.apptainer.env keys are admitted too
+      model_key: '{{ MODEL_KEY }}'
+    run:
+      root: '{{ SANDBOX_ROOT }}'
+      size: 20G
+      after: archive            # the driver collects, then deletes the run dir
+
+  python-venv: ''
+  startup_commands: []
+  startup_prompts:
+    - {{ PROMPT }}   # a JSON string (exact newlines)
+  listen: []
+  extensions: {}
+  mcp_servers: {}
+  user: ''
+  to_home: ./to_home
+  # ONLY the run's own to_home: no user-/project-shared fleet baseline layer
+  # may reach a solver's home.
+  to_home_layers: [per-agent]
+
+  health: {enabled: false, interval: 30, timeout: 5, method: sdk-alive}
+  restart:
+    policy: never
+    max_retries: 0
+    backoff: {initial: 30, max: 300, multiplier: 2}
+    prune_on_stop: false
+  autonomous:
+    enabled: false
+    drive_until: DONE
+    max_turns: 50
+    idle_kick_after_s: 120
+    kick_text: Continue.
+
+  apptainer:
+    image: '{{ IMAGE }}'
+    binds:
+      - '{{ REPO }}:{{ REPO }}:rw'
+      - '{{ PG_DIR }}:/run/stxpg:rw'
+      # SAC runs its Hermes TUI owner with the LAUNCHING SAC installation and
+      # refuses to start unless that venv and its interpreter's base prefix
+      # are bound at their own paths (runtimes/_hermes_sac_runtime.py).
+      - '{{ SAC_PREFIX }}:{{ SAC_PREFIX }}:ro'
+      - '{{ SAC_PYTHON_ROOT }}:{{ SAC_PYTHON_ROOT }}:ro'
+      # (No shadow binds any more: a sealed agent gets none of SAC's fleet
+      # default binds — ~/.scitex/cards, host /tmp, ... — at all.)
+    env:
+      SCITEX_STORE_DSN: '{{ STORE_DSN }}'
+      # Hermes reads these; inert where an arm declares no hooks (A0).
+      HERMES_ACCEPT_HOOKS: '1'
+      STX_GATE_LOG: /home/agent/.hermes/stx-gate/stx_gate.jsonl
+      STX_GATE_PROJECT: '{{ WORKDIR }}'
+    raw_args: []
+    post: ''
+    environment: {}
+    def_file: ''
+    nv: false
+    rocm: false
+    # spec.sandbox owns the writable layer (fresh per run, size-capped).
+    overlay: ''
+    overlay_size: ''
+    overlay_create_if_missing: true
+    tmpfs_size: 2G
+    relaxed: false
+    fakeroot: false
+    nested_build: false
+    jail: true                # explicit too (the solver group already forces it)
+
+  hooks: {pre_start: [], post_start: [], pre_stop: [], post_stop: [], on_compact: [], on_restart: [], on_diff: []}
+  a2a: {host: 127.0.0.1, port: null}
+  comms:
+    channels: []
+    outbound: {siblings: deny, parent: deny}
+    inbound: {siblings: deny, parent: deny}
+    a2a: {listen: false}
+  lineage: {group: '', may_spawn: false}

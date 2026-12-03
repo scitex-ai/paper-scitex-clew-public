@@ -1,0 +1,5 @@
+%% Figure caption
+\caption{\textbf{Clew verification DAG: backward tracing from manuscript claims to source data.}\\
+\smallskip
+A Clew DAG links every manuscript claim (bottom) to source data (top) through hash-verified computational steps. Green nodes indicate verified steps where SHA-256 hashes match; the red node flags a hash mismatch (integrity break), and downstream orange nodes are marked as contaminated by the upstream break. Solid green arrows show the forward construction path; dashed red arrows show Clew's backward tracing from claims through the minimal computational logic. This figure depicts a hypothetical integrity break to illustrate the colour semantics; in the verified manuscript underlying this publication, all claim-bearing nodes resolve as green (see Results~\ref{sec:results_meta}). The map provides cryptographic proof of reproducibility and enables reviewers to inspect the verification chain without executing code.}
+\label{fig:01_clew_dag}

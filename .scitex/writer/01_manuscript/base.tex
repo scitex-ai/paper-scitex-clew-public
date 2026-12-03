@@ -1,0 +1,110 @@
+%% -*- coding: utf-8 -*-
+%% ROLE: engine-vendored — DO NOT edit here. `scitex-writer update-project`
+%% overwrites this file on every re-vendor; fix it upstream in the
+%% scitex-writer package instead (local edits are lost, and update-project
+%% may set it read-only in the consumer workspace after vendoring).
+%% File: 01_manuscript/base.tex
+\UseRawInputEncoding
+
+%% ----------------------------------------
+%% SETTINGS
+%% ----------------------------------------
+\input{./01_manuscript/contents/latex_styles/columns}
+\input{./01_manuscript/contents/latex_styles/packages}
+\input{./01_manuscript/contents/latex_styles/linker}
+\input{./01_manuscript/contents/latex_styles/formatting}
+\link[supple-]{./02_supplementary/supplementary}
+
+%% ----------------------------------------
+%% JOURNAL NAME
+%% ----------------------------------------
+\input{./00_shared/journal_name}
+
+%% ----------------------------------------
+%% START of DOCUMENT
+%% ----------------------------------------
+\begin{document}
+
+%% ----------------------------------------
+%% Frontmatter
+%% ----------------------------------------
+\begin{frontmatter}
+\input{./01_manuscript/contents/highlights}
+%% Title + authors are sourced from the 00_shared SSoT (NOT per-part copies) so
+%% the manuscript, supplementary, and revision/diff builds can never drift.
+\input{./00_shared/title}
+\input{./00_shared/authors}
+\input{./01_manuscript/contents/graphical_abstract}
+\input{./01_manuscript/contents/abstract}
+\input{./00_shared/keywords}
+\end{frontmatter}
+
+%% ----------------------------------------
+%% Word Counter
+%% ----------------------------------------
+\input{./01_manuscript/contents/wordcount}
+
+%% ----------------------------------------
+%% INTRODUCTION
+%% ----------------------------------------
+\input{./01_manuscript/contents/introduction}
+
+%% ----------------------------------------
+%% METHODS
+%% ----------------------------------------
+\input{./01_manuscript/contents/methods}
+
+%% ----------------------------------------
+%% RESULTS
+%% ----------------------------------------
+\input{./01_manuscript/contents/results}
+
+%% ----------------------------------------
+%% DISCUSSION
+%% ----------------------------------------
+\input{./01_manuscript/contents/discussion}
+
+%% ----------------------------------------
+%% REFERENCE STYLES
+%% ----------------------------------------
+\pdfbookmark[1]{References}{references}
+% Note: Path without ./ prefix allows bibtex to use BIBINPUTS search path
+\bibliography{01_manuscript/contents/bibliography}
+\input{./01_manuscript/contents/latex_styles/bibliography}
+
+%% ----------------------------------------
+%% DATA AVAILABILITY
+%% ----------------------------------------
+\input{./01_manuscript/contents/data_availability}
+
+%% ----------------------------------------
+%% ADDITIONAL INFORMATION
+%% ----------------------------------------
+\input{./01_manuscript/contents/additional_info}
+
+%% ----------------------------------------
+%% TABLES
+%% ----------------------------------------
+\clearpage
+\section*{Tables}
+\label{tables}
+\pdfbookmark[1]{Tables}{tables}
+\vspace{1cm}
+\input{./01_manuscript/contents/tables/compiled/FINAL}
+
+%% ----------------------------------------
+%% FIGURES
+%% ----------------------------------------
+\clearpage
+\section*{Figures}
+\label{figures}
+\pdfbookmark[1]{Figures}{figures}
+\vspace{1cm}
+\input{./01_manuscript/contents/figures/compiled/FINAL}
+
+%% ----------------------------------------
+%% END of DOCUMENT
+%% ----------------------------------------
+\end{document}
+
+%%%% EOF

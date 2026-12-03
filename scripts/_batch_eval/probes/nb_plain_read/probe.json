@@ -1,0 +1,9 @@
+{
+ "purpose": "a notebook executed headless (nbconvert) whose @session reads its inputs with plain pandas.read_csv and open()",
+ "steps": [{"argv": ["-m", "nbconvert", "--to", "notebook", "--execute", "--stdout", "notebooks/plain.ipynb"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"files_include": ["notebooks/plain.ipynb", "data/x.csv", "data/weights.txt"]}
+ }
+}

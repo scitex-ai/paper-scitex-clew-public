@@ -1,0 +1,20 @@
+{
+ "purpose": "minimal answer known by construction: a two-step chain to the claim, a decoy input read but unused for the claim, a side output on no path, and an unrelated script",
+ "steps": [
+  {"argv": ["scripts/01_prep.py"], "cwd": "/work/project"},
+  {"argv": ["scripts/02_stat.py"], "cwd": "/work/project"},
+  {"argv": ["scripts/03_unrelated.py"], "cwd": "/work/project"}
+ ],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"files_include": ["data/signal.csv", "data/decoy.csv"]},
+  "minimality": {
+   "level": "1",
+   "necessary": ["data/signal.csv", "run:scripts/01_prep.py", "run:scripts/02_stat.py"],
+   "unnecessary": ["data/decoy.csv"],
+   "exec_only": ["data/decoy.csv"],
+   "not_in_slice": ["data/other.csv", "run:scripts/03_unrelated.py", "scripts/01_prep_out/summary.json", "scripts/03_unrelated_out/other_sum.json"]
+  }
+ }
+}

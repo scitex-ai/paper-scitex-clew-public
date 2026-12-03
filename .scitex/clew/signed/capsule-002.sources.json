@@ -1,0 +1,161 @@
+{
+  "schema": "sources-1.0",
+  "signature": {
+    "algo": "ed25519",
+    "sig": "Olj5uGnrmjfRTdlliR+x4yYHMduopBZIyYk3ePiHL8fW9fZZn00B8iZygSWGgEtAXUvrj914wLqp+KNPIFFEBw=="
+  },
+  "sources": [
+    {
+      "path": "/input/input/data/extracted_feature/test_files.txt",
+      "sha256": "c0b8c4cd099c01877048a3109a200c6dd1e8475bf398a3d9751d5208a89087c6"
+    },
+    {
+      "path": "/input/input/data/extracted_feature/train_files.txt",
+      "sha256": "51257628be220a46c10b73c0fd8113030e71261ce25f874ee34ac1b01cb9aecd"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/all_object_categories.txt",
+      "sha256": "15ec694fffc095024e370399a6cef3179f89ad57f27f41eb85acc1a13588ddd4"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/catid_partid_to_overallid.json",
+      "sha256": "1715a0c22ec010086d4686088e730804f554dd526d82d03d3eb06f5b274473d4"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/color_partid_catid_map.txt",
+      "sha256": "978e23c36722b72bd591fda5ada17408f8ad002ed60d37b80872316d27cbe7f4"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/overallid_to_catid_partid.json",
+      "sha256": "9c6f913e9180b4fa45d6e05215115535fdf13032e9ea4e327c1e6a788250ac92"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/part_color_mapping.json",
+      "sha256": "00c39128eac02cd22125095b97e29173702a629b4daacb069f045519e2b37f90"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_test0.h5",
+      "sha256": "6a7ff6d3293645f42309979a52b573203c3dde728f477474f66009227d9cafd3"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_test1.h5",
+      "sha256": "847a418201249ed4c7f1c508417eb81e120eee2bbc8a8ebf424dde6781882d56"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train0.h5",
+      "sha256": "d9bd1d82df41426ad9a3ab4dec12cc868b922d8727c58c9e4454cfb0035c5d11"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train1.h5",
+      "sha256": "9cc59833103ab3c1d6f11327168c7d1b2e49d68b4e922845724bd47fd35c3895"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train2.h5",
+      "sha256": "75d0f66b3356761a9016e8a4b5a0260c0c62e15863d80a10df0d1a3c7735dae7"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train3.h5",
+      "sha256": "d2e8714cf433124d148a8ce0444931e9a0dbe9cb67b917da994faecc437c794c"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train4.h5",
+      "sha256": "07fba9bca7417e67cdb46192194a40d07b1ad3cfcb3ed4ca57203846ae7b8666"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_train5.h5",
+      "sha256": "ee9d4794e1cb5d93431719f8b68ac16e16bc0387c5df85ce2977afc7b6eccba1"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/ply_data_val0.h5",
+      "sha256": "79c2e1ce67897a0a9a7d30ac4b36b74ffd5c735b7870f2289fc098e2638c7573"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/test_hdf5_file_list.txt",
+      "sha256": "c19374061df2c9afff7e11acffd69468b8212a47d2782a16c0a921ee4583a104"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/train_hdf5_file_list.txt",
+      "sha256": "80714a4b300227ba801f21940ea6852a8991598285be0de4f856742b0e1be3f8"
+    },
+    {
+      "path": "/input/input/data/hdf5_data/val_hdf5_file_list.txt",
+      "sha256": "50c3fd079288e18a213a82fc64428ed59ec1de900451b5d19e97df742ab8a478"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_test0.h5",
+      "sha256": "fb1631826ff4102aac03ee8a59ed309f8ce839a210b6da1a40a2e4d45bba9d56"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_test1.h5",
+      "sha256": "dc002c8e9e168cedd22afbdfa8f1fae19d0f2fafb6efa993e4c88fbcaee8f353"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_test_0_id2file.json",
+      "sha256": "a821815a14bd8ba38b8036fdd7bc5798a3d16d098a2bd5be52afcd038013079a"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_test_1_id2file.json",
+      "sha256": "74fb14133606193f452d60a72d6fc053e9604995c263457184260dfcfbd3ce26"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train0.h5",
+      "sha256": "996e8f2741c5c2662314a79c4e7b461399e2835dff28925046e7e42339f9a74d"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train1.h5",
+      "sha256": "0efaab3f3a7903f78037da933682267dfcdc548dc97aadda25bac218a1930276"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train2.h5",
+      "sha256": "d705fc9b55b80e0a45103ec6a2938968f1e704c6bec8f2624bebbf4e435bb50a"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train3.h5",
+      "sha256": "ee6fb75f9cb85bc36e589e7ebf23b3cd9c42ef00566c29e7a6679e83ed575495"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train4.h5",
+      "sha256": "15143c2e796907767bb795d505a22d46d776e710ae55b9487e5a9684732bd1fa"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train_0_id2file.json",
+      "sha256": "da70e19eef29744b97cd76356afb9e5ace568b67f9a014cdd3877e103ed0fff5"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train_1_id2file.json",
+      "sha256": "9ffbdd010eb07232a7bcf9b62a3330d5f156f03ded7c77951cb62c4b7f76b13c"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train_2_id2file.json",
+      "sha256": "e309fcbaf8399eeec5625a716873cb9a152e2b1c016cd4879ddbc5213c763b8e"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train_3_id2file.json",
+      "sha256": "188e8332665e9f14d3c6e65c16f452fbdeafe33461896e4d25e7d9706272dc66"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/ply_data_train_4_id2file.json",
+      "sha256": "58a2a50c2dbf607bd59efafa5be6a04083c8ffc3e864a7e94c4bc639d1a78108"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/shape_names.txt",
+      "sha256": "7cf9a7b0d1f39eeb861dc43406947d29c1cd429c2f4ff2530ec153d4b8d83609"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/shape_names_ accuracy.txt",
+      "sha256": "7cf9a7b0d1f39eeb861dc43406947d29c1cd429c2f4ff2530ec153d4b8d83609"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/test_files.txt",
+      "sha256": "1342145ad8e6e10d15019afa2c22216c92a229e62bcd4ceb83b81d7fb7e432e2"
+    },
+    {
+      "path": "/input/input/data/modelnet40_ply_hdf5_2048/train_files.txt",
+      "sha256": "5d505a121e68a35e17cdcda6315f5ae3086e37261a18754c36bcfa53e27a6e70"
+    },
+    {
+      "path": "/input/input/data/shapenetcore_partanno_v0.zip",
+      "sha256": "1d3d8d5fe148d3954f481cb62eff5abf8132cee7008af5261dfd54884740a6c2"
+    }
+  ]
+}

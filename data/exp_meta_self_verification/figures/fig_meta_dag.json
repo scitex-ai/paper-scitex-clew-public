@@ -1,0 +1,1020 @@
+{
+    "scitex_schema": "scitex.plt.figure.editable",
+    "scitex_schema_version": "0.3.0",
+    "meta": {
+        "title": "",
+        "description": "",
+        "exported_at": "2026-04-18T02:25:06.237675"
+    },
+    "figure": {
+        "size_px": [
+            2792,
+            2209
+        ],
+        "dpi": 300,
+        "figsize_inches": [
+            14.0,
+            8.0
+        ]
+    },
+    "axes": {
+        "ax_00": {
+            "bbox_px": {
+                "x0": 489,
+                "y0": 101,
+                "x1": 3710,
+                "y1": 2368
+            },
+            "position": [
+                0.11648496240601508,
+                0.013125000000000053,
+                0.76703007518797,
+                0.9445833333333333
+            ],
+            "xlim": [
+                -0.5,
+                13.0
+            ],
+            "ylim": [
+                -0.5,
+                9.0
+            ]
+        }
+    },
+    "elements": {
+        "ax_00_bars": {
+            "id": "ax_00_bars",
+            "axes_id": "ax_00",
+            "element_type": "bar",
+            "label": "bars",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2624,
+                    "y0": 274,
+                    "x1": 2719,
+                    "y1": 787
+                },
+                "rectangles": [
+                    {
+                        "x": 2624.5,
+                        "y": 274.4,
+                        "width": 95.4,
+                        "height": 83.5
+                    },
+                    {
+                        "x": 2624.5,
+                        "y": 417.6,
+                        "width": 95.4,
+                        "height": 83.5
+                    },
+                    {
+                        "x": 2624.5,
+                        "y": 560.8,
+                        "width": 95.4,
+                        "height": 83.5
+                    },
+                    {
+                        "x": 2624.5,
+                        "y": 704.0,
+                        "width": 95.4,
+                        "height": 83.5
+                    }
+                ]
+            },
+            "style": {
+                "facecolor": [
+                    0.1803921568627451,
+                    0.8,
+                    0.44313725490196076,
+                    1.0
+                ],
+                "edgecolor": [
+                    0.17254901960784313,
+                    0.24313725490196078,
+                    0.3137254901960784,
+                    1.0
+                ],
+                "linewidth": 1.0,
+                "alpha": null
+            },
+            "editable_styles": [
+                "facecolor",
+                "edgecolor",
+                "alpha",
+                "linewidth"
+            ],
+            "zorder": 1,
+            "visible": true
+        },
+        "ax_00_text_06": {
+            "id": "ax_00_text_06",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-01\nOverhead",
+            "text": "EXP-01\nOverhead",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 400,
+                    "y0": 659,
+                    "x1": 555,
+                    "y1": 726
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 692.0
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_07": {
+            "id": "ax_00_text_07",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "VERIFIED",
+            "text": "VERIFIED",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 410,
+                    "y0": 810,
+                    "x1": 545,
+                    "y1": 838
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 823.3
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_08": {
+            "id": "ax_00_text_08",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-02\nTamper",
+            "text": "EXP-02\nTamper",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1254,
+                    "y0": 659,
+                    "x1": 1372,
+                    "y1": 726
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 692.0
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_09": {
+            "id": "ax_00_text_09",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "VERIFIED",
+            "text": "VERIFIED",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1246,
+                    "y0": 810,
+                    "x1": 1380,
+                    "y1": 838
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 823.3
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_10": {
+            "id": "ax_00_text_10",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-03\nDB Latency",
+            "text": "EXP-03\nDB Latency",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2056,
+                    "y0": 659,
+                    "x1": 2240,
+                    "y1": 726
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 692.0
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_11": {
+            "id": "ax_00_text_11",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "MISSING",
+            "text": "MISSING",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2086,
+                    "y0": 810,
+                    "x1": 2209,
+                    "y1": 838
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 823.3
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_12": {
+            "id": "ax_00_text_12",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-04\nReproduce",
+            "text": "EXP-04\nReproduce",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 390,
+                    "y0": 1256,
+                    "x1": 565,
+                    "y1": 1323
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 1288.6
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_13": {
+            "id": "ax_00_text_13",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "MISSING",
+            "text": "MISSING",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 416,
+                    "y0": 1406,
+                    "x1": 539,
+                    "y1": 1434
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 1419.9
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_14": {
+            "id": "ax_00_text_14",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-05\nLiterature",
+            "text": "EXP-05\nLiterature",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1236,
+                    "y0": 1256,
+                    "x1": 1390,
+                    "y1": 1323
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 1288.6
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_15": {
+            "id": "ax_00_text_15",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "MISSING",
+            "text": "MISSING",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1251,
+                    "y0": 1406,
+                    "x1": 1374,
+                    "y1": 1434
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 1419.9
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_16": {
+            "id": "ax_00_text_16",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-06\nFigRecipe",
+            "text": "EXP-06\nFigRecipe",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2068,
+                    "y0": 1256,
+                    "x1": 2228,
+                    "y1": 1323
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 1288.6
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_17": {
+            "id": "ax_00_text_17",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "PARTIAL",
+            "text": "PARTIAL",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2089,
+                    "y0": 1406,
+                    "x1": 2207,
+                    "y1": 1434
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 1419.9
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_18": {
+            "id": "ax_00_text_18",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-07\nAutonomous",
+            "text": "EXP-07\nAutonomous",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 375,
+                    "y0": 1852,
+                    "x1": 580,
+                    "y1": 1919
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 1885.2
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_19": {
+            "id": "ax_00_text_19",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "MISSING",
+            "text": "MISSING",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 416,
+                    "y0": 2003,
+                    "x1": 539,
+                    "y1": 2031
+                },
+                "anchor": {
+                    "x": 477.2,
+                    "y": 2016.4
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_20": {
+            "id": "ax_00_text_20",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-08\nMCP",
+            "text": "EXP-08\nMCP",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1255,
+                    "y0": 1852,
+                    "x1": 1370,
+                    "y1": 1919
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 1885.2
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_21": {
+            "id": "ax_00_text_21",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "VERIFIED",
+            "text": "VERIFIED",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 1246,
+                    "y0": 2003,
+                    "x1": 1380,
+                    "y1": 2031
+                },
+                "anchor": {
+                    "x": 1312.3,
+                    "y": 2016.4
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_22": {
+            "id": "ax_00_text_22",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EXP-09\nClew Levels",
+            "text": "EXP-09\nClew Levels",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2052,
+                    "y0": 1852,
+                    "x1": 2243,
+                    "y1": 1919
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 1885.2
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "white",
+                "fontweight": "bold",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_23": {
+            "id": "ax_00_text_23",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "VERIFIED",
+            "text": "VERIFIED",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2081,
+                    "y0": 2003,
+                    "x1": 2215,
+                    "y1": 2031
+                },
+                "anchor": {
+                    "x": 2147.3,
+                    "y": 2016.4
+                }
+            },
+            "style": {
+                "fontsize": 7.0,
+                "color": "white",
+                "fontweight": "normal",
+                "fontstyle": "italic",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "center",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_24": {
+            "id": "ax_00_text_24",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "VERIFIED",
+            "text": "VERIFIED",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2768,
+                    "y0": 302,
+                    "x1": 2922,
+                    "y1": 333
+                },
+                "anchor": {
+                    "x": 2767.7,
+                    "y": 317.4
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "normal",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "left",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_25": {
+            "id": "ax_00_text_25",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "PARTIAL",
+            "text": "PARTIAL",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2768,
+                    "y0": 446,
+                    "x1": 2904,
+                    "y1": 477
+                },
+                "anchor": {
+                    "x": 2767.7,
+                    "y": 460.6
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "normal",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "left",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_26": {
+            "id": "ax_00_text_26",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "EMPTY",
+            "text": "EMPTY",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2768,
+                    "y0": 589,
+                    "x1": 2883,
+                    "y1": 620
+                },
+                "anchor": {
+                    "x": 2767.7,
+                    "y": 603.7
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "normal",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "left",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        },
+        "ax_00_text_27": {
+            "id": "ax_00_text_27",
+            "axes_id": "ax_00",
+            "element_type": "text",
+            "label": "MISSING",
+            "text": "MISSING",
+            "geometry_px": {
+                "coord_space": "axes",
+                "bbox": {
+                    "x0": 2768,
+                    "y0": 732,
+                    "x1": 2909,
+                    "y1": 763
+                },
+                "anchor": {
+                    "x": 2767.7,
+                    "y": 746.9
+                }
+            },
+            "style": {
+                "fontsize": 8.0,
+                "color": "black",
+                "fontweight": "normal",
+                "fontstyle": "normal",
+                "fontfamily": [
+                    "Arial"
+                ],
+                "alpha": null,
+                "ha": "left",
+                "va": "center",
+                "rotation": 0.0
+            },
+            "editable_styles": [
+                "fontsize",
+                "color",
+                "fontweight",
+                "alpha"
+            ],
+            "zorder": 3,
+            "visible": true
+        }
+    },
+    "statistics": {},
+    "data": {},
+    "output": {
+        "format": "png",
+        "width_px": 4200,
+        "height_px": 2400
+    }
+}

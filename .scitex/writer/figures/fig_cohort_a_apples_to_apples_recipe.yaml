@@ -1,0 +1,15 @@
+# FigRecipe style spec for fig_cohort_a_apples_to_apples (mm-based,
+# scitex preset colours, regenerable from CSV + YAML alone).
+figsize_mm: [160, 95]
+dpi: 200
+scitex_preset: nature_two_col
+colors:
+  scitex: '#1F77B4'   # ARM colour A (scitex / clew harness)
+  plain:  '#FF7F0E'   # ARM colour B (plain / no-skill baseline)
+bar_width_mm: 14
+bar_gap_mm: 4
+ylabel: PASS rate (proportion)
+ylim: [0.60, 1.02]
+show_n_above_bar: true
+error_bar_style: wilson95
+annotate_tie: true

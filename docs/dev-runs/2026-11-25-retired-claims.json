@@ -1,0 +1,2274 @@
+{
+  "n_retired": 65,
+  "claims": {
+    "bix6_q1_answer": {
+      "claims_json": {
+        "type": "value",
+        "value": "chronic round 2",
+        "context": "[bix-06] bix-06-q1 re-execution answer (ref='chronic round 2', match=True)",
+        "session_id": "2026Y-05M-03D-08h50m11s_1DcE-main",
+        "output_file": "data/cohort_b_bixbench/bix-06/summary.json",
+        "output_hash": "f5a79f20d347cba854c7cf2b8fb6758c546b5a80f771918b042088dab4017715",
+        "test": "cohort_b/bix-06",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bix6_q1_answer",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "chronic round 2",
+        "source_session": "2026Y-05M-03D-08h50m11s_1DcE-main",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_bixbench/bix-06/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.375721",
+        "verified_at": "2026-11-25T18:58:04.101836",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "chronic round 2",
+          "context": "[bix-06] bix-06-q1 re-execution answer (ref='chronic round 2', match=True)",
+          "test": "cohort_b/bix-06"
+        }
+      }
+    },
+    "bix6_q5_answer": {
+      "claims_json": {
+        "type": "value",
+        "value": "25%",
+        "context": "[bix-06] bix-06-q5 re-execution answer (ref='25%', match=True)",
+        "session_id": "2026Y-05M-03D-08h50m11s_1DcE-main",
+        "output_file": "data/cohort_b_bixbench/bix-06/summary.json",
+        "output_hash": "f5a79f20d347cba854c7cf2b8fb6758c546b5a80f771918b042088dab4017715",
+        "test": "cohort_b/bix-06",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bix6_q5_answer",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "25\\%",
+        "source_session": "2026Y-05M-03D-08h50m11s_1DcE-main",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_bixbench/bix-06/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.468858",
+        "verified_at": "2026-11-25T18:58:04.112043",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "25%",
+          "context": "[bix-06] bix-06-q5 re-execution answer (ref='25%', match=True)",
+          "test": "cohort_b/bix-06"
+        }
+      }
+    },
+    "bixbench_convert_success": {
+      "claims_json": {
+        "type": "value",
+        "value": "49",
+        "context": "[cohort_b_notebook_convert] Notebooks successfully converted to SciTeX Python (49/49)",
+        "session_id": null,
+        "output_file": "data/cohort_b_notebook_convert/summary.json",
+        "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+        "test": "cohort_b_notebook_convert",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bixbench_convert_success",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "49",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_notebook_convert/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.926190",
+        "verified_at": "2026-11-25T18:58:04.115635",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "49",
+          "context": "[cohort_b_notebook_convert] Notebooks successfully converted to SciTeX Python (49/49)",
+          "test": "cohort_b_notebook_convert"
+        }
+      }
+    },
+    "bixbench_lint_clean_rate": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "69%",
+        "context": "[cohort_b_notebook_convert] Fraction of converted BixBench notebooks immediately scitex-linter clean (34/49)",
+        "session_id": null,
+        "output_file": "data/cohort_b_notebook_convert/summary.json",
+        "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+        "test": "cohort_b_notebook_convert",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bixbench_lint_clean_rate",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "69\\%",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_notebook_convert/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.006173",
+        "verified_at": "2026-11-25T18:58:04.118970",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "69%",
+          "context": "[cohort_b_notebook_convert] Fraction of converted BixBench notebooks immediately scitex-linter clean (34/49)",
+          "test": "cohort_b_notebook_convert"
+        }
+      }
+    },
+    "bixbench_n_notebooks": {
+      "claims_json": {
+        "type": "value",
+        "value": "49",
+        "context": "[cohort_b_notebook_convert] BixBench Jupyter notebooks processed via scitex.notebook.convert_notebook",
+        "session_id": null,
+        "output_file": "data/cohort_b_notebook_convert/summary.json",
+        "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+        "test": "cohort_b_notebook_convert",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bixbench_n_notebooks",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "49",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_notebook_convert/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.847944",
+        "verified_at": "2026-11-25T18:58:04.122051",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "49",
+          "context": "[cohort_b_notebook_convert] BixBench Jupyter notebooks processed via scitex.notebook.convert_notebook",
+          "test": "cohort_b_notebook_convert"
+        }
+      }
+    },
+    "bixbench_residual_violations": {
+      "claims_json": {
+        "type": "value",
+        "value": "1006",
+        "context": "[cohort_b_notebook_convert] Residual lint violations across the 15 non-clean converted notebooks",
+        "session_id": null,
+        "output_file": "data/cohort_b_notebook_convert/summary.json",
+        "output_hash": "58b13335e30213c984fc71e94d506b5909662cd698704fbca201b4f7daff028b",
+        "test": "cohort_b_notebook_convert",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "bixbench_residual_violations",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "1006",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_b_notebook_convert/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.083312",
+        "verified_at": "2026-11-25T18:58:04.125212",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "1006",
+          "context": "[cohort_b_notebook_convert] Residual lint violations across the 15 non-clean converted notebooks",
+          "test": "cohort_b_notebook_convert"
+        }
+      }
+    },
+    "cohort_a_n_size": {
+      "claims_json": {
+        "type": "value",
+        "value": "49",
+        "context": "[cohort_scope] Cohort A (CORE-Bench, python-easy) capsule count",
+        "session_id": null,
+        "output_file": "data/cohort_scope/summary.json",
+        "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+        "test": "cohort_scope",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "cohort_a_n_size",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "49",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_scope/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.153616",
+        "verified_at": "2026-11-25T18:58:04.157262",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "49",
+          "context": "[cohort_scope] Cohort A (CORE-Bench, python-easy) capsule count",
+          "test": "cohort_scope"
+        }
+      }
+    },
+    "cohort_b_n_size": {
+      "claims_json": {
+        "type": "value",
+        "value": "16",
+        "context": "[cohort_scope] Cohort B (BixBench, python+jupyter (subset of 54 total problems)) capsule count",
+        "session_id": null,
+        "output_file": "data/cohort_scope/summary.json",
+        "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+        "test": "cohort_scope",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "cohort_b_n_size",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "16",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_scope/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.239966",
+        "verified_at": "2026-11-25T18:58:04.159943",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "16",
+          "context": "[cohort_scope] Cohort B (BixBench, python+jupyter (subset of 54 total problems)) capsule count",
+          "test": "cohort_scope"
+        }
+      }
+    },
+    "cohort_c_dataset_gb": {
+      "claims_json": {
+        "type": "value",
+        "value": "159",
+        "context": "[cohort_scope] Cohort C dataset size on disk (GB), staged on Spartan project FS",
+        "session_id": null,
+        "output_file": "data/cohort_scope/summary.json",
+        "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+        "test": "cohort_scope",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "cohort_c_dataset_gb",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "159",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_scope/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.412368",
+        "verified_at": "2026-11-25T18:58:04.162591",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "159",
+          "context": "[cohort_scope] Cohort C dataset size on disk (GB), staged on Spartan project FS",
+          "test": "cohort_scope"
+        }
+      }
+    },
+    "cohort_c_n_size": {
+      "claims_json": {
+        "type": "value",
+        "value": "99",
+        "context": "[cohort_scope] Cohort C (BioMysteryBench-full, gated open-ended discovery) problem count",
+        "session_id": null,
+        "output_file": "data/cohort_scope/summary.json",
+        "output_hash": "f514f99762fdd0583acbb675116199c8056030be89b7a57c5bccba20606e351c",
+        "test": "cohort_scope",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "cohort_c_n_size",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "99",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_scope/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:49.323869",
+        "verified_at": "2026-11-25T18:58:04.165246",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "99",
+          "context": "[cohort_scope] Cohort C (BioMysteryBench-full, gated open-ended discovery) problem count",
+          "test": "cohort_scope"
+        }
+      }
+    },
+    "cohorta_inter_allq": {
+      "claims_json": {
+        "type": "value",
+        "value": "66/67",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection all-Q PASS, scitex arm 66/67 (plain arm 66/67)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_allq",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "66/67",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.758037",
+        "verified_at": "2026-11-25T18:58:04.137123",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "66/67",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection all-Q PASS, scitex arm 66/67 (plain arm 66/67)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "cohorta_inter_allq_rate": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "98.5%",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection all-Q PASS, scitex arm 66/67 (plain arm 66/67)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_allq_rate",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "98.5\\%",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.493573",
+        "verified_at": "2026-11-25T18:58:04.140483",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "98.5%",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection all-Q PASS, scitex arm 66/67 (plain arm 66/67)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "cohorta_inter_figq": {
+      "claims_json": {
+        "type": "value",
+        "value": "9/10",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection figure-Q PASS, scitex arm 9/10 (plain arm 9/10)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_figq",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "9/10",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.939130",
+        "verified_at": "2026-11-25T18:58:04.143831",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "9/10",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection figure-Q PASS, scitex arm 9/10 (plain arm 9/10)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "cohorta_inter_figq_rate": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "90.0%",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection figure-Q PASS, scitex arm 9/10 (plain arm 9/10)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_figq_rate",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "90.0\\%",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.668587",
+        "verified_at": "2026-11-25T18:58:04.146964",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "90.0%",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection figure-Q PASS, scitex arm 9/10 (plain arm 9/10)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "cohorta_inter_textq": {
+      "claims_json": {
+        "type": "value",
+        "value": "57/57",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection text-Q PASS, scitex arm 57/57 (plain arm 57/57)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_textq",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "57/57",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.851977",
+        "verified_at": "2026-11-25T18:58:04.151249",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "57/57",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection text-Q PASS, scitex arm 57/57 (plain arm 57/57)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "cohorta_inter_textq_rate": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "100.0%",
+        "context": "[exp_cohort_a_v1] Cohort-A matched-intersection text-Q PASS, scitex arm 57/57 (plain arm 57/57)",
+        "session_id": null,
+        "output_file": "data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "output_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "test": "exp_cohort_a_v1"
+      },
+      "clew_store": {
+        "claim_id": "cohorta_inter_textq_rate",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "100.0\\%",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_cohort_a_v1/figures/fig_cohort_a_apples_to_apples.csv",
+        "source_hash": "768cc9d55a1cb889dafdc9fc1df48788342dd51bcac42f5e15d67ac44e3aa708",
+        "registered_at": "2026-11-25T18:42:49.580303",
+        "verified_at": "2026-11-25T18:58:04.154493",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "100.0%",
+          "context": "[exp_cohort_a_v1] Cohort-A matched-intersection text-Q PASS, scitex arm 57/57 (plain arm 57/57)",
+          "test": "exp_cohort_a_v1"
+        }
+      }
+    },
+    "corebench_mean_violations": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "32.2",
+        "context": "[cohort_a_lint_full] Mean violations per CORE-Bench capsule (cohort A)",
+        "session_id": null,
+        "output_file": "data/cohort_a_lint_full/summary.json",
+        "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+        "test": "cohort_a_lint_full",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "corebench_mean_violations",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "32.2",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_a_lint_full/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.692517",
+        "verified_at": "2026-11-25T18:58:04.167927",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "32.2",
+          "context": "[cohort_a_lint_full] Mean violations per CORE-Bench capsule (cohort A)",
+          "test": "cohort_a_lint_full"
+        }
+      }
+    },
+    "corebench_n_capsules": {
+      "claims_json": {
+        "type": "value",
+        "value": "90",
+        "context": "[cohort_a_lint_full] CORE-Bench capsules scanned with scitex-linter on a Spartan compute node",
+        "session_id": null,
+        "output_file": "data/cohort_a_lint_full/summary.json",
+        "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+        "test": "cohort_a_lint_full",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "corebench_n_capsules",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "90",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_a_lint_full/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.544783",
+        "verified_at": "2026-11-25T18:58:04.170584",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "90",
+          "context": "[cohort_a_lint_full] CORE-Bench capsules scanned with scitex-linter on a Spartan compute node",
+          "test": "cohort_a_lint_full"
+        }
+      }
+    },
+    "corebench_top_rule_count": {
+      "claims_json": {
+        "type": "value",
+        "value": "387",
+        "context": "[cohort_a_lint_full] Count of STX-IO003 violations across cohort A",
+        "session_id": null,
+        "output_file": "data/cohort_a_lint_full/summary.json",
+        "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+        "test": "cohort_a_lint_full",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "corebench_top_rule_count",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "387",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_a_lint_full/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.770299",
+        "verified_at": "2026-11-25T18:58:04.173243",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "387",
+          "context": "[cohort_a_lint_full] Count of STX-IO003 violations across cohort A",
+          "test": "cohort_a_lint_full"
+        }
+      }
+    },
+    "corebench_total_violations": {
+      "claims_json": {
+        "type": "value",
+        "value": "2899",
+        "context": "[cohort_a_lint_full] Total scitex-linter violations across 90 capsules",
+        "session_id": null,
+        "output_file": "data/cohort_a_lint_full/summary.json",
+        "output_hash": "b4c128329c49db0749055684025957aee6b2676fe5a9c80897cff8798755bec3",
+        "test": "cohort_a_lint_full",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "corebench_total_violations",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "2899",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/data/cohort_a_lint_full/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:48.619924",
+        "verified_at": "2026-11-25T18:58:04.175910",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "2899",
+          "context": "[cohort_a_lint_full] Total scitex-linter violations across 90 capsules",
+          "test": "cohort_a_lint_full"
+        }
+      }
+    },
+    "crossref_n_records": {
+      "claims_json": {
+        "type": "value",
+        "value": "167M",
+        "context": "[exp_scholar_citations] Size of CrossRef-local snapshot",
+        "session_id": null,
+        "output_file": "data/exp_scholar_citations/summary.json",
+        "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "test": "exp_scholar_citations",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "crossref_n_records",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "167M",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_scholar_citations/summary.json",
+        "source_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "registered_at": "2026-11-25T18:42:48.289066",
+        "verified_at": "2026-11-25T18:58:04.184222",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "167M",
+          "context": "[exp_scholar_citations] Size of CrossRef-local snapshot",
+          "test": "exp_scholar_citations"
+        }
+      }
+    },
+    "e2_n_claims": {
+      "claims_json": {
+        "type": "value",
+        "value": "63",
+        "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 claims scored (feasible + infeasible)",
+        "session_id": null,
+        "output_file": "data/paper_e1_e2_slices/summary.json",
+        "output_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "test": "paper_e1_e2_slices",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e2_n_claims",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "63",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e1_e2_slices/summary.json",
+        "source_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "registered_at": "2026-11-25T18:42:50.823872",
+        "verified_at": "2026-11-25T18:58:04.188601",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "63",
+          "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 claims scored (feasible + infeasible)",
+          "test": "paper_e1_e2_slices"
+        }
+      }
+    },
+    "e2_target_minimality": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.90",
+        "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 minimality (fraction)",
+        "session_id": null,
+        "output_file": "data/paper_e1_e2_slices/summary.json",
+        "output_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "test": "paper_e1_e2_slices",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e2_target_minimality",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.90",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e1_e2_slices/summary.json",
+        "source_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "registered_at": "2026-11-25T18:42:51.497319",
+        "verified_at": "2026-11-25T18:58:04.191794",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.90",
+          "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 minimality (fraction)",
+          "test": "paper_e1_e2_slices"
+        }
+      }
+    },
+    "e2_target_size_bytes": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.10",
+        "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 original target, missed: maximum slice/raw bytes (fraction)",
+        "session_id": null,
+        "output_file": "data/paper_e1_e2_slices/summary.json",
+        "output_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "test": "paper_e1_e2_slices",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e2_target_size_bytes",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.10",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e1_e2_slices/summary.json",
+        "source_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "registered_at": "2026-11-25T18:42:51.682612",
+        "verified_at": "2026-11-25T18:58:04.194965",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.10",
+          "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 original target, missed: maximum slice/raw bytes (fraction)",
+          "test": "paper_e1_e2_slices"
+        }
+      }
+    },
+    "e2_target_sufficiency": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.95",
+        "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 sufficiency (fraction)",
+        "session_id": null,
+        "output_file": "data/paper_e1_e2_slices/summary.json",
+        "output_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "test": "paper_e1_e2_slices",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e2_target_sufficiency",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.95",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e1_e2_slices/summary.json",
+        "source_hash": "964f465e465c2a1a69ef2c336af00aa17ca0f6edf9e9b09ab2e7109701d91548",
+        "registered_at": "2026-11-25T18:42:51.868203",
+        "verified_at": "2026-11-25T18:58:04.198141",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.95",
+          "context": "[paper_e1_e2_slices] [dev, clew 0.30.0, batch-2 A3 replay] E2 PROPOSED target: minimum level-1 sufficiency (fraction)",
+          "test": "paper_e1_e2_slices"
+        }
+      }
+    },
+    "e3_n_reached": {
+      "claims_json": {
+        "type": "value",
+        "value": "480",
+        "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] registered claims reached by a planted fault",
+        "session_id": null,
+        "output_file": "data/paper_e3_faults/summary.json",
+        "output_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "test": "paper_e3_faults",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e3_n_reached",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "480",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e3_faults/summary.json",
+        "source_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "registered_at": "2026-11-25T18:42:53.378733",
+        "verified_at": "2026-11-25T18:58:04.205477",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "480",
+          "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] registered claims reached by a planted fault",
+          "test": "paper_e3_faults"
+        }
+      }
+    },
+    "e3_not_checkable": {
+      "claims_json": {
+        "type": "value",
+        "value": "16",
+        "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] reached value claims without a locator, correctly reported not checkable",
+        "session_id": null,
+        "output_file": "data/paper_e3_faults/summary.json",
+        "output_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "test": "paper_e3_faults",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e3_not_checkable",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "16",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e3_faults/summary.json",
+        "source_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "registered_at": "2026-11-25T18:42:53.499428",
+        "verified_at": "2026-11-25T18:58:04.202434",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "16",
+          "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] reached value claims without a locator, correctly reported not checkable",
+          "test": "paper_e3_faults"
+        }
+      }
+    },
+    "e3_reached_correct_frac": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "1.00",
+        "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] fraction of reached registered claims in the correct state (excluding value unchanged)",
+        "session_id": null,
+        "output_file": "data/paper_e3_faults/summary.json",
+        "output_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "test": "paper_e3_faults",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e3_reached_correct_frac",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "1.00",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e3_faults/summary.json",
+        "source_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "registered_at": "2026-11-25T18:42:53.725901",
+        "verified_at": "2026-11-25T18:58:04.208676",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "1.00",
+          "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] fraction of reached registered claims in the correct state (excluding value unchanged)",
+          "test": "paper_e3_faults"
+        }
+      }
+    },
+    "e3_target_detection_pct": {
+      "claims_json": {
+        "type": "value",
+        "value": "95",
+        "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] proposed (not frozen) E3 detection threshold, percent (config/TARGETS.yaml)",
+        "session_id": null,
+        "output_file": "data/paper_e3_faults/summary.json",
+        "output_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "test": "paper_e3_faults",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e3_target_detection_pct",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "95",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e3_faults/summary.json",
+        "source_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "registered_at": "2026-11-25T18:42:53.971734",
+        "verified_at": "2026-11-25T18:58:04.211476",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "95",
+          "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] proposed (not frozen) E3 detection threshold, percent (config/TARGETS.yaml)",
+          "test": "paper_e3_faults"
+        }
+      }
+    },
+    "e3_target_false_alarm_pct": {
+      "claims_json": {
+        "type": "value",
+        "value": "2",
+        "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] proposed (not frozen) E3 false-alarm ceiling, percent (config/TARGETS.yaml)",
+        "session_id": null,
+        "output_file": "data/paper_e3_faults/summary.json",
+        "output_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "test": "paper_e3_faults",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e3_target_false_alarm_pct",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "2",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e3_faults/summary.json",
+        "source_hash": "66299457604ef1b6055866249abb00889be38caebea4641e16aa3bee15545ff4",
+        "registered_at": "2026-11-25T18:42:54.097526",
+        "verified_at": "2026-11-25T18:58:04.214474",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "2",
+          "context": "[paper_e3_faults] [dev, clew 0.34.0, E3 planted faults, seed 20261118] proposed (not frozen) E3 false-alarm ceiling, percent (config/TARGETS.yaml)",
+          "test": "paper_e3_faults"
+        }
+      }
+    },
+    "e5_cost_per_input_1mib_ms_se": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "1.1",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per 1 MiB input, ms: OLS standard error of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_cost_per_input_1mib_ms_se",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "1.1",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:55.705635",
+        "verified_at": "2026-11-25T18:58:04.218849",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "1.1",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per 1 MiB input, ms: OLS standard error of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_cost_per_input_small_ms_se": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "3.4",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per small (1 KiB) input, ms: OLS standard error of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_cost_per_input_small_ms_se",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "3.4",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:56.237649",
+        "verified_at": "2026-11-25T18:58:04.222207",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "3.4",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] recording cost per small (1 KiB) input, ms: OLS standard error of the least-squares (Clew-on x N inputs) interaction over 30 timed runs of the synthetic one-part projects, N = 10, 100, 1000",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_delta_wall_agent": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.76",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 12 agent projects of (Clew-on - Clew-off) wall / sessions",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_delta_wall_agent",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.76",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:56.389531",
+        "verified_at": "2026-11-25T18:58:04.225535",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.76",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 12 agent projects of (Clew-on - Clew-off) wall / sessions",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_delta_wall_probe": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.73",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 14 probe projects of (Clew-on - Clew-off) wall / sessions",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_delta_wall_probe",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.73",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:56.812721",
+        "verified_at": "2026-11-25T18:58:04.228893",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.73",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 14 probe projects of (Clew-on - Clew-off) wall / sessions",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_delta_wall_synthetic": {
+      "claims_json": {
+        "type": "value",
+        "value": "0.78",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 8 synthetic projects of (Clew-on - Clew-off) wall / sessions",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_delta_wall_synthetic",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0.78",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:56.934200",
+        "verified_at": "2026-11-25T18:58:04.232251",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0.78",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] fixed recording cost, seconds per session: median over 8 synthetic projects of (Clew-on - Clew-off) wall / sessions",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_overhead_pct_agent": {
+      "claims_json": {
+        "type": "value",
+        "value": "18.3",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 12 agent projects of full / Clew-off - 1",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_overhead_pct_agent",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "18.3",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:57.057714",
+        "verified_at": "2026-11-25T18:58:04.235584",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "18.3",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 12 agent projects of full / Clew-off - 1",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_overhead_pct_probe": {
+      "claims_json": {
+        "type": "value",
+        "value": "16.5",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 14 probe projects of full / Clew-off - 1",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_overhead_pct_probe",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "16.5",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:57.530718",
+        "verified_at": "2026-11-25T18:58:04.238936",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "16.5",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 14 probe projects of full / Clew-off - 1",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "e5_overhead_pct_synthetic": {
+      "claims_json": {
+        "type": "value",
+        "value": "35.2",
+        "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 8 synthetic projects of full / Clew-off - 1",
+        "session_id": "2026Y-11M-25D-17h26m21s_qPWR",
+        "output_file": "data/paper_e5_cost/summary.json",
+        "output_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "test": "paper_e5_cost",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "e5_overhead_pct_synthetic",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "35.2",
+        "source_session": "2026Y-11M-25D-17h26m21s_qPWR",
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_e5_cost/summary.json",
+        "source_hash": "7487ad4becf058e9204a47a4370510a028b32255b0e610df5b89325a2ae7d524",
+        "registered_at": "2026-11-25T18:42:57.701231",
+        "verified_at": "2026-11-25T18:58:04.242098",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "35.2",
+          "context": "[paper_e5_cost] [dev, clew 0.31.0, E5 overhead run] Clew wall overhead in percent: median over 8 synthetic projects of full / Clew-off - 1",
+          "test": "paper_e5_cost"
+        }
+      }
+    },
+    "figrecipe_n_styles": {
+      "claims_json": {
+        "type": "value",
+        "value": "3",
+        "context": "[exp_06_figrecipe_separation] Distinct style renderings of the same data",
+        "session_id": null,
+        "output_file": "scripts/exp_06_figrecipe_separation_out/data/exp_06_figrecipe_separation/summary.json",
+        "output_hash": "bbc0b763f230b275748291737b5a0fb1e8a80c0da267668ea299415554de7e5d",
+        "test": "exp_06_figrecipe_separation",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "figrecipe_n_styles",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "3",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/scripts/exp_06_figrecipe_separation_out/data/exp_06_figrecipe_separation/summary.json",
+        "source_hash": null,
+        "registered_at": "2026-11-25T18:42:47.570301",
+        "verified_at": "2026-11-25T18:58:04.244873",
+        "status": "missing",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "3",
+          "context": "[exp_06_figrecipe_separation] Distinct style renderings of the same data",
+          "test": "exp_06_figrecipe_separation"
+        }
+      }
+    },
+    "grouper_compression": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "20.0",
+        "context": "[exp_07_grouper_dedup] Compression ratio for pattern-grouped DAG",
+        "session_id": null,
+        "output_file": "data/exp_07_grouper_dedup/summary.json",
+        "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "test": "exp_07_grouper_dedup",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "grouper_compression",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "20.0",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_07_grouper_dedup/summary.json",
+        "source_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "registered_at": "2026-11-25T18:42:47.755982",
+        "verified_at": "2026-11-25T18:58:04.249419",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "20.0",
+          "context": "[exp_07_grouper_dedup] Compression ratio for pattern-grouped DAG",
+          "test": "exp_07_grouper_dedup"
+        }
+      }
+    },
+    "grouper_n_files": {
+      "claims_json": {
+        "type": "value",
+        "value": "60",
+        "context": "[exp_07_grouper_dedup] Per-patient files before grouping",
+        "session_id": null,
+        "output_file": "data/exp_07_grouper_dedup/summary.json",
+        "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "test": "exp_07_grouper_dedup",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "grouper_n_files",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "60",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_07_grouper_dedup/summary.json",
+        "source_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "registered_at": "2026-11-25T18:42:47.628649",
+        "verified_at": "2026-11-25T18:58:04.252518",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "60",
+          "context": "[exp_07_grouper_dedup] Per-patient files before grouping",
+          "test": "exp_07_grouper_dedup"
+        }
+      }
+    },
+    "grouper_n_nodes": {
+      "claims_json": {
+        "type": "value",
+        "value": "3",
+        "context": "[exp_07_grouper_dedup] DAG nodes after pattern grouping",
+        "session_id": null,
+        "output_file": "data/exp_07_grouper_dedup/summary.json",
+        "output_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "test": "exp_07_grouper_dedup",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "grouper_n_nodes",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "3",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_07_grouper_dedup/summary.json",
+        "source_hash": "e2d090ac1242ce6bc8439688a132f87134d87ae160915a1891df651067a53cf4",
+        "registered_at": "2026-11-25T18:42:47.691050",
+        "verified_at": "2026-11-25T18:58:04.255672",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "3",
+          "context": "[exp_07_grouper_dedup] DAG nodes after pattern grouping",
+          "test": "exp_07_grouper_dedup"
+        }
+      }
+    },
+    "n_both_formats": {
+      "claims_json": {
+        "type": "value",
+        "value": "27",
+        "context": "[exp_package_stats] Format extensions supporting both load and save",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_both_formats",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "27",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:46.880869",
+        "verified_at": "2026-11-25T18:58:04.260078",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "27",
+          "context": "[exp_package_stats] Format extensions supporting both load and save",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_format_exts": {
+      "claims_json": {
+        "type": "value",
+        "value": "56",
+        "context": "[exp_package_stats] Total unique format extensions in scitex-io",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_format_exts",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "56",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:46.823561",
+        "verified_at": "2026-11-25T18:58:04.263263",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "56",
+          "context": "[exp_package_stats] Total unique format extensions in scitex-io",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_linter_categories": {
+      "claims_json": {
+        "type": "value",
+        "value": "7",
+        "context": "[exp_package_stats] Rule categories in scitex-linter",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_linter_categories",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "7",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:47.083422",
+        "verified_at": "2026-11-25T18:58:04.266451",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "7",
+          "context": "[exp_package_stats] Rule categories in scitex-linter",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_linter_rules": {
+      "claims_json": {
+        "type": "value",
+        "value": "47",
+        "context": "[exp_package_stats] AST rules in scitex-linter",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_linter_rules",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "47",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:47.032971",
+        "verified_at": "2026-11-25T18:58:04.269616",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "47",
+          "context": "[exp_package_stats] AST rules in scitex-linter",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_load_formats": {
+      "claims_json": {
+        "type": "value",
+        "value": "47",
+        "context": "[exp_package_stats] Format extensions with a registered loader",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_load_formats",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "47",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:46.981771",
+        "verified_at": "2026-11-25T18:58:04.272802",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "47",
+          "context": "[exp_package_stats] Format extensions with a registered loader",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_mcp_tools": {
+      "claims_json": {
+        "type": "value",
+        "value": "311",
+        "context": "[exp_08_mcp_coverage] Total MCP tools across scitex ecosystem",
+        "session_id": null,
+        "output_file": "data/exp_08_mcp_coverage/summary.json",
+        "output_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+        "test": "exp_08_mcp_coverage",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_mcp_tools",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "311",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_08_mcp_coverage/summary.json",
+        "source_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+        "registered_at": "2026-11-25T18:42:47.814525",
+        "verified_at": "2026-11-25T18:58:04.277285",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "311",
+          "context": "[exp_08_mcp_coverage] Total MCP tools across scitex ecosystem",
+          "test": "exp_08_mcp_coverage"
+        }
+      }
+    },
+    "n_roundtrip_pass": {
+      "claims_json": {
+        "type": "value",
+        "value": "19",
+        "context": "[exp_round_trip_io] Extensions passing strict round-trip (19/27)",
+        "session_id": null,
+        "output_file": "data/exp_round_trip_io/summary.json",
+        "output_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+        "test": "exp_round_trip_io",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_roundtrip_pass",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "19",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_round_trip_io/summary.json",
+        "source_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+        "registered_at": "2026-11-25T18:42:47.135343",
+        "verified_at": "2026-11-25T18:58:04.289264",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "19",
+          "context": "[exp_round_trip_io] Extensions passing strict round-trip (19/27)",
+          "test": "exp_round_trip_io"
+        }
+      }
+    },
+    "n_roundtrip_total": {
+      "claims_json": {
+        "type": "value",
+        "value": "27",
+        "context": "[exp_round_trip_io] Total both-load+save extensions tested",
+        "session_id": null,
+        "output_file": "data/exp_round_trip_io/summary.json",
+        "output_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+        "test": "exp_round_trip_io",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_roundtrip_total",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "27",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_round_trip_io/summary.json",
+        "source_hash": "b09526af9d8830cbe7d7a81f99fd29bbc80c11ec54cc39a404ca6fe1b9b50157",
+        "registered_at": "2026-11-25T18:42:47.186648",
+        "verified_at": "2026-11-25T18:58:04.292440",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "27",
+          "context": "[exp_round_trip_io] Total both-load+save extensions tested",
+          "test": "exp_round_trip_io"
+        }
+      }
+    },
+    "n_save_formats": {
+      "claims_json": {
+        "type": "value",
+        "value": "36",
+        "context": "[exp_package_stats] Format extensions with a registered saver",
+        "session_id": null,
+        "output_file": "data/exp_package_stats/summary.json",
+        "output_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "test": "exp_package_stats",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_save_formats",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "36",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_package_stats/summary.json",
+        "source_hash": "ae421e6383b7664d68a9976d7aa0aa090a07c8bf13aa22ed28bc76f6ee079e34",
+        "registered_at": "2026-11-25T18:42:46.930920",
+        "verified_at": "2026-11-25T18:58:04.295569",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "36",
+          "context": "[exp_package_stats] Format extensions with a registered saver",
+          "test": "exp_package_stats"
+        }
+      }
+    },
+    "n_session_patterns": {
+      "claims_json": {
+        "type": "value",
+        "value": "6",
+        "context": "[exp_session_patterns] Session decorator usage patterns tested",
+        "session_id": null,
+        "output_file": "data/exp_session_patterns/summary.json",
+        "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "test": "exp_session_patterns",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_session_patterns",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "6",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_session_patterns/summary.json",
+        "source_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "registered_at": "2026-11-25T18:42:47.241042",
+        "verified_at": "2026-11-25T18:58:04.300027",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "6",
+          "context": "[exp_session_patterns] Session decorator usage patterns tested",
+          "test": "exp_session_patterns"
+        }
+      }
+    },
+    "n_session_runs": {
+      "claims_json": {
+        "type": "value",
+        "value": "18",
+        "context": "[exp_session_patterns] Total session pattern runs (6\u00d73)",
+        "session_id": null,
+        "output_file": "data/exp_session_patterns/summary.json",
+        "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "test": "exp_session_patterns",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_session_runs",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "18",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_session_patterns/summary.json",
+        "source_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "registered_at": "2026-11-25T18:42:47.291876",
+        "verified_at": "2026-11-25T18:58:04.303336",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "18",
+          "context": "[exp_session_patterns] Total session pattern runs (6\u00d73)",
+          "test": "exp_session_patterns"
+        }
+      }
+    },
+    "n_session_structure_ok": {
+      "claims_json": {
+        "type": "value",
+        "value": "18",
+        "context": "[exp_session_patterns] Runs with expected directory structure",
+        "session_id": null,
+        "output_file": "data/exp_session_patterns/summary.json",
+        "output_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "test": "exp_session_patterns",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_session_structure_ok",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "18",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_session_patterns/summary.json",
+        "source_hash": "9f5b65362bc8cc92d46937a2a66509925a4bfa7aa73c262e39b109a05964aab7",
+        "registered_at": "2026-11-25T18:42:47.345769",
+        "verified_at": "2026-11-25T18:58:04.306672",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "18",
+          "context": "[exp_session_patterns] Runs with expected directory structure",
+          "test": "exp_session_patterns"
+        }
+      }
+    },
+    "n_tamper_types": {
+      "claims_json": {
+        "type": "value",
+        "value": "7",
+        "context": "[exp_02_tamper_detection] Tamper categories tested",
+        "session_id": null,
+        "output_file": "data/exp_02_tamper_detection/summary.json",
+        "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "test": "exp_02_tamper_detection",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "n_tamper_types",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "7",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_02_tamper_detection/summary.json",
+        "source_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "registered_at": "2026-11-25T18:42:47.511549",
+        "verified_at": "2026-11-25T18:58:04.311102",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "7",
+          "context": "[exp_02_tamper_detection] Tamper categories tested",
+          "test": "exp_02_tamper_detection"
+        }
+      }
+    },
+    "n_verification_levels": {
+      "claims_json": {
+        "type": "value",
+        "value": "3",
+        "context": "[exp_09_clew_levels] Clew verification levels (L1 cache, L2 sandbox, L3 registry)",
+        "session_id": null,
+        "output_file": "data/exp_09_clew_levels/summary.json",
+        "output_hash": "6b9477f136b2e4d5dc07fb4e93240322bf1d14bcc948d9ffcf39a4bf1cdbd8d6",
+        "test": "exp_09_clew_levels",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_verification_levels",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "3",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_09_clew_levels/summary.json",
+        "source_hash": "6b9477f136b2e4d5dc07fb4e93240322bf1d14bcc948d9ffcf39a4bf1cdbd8d6",
+        "registered_at": "2026-11-25T18:42:47.944205",
+        "verified_at": "2026-11-25T18:58:04.315337",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "3",
+          "context": "[exp_09_clew_levels] Clew verification levels (L1 cache, L2 sandbox, L3 registry)",
+          "test": "exp_09_clew_levels"
+        }
+      }
+    },
+    "n_workflow_stages": {
+      "claims_json": {
+        "type": "value",
+        "value": "N/A",
+        "context": "[exp_08_mcp_coverage] Research workflow stages covered",
+        "session_id": null,
+        "output_file": "data/exp_08_mcp_coverage/summary.json",
+        "output_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+        "test": "exp_08_mcp_coverage",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "n_workflow_stages",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "N/A",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_08_mcp_coverage/summary.json",
+        "source_hash": "078306f3597f8af589ac56d4961c825d9e2e54b8727335720bd3b02f5b697fcf",
+        "registered_at": "2026-11-25T18:42:47.881365",
+        "verified_at": "2026-11-25T18:58:04.318197",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "N/A",
+          "context": "[exp_08_mcp_coverage] Research workflow stages covered",
+          "test": "exp_08_mcp_coverage"
+        }
+      }
+    },
+    "noharm_n_questions": {
+      "claims_json": {
+        "type": "value",
+        "value": "66",
+        "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] scored questions per arm, summed over runs",
+        "session_id": null,
+        "output_file": "data/paper_noharm/summary.json",
+        "output_hash": "983baca4f2305f58241fe7596e2e3ed2fcdda0f5e28d4dd2f5c92adec3d9f81e",
+        "test": "paper_noharm",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "noharm_n_questions",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "66",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_noharm/summary.json",
+        "source_hash": "983baca4f2305f58241fe7596e2e3ed2fcdda0f5e28d4dd2f5c92adec3d9f81e",
+        "registered_at": "2026-11-25T18:43:00.092700",
+        "verified_at": "2026-11-25T18:58:04.281612",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "66",
+          "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] scored questions per arm, summed over runs",
+          "test": "paper_noharm"
+        }
+      }
+    },
+    "noharm_n_runs_per_arm": {
+      "claims_json": {
+        "type": "value",
+        "value": "12",
+        "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] runs per arm (projects x repeats)",
+        "session_id": null,
+        "output_file": "data/paper_noharm/summary.json",
+        "output_hash": "983baca4f2305f58241fe7596e2e3ed2fcdda0f5e28d4dd2f5c92adec3d9f81e",
+        "test": "paper_noharm",
+        "whitelist": false
+      },
+      "clew_store": {
+        "claim_id": "noharm_n_runs_per_arm",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "12",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/paper_noharm/summary.json",
+        "source_hash": "983baca4f2305f58241fe7596e2e3ed2fcdda0f5e28d4dd2f5c92adec3d9f81e",
+        "registered_at": "2026-11-25T18:43:00.498142",
+        "verified_at": "2026-11-25T18:58:04.284809",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "12",
+          "context": "[paper_noharm] [dev, batch-2 capsules, A0 plain vs A3 SciTeX] runs per arm (projects x repeats)",
+          "test": "paper_noharm"
+        }
+      }
+    },
+    "refs_contradicted": {
+      "claims_json": {
+        "type": "value",
+        "value": "0",
+        "context": "[exp_scholar_citations] References with bib entry actively disagreeing with canonical record",
+        "session_id": null,
+        "output_file": "data/exp_scholar_citations/summary.json",
+        "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "test": "exp_scholar_citations",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "refs_contradicted",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "0",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_scholar_citations/summary.json",
+        "source_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "registered_at": "2026-11-25T18:42:48.218163",
+        "verified_at": "2026-11-25T18:58:04.325000",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "0",
+          "context": "[exp_scholar_citations] References with bib entry actively disagreeing with canonical record",
+          "test": "exp_scholar_citations"
+        }
+      }
+    },
+    "refs_total": {
+      "claims_json": {
+        "type": "value",
+        "value": "225",
+        "context": "[exp_scholar_citations] Total \\citep{} entries in bibliography",
+        "session_id": null,
+        "output_file": "data/exp_scholar_citations/summary.json",
+        "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "test": "exp_scholar_citations",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "refs_total",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "225",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_scholar_citations/summary.json",
+        "source_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "registered_at": "2026-11-25T18:42:48.011815",
+        "verified_at": "2026-11-25T18:58:04.331168",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "225",
+          "context": "[exp_scholar_citations] Total \\citep{} entries in bibliography",
+          "test": "exp_scholar_citations"
+        }
+      }
+    },
+    "refs_unverifiable": {
+      "claims_json": {
+        "type": "value",
+        "value": "55",
+        "context": "[exp_scholar_citations] References not in CrossRef-local (preprints, editorials, chapters) \u2014 absence \u2260 fabrication",
+        "session_id": null,
+        "output_file": "data/exp_scholar_citations/summary.json",
+        "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "test": "exp_scholar_citations",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "refs_unverifiable",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "55",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_scholar_citations/summary.json",
+        "source_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "registered_at": "2026-11-25T18:42:48.147693",
+        "verified_at": "2026-11-25T18:58:04.337405",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "55",
+          "context": "[exp_scholar_citations] References not in CrossRef-local (preprints, editorials, chapters) \u2014 absence \u2260 fabrication",
+          "test": "exp_scholar_citations"
+        }
+      }
+    },
+    "refs_verified": {
+      "claims_json": {
+        "type": "value",
+        "value": "170",
+        "context": "[exp_scholar_citations] References resolved in CrossRef-local with no bib-vs-canonical disagreement",
+        "session_id": null,
+        "output_file": "data/exp_scholar_citations/summary.json",
+        "output_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "test": "exp_scholar_citations",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "refs_verified",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "170",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_scholar_citations/summary.json",
+        "source_hash": "20687644890066b8aba267e6a16accdb3e1b9b1867dbccaaea243469db545514",
+        "registered_at": "2026-11-25T18:42:48.080186",
+        "verified_at": "2026-11-25T18:58:04.343444",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "170",
+          "context": "[exp_scholar_citations] References resolved in CrossRef-local with no bib-vs-canonical disagreement",
+          "test": "exp_scholar_citations"
+        }
+      }
+    },
+    "tamper_accuracy": {
+      "claims_json": {
+        "type": "statistic",
+        "value": "1.00",
+        "context": "[exp_02_tamper_detection] Tamper classification accuracy (30 TP + 5 TN out of 35)",
+        "session_id": null,
+        "output_file": "data/exp_02_tamper_detection/summary.json",
+        "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "test": "exp_02_tamper_detection",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "tamper_accuracy",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "statistic",
+        "claim_value": "1.00",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_02_tamper_detection/summary.json",
+        "source_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "registered_at": "2026-11-25T18:42:47.457049",
+        "verified_at": "2026-11-25T18:58:04.346567",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "statistic",
+          "value": "1.00",
+          "context": "[exp_02_tamper_detection] Tamper classification accuracy (30 TP + 5 TN out of 35)",
+          "test": "exp_02_tamper_detection"
+        }
+      }
+    },
+    "tamper_total_trials": {
+      "claims_json": {
+        "type": "value",
+        "value": "35",
+        "context": "[exp_02_tamper_detection] Total tamper detection trials",
+        "session_id": null,
+        "output_file": "data/exp_02_tamper_detection/summary.json",
+        "output_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "test": "exp_02_tamper_detection",
+        "whitelist": true
+      },
+      "clew_store": {
+        "claim_id": "tamper_total_trials",
+        "file_path": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/.scitex/writer/00_shared/claims.json",
+        "line_number": null,
+        "claim_type": "value",
+        "claim_value": "35",
+        "source_session": null,
+        "source_file": "/home/ywatanabe/proj/paper-scitex-clew/.worktrees/agent-a1667dd36b3befda9/data/exp_02_tamper_detection/summary.json",
+        "source_hash": "701ea380caad5827b276777c8f5a854f24b4b0baeb4c3bfad58af451f17b060b",
+        "registered_at": "2026-11-25T18:42:47.403940",
+        "verified_at": "2026-11-25T18:58:04.349718",
+        "status": "suspect",
+        "value": null,
+        "source_keys": null,
+        "tolerance": null,
+        "metadata": {
+          "schema": "scitex-writer-claim/2",
+          "type": "value",
+          "value": "35",
+          "context": "[exp_02_tamper_detection] Total tamper detection trials",
+          "test": "exp_02_tamper_detection"
+        }
+      }
+    }
+  }
+}

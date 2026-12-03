@@ -1,0 +1,9 @@
+{
+ "purpose": "a claim registered mid-session on an output inside the session's own run directory",
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "claim_source_contains": "/FINISHED_SUCCESS/"
+ }
+}

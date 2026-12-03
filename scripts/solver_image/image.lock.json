@@ -1,0 +1,31 @@
+{
+ "agent_venv": {
+  "lock_sha256_in_image": "39b030cb0f9d614902550122c66948d1bdf9672c20ec0afd0c185adfa47f1e28",
+  "python": "/opt/venv-agent/bin/python",
+  "python_version": "3.12.3"
+ },
+ "base": {
+  "origin": "sac-v0.39.3:apptainer-base.def (built 2026-11-17; SAC 0.40.1 pins the same Hermes commit e9533b0e)",
+  "path": "/scratch/ywatanabe/paper-scitex-clew-runs/solver-images/base/sac-base/sac-base-2026-1117-192905.sif",
+  "sac_tag": "v0.39.3",
+  "sha256": "dfc74acd18eb62cc630f5442c8a5e9de821accc30ce588dbe139b1e367e7c9e9"
+ },
+ "hermes_commit": "e9533b0e43c2f2d8b1f6a4606db52f86481fc083",
+ "hermes_version": "0.0.0",
+ "image": "solver-02971f1db8e4.sif",
+ "image_path": "/scratch/ywatanabe/stx-oneshot-sac/images/solver-02971f1db8e4.sif",
+ "image_sha256": "0522ecdd8c9e7801316ef0e22c3a21df9d17b822f129a2bc5368f2e037984fc9",
+ "key_packages": {
+  "scitex": "2.30.8",
+  "scitex-clew": "0.38.1",
+  "scitex-dev": "0.68.1",
+  "scitex-io": "0.7.0",
+  "scitex-live-paper": "0.4.0",
+  "scitex-logging": "0.2.5",
+  "scitex-sdk": "0.3.24",
+  "scitex-session": "0.7.0",
+  "scitex-ui": "0.23.1"
+ },
+ "lock_sha256": "39b030cb0f9d614902550122c66948d1bdf9672c20ec0afd0c185adfa47f1e28",
+ "solver_def_sha256": "54788e7bf76c65a4510dfdbcd1db43f8f41eec5d7aeeb94c5c89fae60c5103b4"
+}

@@ -1,0 +1,13 @@
+%% -*- coding: utf-8 -*-
+%% File: abstract.tex
+%% Written last (2026-11-25, step 5), from the claims that hold; revised for
+%% register and length 2026-11-26, and cut to <= 250 words (texcount) the same
+%% day. Every number is a \vclaim; every value is a
+%% development value.
+
+\begin{abstract}
+  \pdfbookmark[1]{Abstract}{abstract}
+Artificial intelligence (AI) agents and researchers now produce analyses faster than these can be checked, and verifying one published number often requires reading unrelated code and files. SciTeX tools for Python record each analysis step as an input $\rightarrow$ program $\rightarrow$ output triplet during normal use, without explicit recording calls. Clew traces a manuscript claim back to its source data. Clew returns the contributing inputs, programs and outputs as a directed acyclic graph, or \emph{slice}, and checks the claim against the recorded hashes. Clew establishes provenance (that a number derives, unchanged, from the stated code and data), not scientific correctness. All results are development values, from projects written by an AI agent while the tools were revised; a later time-split test will be confirmatory. Against an independent system-call trace, recording showed mean per-script recall \vclaim{e1_recall_mean} and precision \vclaim{e1_precision_mean} (E1). Re-executing only a claim's slice reproduced \vclaim{e2_sufficiency} replayable claims, and \vclaim{e2_minimality_frac} of slice nodes were necessary; slices held a median \vclaim{e2_size_files_median} of the files a reviewer would open but were not small in bytes (E2). Under planted faults, Clew reported \vclaim{e3_reached_correct} affected claims correctly as not supported, and none as supported (E3). Recording added \vclaim{e5_delta_wall_min}--\vclaim{e5_delta_wall_max}~s per session, exceeding the $\leq$\,\vclaim{e5_target_overhead_pct}\,\% wall-time target for short sessions (E5). A reviewer study (E4) is pending. Every reported number is a registered claim that readers can verify.
+\end{abstract}
+
+%%%% EOF

@@ -1,0 +1,39 @@
+graph TD
+    S1["step1_generate<br/>seed=42, n=200"]
+    S2["step2_process<br/>window=15"]
+    S3["step3_visualize<br/>scatter + line"]
+
+    D_pipeline_output_csv[("pipeline_output.csv<br/>hash: 13362cc351e5...")]
+    D_pipeline_output_json[("pipeline_output.json<br/>hash: 81a41e147649...")]
+    D_pipeline_output_png[("pipeline_output.png<br/>hash: d61fff5e0c76...")]
+    D_pipeline_output_hitmap_png[("pipeline_output_hitmap.png<br/>hash: 4251b395d8a4...")]
+    D_plot_000_x_csv[("plot_000_x.csv<br/>hash: b118774d8b2a...")]
+    D_plot_000_y_csv[("plot_000_y.csv<br/>hash: cd101eb54672...")]
+    D_processed_data_csv[("processed_data.csv<br/>hash: b7435b5b9d8b...")]
+    D_raw_data_npy[("raw_data.npy<br/>hash: 8ad678fcc7ab...")]
+    D_scatter_000_x_csv[("scatter_000_x.csv<br/>hash: 2e9d31cd9f37...")]
+    D_scatter_000_y_csv[("scatter_000_y.csv<br/>hash: 7b06f7f97197...")]
+    D_stats_json[("stats.json<br/>hash: b5f73cedcf2e...")]
+
+    S1 --> D_raw_data_npy
+    D_raw_data_npy --> S2
+    S2 --> D_processed_data_csv
+    S2 --> D_stats_json
+    D_raw_data_npy --> S3
+    D_processed_data_csv --> S3
+    S3 --> D_pipeline_output_png
+
+    classDef step fill:#FF6B6B,stroke:#333,color:#fff
+    classDef data fill:#4ECDC4,stroke:#333,color:#fff
+    class S1,S2,S3 step
+    class D_raw_data_npy data
+    class D_processed_data_csv data
+    class D_stats_json data
+    class D_pipeline_output_csv data
+    class D_pipeline_output_json data
+    class D_pipeline_output_hitmap_png data
+    class D_pipeline_output_png data
+    class D_scatter_000_x_csv data
+    class D_plot_000_y_csv data
+    class D_scatter_000_y_csv data
+    class D_plot_000_x_csv data

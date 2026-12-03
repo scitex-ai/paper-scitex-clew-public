@@ -1,0 +1,86 @@
+[
+    {
+        "source_key": "Balan2025_DAG",
+        "identifier": "10.48550/arXiv.2503.22573",
+        "title": "A framework for cryptographic verifiability of end-to-end {AI} pipelines",
+        "status": "unverifiable",
+        "issues": [
+            "DOI not found in database"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    },
+    {
+        "source_key": "AIBOM2026",
+        "identifier": null,
+        "title": "Operationalising {AI} bills of materials for verifiable {AI} provenance",
+        "status": "unverifiable",
+        "issues": [
+            "No valid DOI found"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    },
+    {
+        "source_key": "DeScAI2025",
+        "identifier": null,
+        "title": "The {DeScAI} framework: A five-stratum analysis of decentralized science projects",
+        "status": "unverifiable",
+        "issues": [
+            "No valid DOI found"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    },
+    {
+        "source_key": "Kaal2024",
+        "identifier": null,
+        "title": "A {DAG}-based framework for auditing {AI} agent behavior",
+        "status": "unverifiable",
+        "issues": [
+            "No valid DOI found"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    },
+    {
+        "source_key": "Kapoor2024_Leakage",
+        "identifier": "10.1016/j.patter.2023.100804",
+        "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+        "status": "verified",
+        "issues": [
+            "Missing abstract in database"
+        ],
+        "resolution_hash": "03f4ed9769d46d48836647752b8f5fe7215e6eb1a17d8eac6f5e45a833c719c9",
+        "snapshot_version": "crossref-local:2026-04-18",
+        "backend": "crossref-local"
+    },
+    {
+        "source_key": "NatureEditorial2024_Reproducibility",
+        "identifier": null,
+        "title": "Editorial: {AI}-generated science demands a new layer of verification",
+        "status": "unverifiable",
+        "issues": [
+            "No valid DOI found"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    },
+    {
+        "source_key": "Thorp2025_Transparency",
+        "identifier": null,
+        "title": "Resisting {AI} slop",
+        "status": "unverifiable",
+        "issues": [
+            "No valid DOI found"
+        ],
+        "resolution_hash": null,
+        "snapshot_version": null,
+        "backend": null
+    }
+]

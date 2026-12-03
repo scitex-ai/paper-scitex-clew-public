@@ -1,0 +1,9 @@
+# Evidence files cited by claims.json that are accepted WITHOUT a recorded
+# clew session or a declared producer script (incident 4).
+#
+# Format: one `<repo-relative output_file>: <reason>` per line. An empty
+# reason is rejected. Adding a line is a decision to ship a number nothing
+# can regenerate; it must be argued in the PR that adds it and approved by
+# the researcher. `python -m scripts._enforce evidence` reads this file.
+#
+# Intentionally empty: no evidence file has been reviewed for an exception yet.

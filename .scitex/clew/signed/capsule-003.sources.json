@@ -1,0 +1,25 @@
+{
+  "schema": "sources-1.0",
+  "signature": {
+    "algo": "ed25519",
+    "sig": "S7M+YtfjvfrR9/0KY8PSnzo3ocleiEFCGahAmnf/9WrMWqSJe4iMjZcP7DY+tg3+JsA1EDOGU06CsHnN88qtCA=="
+  },
+  "sources": [
+    {
+      "path": "/input/input/data/ensemble/1.h5",
+      "sha256": "c9b36bf154004597c3630f4d148a1611d26ba151d60223adaae99199b94c6fdd"
+    },
+    {
+      "path": "/input/input/data/ensemble/2.h5",
+      "sha256": "4e9d87da250dd5ea8e8ed90be73dd7d22cdfde164b25c5d1b93d95c87dbbf393"
+    },
+    {
+      "path": "/input/input/data/ensemble/3.h5",
+      "sha256": "d9094a6f157f26bf162cc81599cc122f75644597f082863d8b161fab856fc3e1"
+    },
+    {
+      "path": "/input/input/data/normal_train.csv",
+      "sha256": "c8cf1f0038f52f0918eaa29b7d16a1fe34e109231e324de62e2ace720a20e626"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+arm,stratum,n_pass,n_total,rate,ci_lo,ci_hi
+scitex,all-Q,66,67,0.9851,0.9202,0.9974
+plain,all-Q,66,67,0.9851,0.9202,0.9974
+scitex,text-Q,57,57,1.0000,0.9369,1.0000
+plain,text-Q,57,57,1.0000,0.9369,1.0000
+scitex,figure-Q,9,10,0.9000,0.5958,0.9821
+plain,figure-Q,9,10,0.9000,0.5958,0.9821

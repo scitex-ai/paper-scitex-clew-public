@@ -1,0 +1,47 @@
+{
+  "ts": "2026-05-31T19:47:28+00:00",
+  "total_rows": 101,
+  "before_status_counts": {
+    "<poller-format>": 12,
+    "ok": 41,
+    "no-claims": 31,
+    "timeout": 17
+  },
+  "after_status_counts": {
+    "ok": 53,
+    "context-exceeded": 31,
+    "timeout": 17
+  },
+  "reclassification_provenance": {
+    "poller-format-ok-only-emitter": 12,
+    "driver-format-ok": 41,
+    "heuristic-no-claims-after-scratch-wipe": 31,
+    "driver-format-timeout": 17
+  },
+  "per_cohort_arm_status": {
+    "A|plain|context-exceeded": 3,
+    "A|plain|ok": 17,
+    "A|scitex|context-exceeded": 2,
+    "A|scitex|ok": 14,
+    "B|plain|context-exceeded": 7,
+    "B|plain|ok": 9,
+    "B|plain|timeout": 4,
+    "B|scitex|context-exceeded": 8,
+    "B|scitex|ok": 8,
+    "B|scitex|timeout": 4,
+    "C|plain|context-exceeded": 3,
+    "C|plain|timeout": 1,
+    "C|scitex|context-exceeded": 8,
+    "C|scitex|ok": 5,
+    "C|scitex|timeout": 8
+  },
+  "valid_statuses": [
+    "abstain",
+    "bad-json",
+    "context-exceeded",
+    "error",
+    "ok",
+    "timeout"
+  ],
+  "scratch_wiped_so_no_solver_jsonl_for_heuristic_rows": "see provenance counts for heuristic-no-claims-after-scratch-wipe"
+}

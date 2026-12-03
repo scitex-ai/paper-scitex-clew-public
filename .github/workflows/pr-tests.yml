@@ -1,0 +1,123 @@
+name: pr-tests
+
+# PR gate on EVERY PR into develop/main, docs-only PRs included (no path
+# filters: a skipped workflow reports nothing, so a docs-only PR used to merge
+# with no check at all; see docs/ENFORCEMENT.md, incident 9). Three jobs, each
+# always reports:
+#
+#   pytest-on-ubuntu-py3-12  the paper's test suite (`make test`), incl. the
+#                            claim-id, secret-hygiene, env-allowlist,
+#                            quarantine and enforcement tests.
+#   repo-checks              `make check`: the enforcement reports (levels in
+#                            config/enforcement.yaml) + the docs link check.
+#   lint-ratchet             scitex-dev linter vs config/lint-baseline.json
+#                            (shrink-only; fails on any new error-level finding,
+#                            and if the PR raises the baseline vs the base).
+#
+# Same environment as the local `make test`: a uv venv on Python 3.12 synced
+# exactly from requirements-dev.lock. Tests that need host-only infrastructure
+# (the private Postgres, Spartan, apptainer, the solver image, staged datasets
+# under /scratch) skip with an explicit reason; `-rs` prints every skip reason.
+#
+# Every command runs through .github/ci/native-job.sh: `env -i` with a curated
+# environment and job-owned HOME/TMPDIR under $RUNNER_TEMP.
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    name: pytest-on-ubuntu-py3-12
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install strace
+        # The capture-recall tests trace real processes; without strace they
+        # would skip ("strace not installed") and the gate would not cover them.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends strace
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements-dev.lock
+      - name: Set up Python 3.12 (uv-managed)
+        run: .github/ci/native-job.sh uv python install 3.12
+      - name: Create test venv from requirements-dev.lock
+        run: |
+          .github/ci/native-job.sh uv venv --python 3.12 .venv
+          .github/ci/native-job.sh uv pip sync --python .venv/bin/python requirements-dev.lock
+      - name: Run tests
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          .github/ci/native-job.sh .venv/bin/python -m pytest "$PWD/tests" -rs -p no:cacheprovider
+
+  repo-checks:
+    name: repo-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements-dev.lock
+      - name: Set up Python 3.12 (uv-managed)
+        run: .github/ci/native-job.sh uv python install 3.12
+      - name: Create venv from requirements-dev.lock
+        # The evidence report imports the claim spec table (scripts/_register_claims).
+        run: |
+          .github/ci/native-job.sh uv venv --python 3.12 .venv
+          .github/ci/native-job.sh uv pip sync --python .venv/bin/python requirements-dev.lock
+      - name: Enforcement reports (make check-reports)
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          .github/ci/native-job.sh make --no-print-directory check-reports PAPER_PYTHON="$PWD/.venv/bin/python"
+
+  lint-ratchet:
+    name: lint-ratchet
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements-dev.lock
+      - name: Set up Python 3.12 (uv-managed)
+        run: .github/ci/native-job.sh uv python install 3.12
+      - name: Create venv from requirements-dev.lock (pins scitex-dev)
+        run: |
+          .github/ci/native-job.sh uv venv --python 3.12 .venv
+          .github/ci/native-job.sh uv pip sync --python .venv/bin/python requirements-dev.lock
+      - name: No error-level finding above the baseline
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          .github/ci/native-job.sh make --no-print-directory lint-ratchet PAPER_PYTHON="$PWD/.venv/bin/python"
+      - name: The PR does not raise the baseline
+        if: github.event_name == 'pull_request'
+        run: |
+          export PATH="$PWD/.venv/bin:$PATH"
+          .github/ci/native-job.sh .venv/bin/python -m scripts._enforce lint-compare "origin/${{ github.base_ref }}"

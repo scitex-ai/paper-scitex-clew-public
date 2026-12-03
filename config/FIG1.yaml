@@ -1,0 +1,43 @@
+# Timestamp: "2026-11-25"
+# File: ./config/FIG1.yaml
+#
+# Fig. 1 (the running example), drawn by scripts/paper/plot_fig1_running_example.py.
+# Auto-loaded into CONFIG.FIG1 by @stx.session (sibling of PATH.yaml).
+#
+# The running example is chosen by the manuscript revision plan, section 4
+# (docs/manuscript-revision-plan.md): the paper's E3 headline claim, followed
+# through sections 1, 2 / Box 1, 5.3 and the Discussion. Its value changes after
+# the post-freeze run; the id does not.
+
+FIG1:
+
+  CLAIM_ID: "e3_reached_correct"
+
+  ## Width of the composed figure in mm = the width the manuscript template
+  ## includes it at, so LaTeX places it at 100 % and the SCITEX font sizes
+  ## (6-8 pt) print as drawn. scitex-writer emits every figure as
+  ## \includegraphics[width=0.9\textwidth,keepaspectratio] (paper/scripts/shell/
+  ## modules/process_figures_modules/04_compilation.src), and the elsarticle
+  ## preprint class sets \textwidth = 390 pt (manuscript.log, geometry report):
+  ## 0.9 x 390 pt = 351 pt = 123.36 mm. A wider figure is scaled down (at
+  ## 170.6 mm, to 72 %: 7 pt printed as 5 pt). The script fails if the saved
+  ## figure is not this wide.
+  FIGURE_WIDTH_MM: 123.36
+  CROP_MARGIN_MM: 1.0             # figrecipe saves a panel as content + this margin on each side
+  MARGIN_MM: 1.0                  # white margin left around the composed content (about)
+
+  ## Panel sizes in mm. Panel A spans the figure width; panel B sits below it.
+  ## fr.compose places each panel at the size it was rendered at (no rescale).
+  DPI: 300
+  PANEL_A_HEIGHT_MM: 57.5        # slice graph (figrecipe Diagram, mm coordinates)
+  PANEL_A_EDGE_MM: 2.0            # box edge to panel edge (keeps the box stroke on canvas)
+  PANEL_B_AXES_MM: [36, 20]      # each of the two axes (files, MB), side by side
+  GAP_MM: 2                       # between panel A and panel B's label row
+  LABEL_MM: 7                     # room left of and above each panel for its label (fr.compose
+                                  # sets it 2 % of the canvas above the panel; 10 pt tall)
+
+  ## Captions recorded in the figure recipes (manuscript mode: not drawn; the
+  ## manuscript typesets 01_running_example.tex, whose numbers are claims).
+  CAPTION_A: "The level-1 slice of the running-example claim: the recorded run, its inputs grouped by kind, its kept output and the output dropped at level 1."
+  CAPTION_B: "Files and size in MB, on log axes, of the archived run directory of the planted-fault experiment and of the claim's slice at levels 0 and 1."
+  CAPTION: "One claim, its slice, and the material it replaces (development values). A, the level-1 slice of the running-example claim. B, files and size of the archived run directory and of the slice at levels 0 and 1."

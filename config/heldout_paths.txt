@@ -1,0 +1,32 @@
+# Held-out material (incident 5). One Python regex per line, searched in a
+# path or a command string. Agents developing on cohort A must not read,
+# search or list anything matching these.
+#
+# Sources: _skills/paper-scitex-clew/SKILL.md ("Cohorts B and C are held out
+# during A-side development: do not inspect their content, oracle answers, or
+# failures"), docs/README.md (benchmark notes), docs/COHORT_LAYOUT.md (paths),
+# AGENTS.md (post-freeze test material).
+#
+# Used by: .claude/hooks/paper/deny_heldout_access.py (Claude PreToolUse),
+# scripts/_enforce/_heldout.py (CI reference report), and the evidence report.
+#
+# Post-freeze material: the freeze date T is not set yet (docs/hypotheses.md
+# "Next"). When it is, add the post-T material's paths below this block.
+
+# Cohort B (BixBench) and cohort C (BioMysteryBench) data, staged or extracted.
+cohort_b_bixbench
+cohort_c_biomysterybench
+# Per-cohort capsule lists and ids.
+scripts/cohorts/b_bixbench
+scripts/cohorts/c_biomysterybench
+# Run outputs and per-capsule agent dirs.
+(^|[/\s'"=])runs/cohort_[bc]([_/\s'"]|$)
+(^|[/\s'"=])agents/cohort_[bc]([_/\s'"]|$)
+# Upstream snapshots (HF cache layout) and oracle answer keys.
+datasets--futurehouse--BixBench
+datasets--Anthropic--BioMysteryBench
+(?i)\.scitex/oracles/cohort_[bc]
+# Dated benchmark notes for the held-out cohorts.
+docs/benchmark_datasets/02_bixbench\.md
+docs/benchmark_datasets/03_biomysterybench\.md
+docs/benchmark_datasets/bixbench_kernelspec_audit\.csv

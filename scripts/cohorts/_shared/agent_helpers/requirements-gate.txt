@@ -1,0 +1,23 @@
+# Submission-gate runtime dependencies (submission-gate PR, 2026-07-04).
+#
+# The cohort pre-submission GATE (`scitex-dev gate --stage=pre-submission`,
+# run by scripts/cohorts/_shared/prompts/clew_submit.py) is a plugin
+# federation: scitex-dev owns the CLI + aggregation and discovers each
+# leaf's checks via `importlib.metadata` entry points under the
+# `scitex_dev.gate.checks` group.
+#
+# LOAD-BEARING: all three MUST install in the SAME environment as
+# scitex-dev (the solver SIF's /opt/venv-sac, or the host-src overlay
+# binds). The gate discovers leaf checks via `scitex_dev.gate.checks`
+# entry points IN THAT ENV — if scitex-clew or scitex-dataset is absent
+# there, its check never registers and the gate is silently
+# HALF-ENFORCED. clew_submit.py fails closed in that case, and the
+# pre-run `verify_gate_available.sh` aborts the launch (enforce-set ⊆
+# `--list`), but the RIGHT fix is to install all three together here.
+#
+# Floors CONFIRMED live on PyPI (scitex-dev, 2026-07-04): these are the
+# versions whose entry points ship the gate CLI + the two leaf checks
+# (clew-source-reachability / dataset-submission-format).
+scitex-dev>=0.26.0
+scitex-clew>=0.9.0
+scitex-dataset>=0.7.0

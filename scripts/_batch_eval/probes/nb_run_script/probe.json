@@ -1,0 +1,9 @@
+{
+ "purpose": "a notebook executed headless (nbconvert) that %runs a project @session script",
+ "steps": [{"argv": ["-m", "nbconvert", "--to", "notebook", "--execute", "--stdout", "notebooks/driver.ipynb"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"files_include": ["notebooks/driver.ipynb", "scripts/compute.py", "data/x.csv"]}
+ }
+}

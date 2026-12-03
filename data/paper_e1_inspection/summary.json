@@ -1,0 +1,31 @@
+{
+    "experiment": "paper_e1_inspection",
+    "material": "development (archived pilot replays)",
+    "n_replays": 2,
+    "n_missed": 7,
+    "per_replay": {
+        "p2d-A3-p2-r1-fixed": {
+            "tp": 17,
+            "fn": 5,
+            "fp": 0
+        },
+        "inputtree2-A3-p3-r1": {
+            "tp": 7,
+            "fn": 2,
+            "fp": 0
+        }
+    },
+    "provenance": {
+        "replay_dirs": [
+            "/scratch/ywatanabe/paper-scitex-clew-runs/2026-11-19-live-pilot-2/solver/replay/p2d-A3-p2-r1-fixed",
+            "/scratch/ywatanabe/paper-scitex-clew-runs/2026-11-19-live-pilot-2/e1-rescore/inputtree2-A3-p3-r1"
+        ],
+        "score_file": "evaluation/e1.json",
+        "inspection_doc": "docs/dev-runs/2026-11-20-e1-read-attribution.md",
+        "config_key": "CONFIG.DEV_RUNS.DEV_RUNS.E1_INSPECTED (config/DEV_RUNS.yaml)",
+        "producer_versions": {
+            "scitex": "2.30.8",
+            "scitex_clew": "0.38.1"
+        }
+    }
+}

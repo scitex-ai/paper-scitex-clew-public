@@ -1,0 +1,156 @@
+#!/bin/bash
+# scripts/cohorts/_shared/launcher/clew-srun
+#
+# Thin wrapper for `srun --overlap` that enforces `bash -lc` (login
+# shell) inside the SLURM step. Eliminates the bare-srun-bash class
+# of cohort-side failures from the 2026-06-06 wrapper-retry session:
+#
+#   - retry #2: `module` absent in non-login bash → preamble's
+#     module-load if-block silently no-ops.
+#   - retry #3: Spartan Lmod module name is `Apptainer` (capital A),
+#     `apptainer` (lowercase) silently no-ops.
+#   - retry #4: bare bash skips operator `~/.bashrc`, so sac CLI from
+#     `~/.env-3.11/bin` is invisible.
+#
+# Items 1-2 of the cohort-infra hardening series (PR #100/#101) made
+# the PREAMBLE resilient against these; item 6 (this PR) makes the
+# WRAPPER call site enforce `bash -lc` so operators never have to
+# remember the `-l` flag themselves.
+#
+# Usage:
+#   clew-srun [--jobid N] [--pty] [-h|--help] [--] <command...>
+#
+#   --jobid N     SLURM jobid to attach to via --overlap. Default
+#                 $CLEW_DEFAULT_JOBID. FATAL if neither flag nor env
+#                 var is set.
+#   --pty         Add `--pty` to srun for interactive use. Default
+#                 non-interactive.
+#   -h, --help    Print this usage and exit 0.
+#   --            End of clew-srun options; everything after is the
+#                 command to run.
+#
+#   <command...>  The command to execute inside the SLURM step's
+#                 `bash -lc`. Wrapped as a single string so shell
+#                 substitutions evaluate inside the login shell on the
+#                 compute node, NOT on the login node.
+#
+# Env:
+#   CLEW_DEFAULT_JOBID     SLURM jobid for --overlap, used when
+#                          --jobid is not passed.
+#   CLEW_SRUN_BIN          Path to srun binary. Default: `srun`
+#                          (relies on PATH). Override for tests.
+#
+# Examples:
+#   # Run the cohort de-risk inside the CPU 64c reservation:
+#   CLEW_DEFAULT_JOBID=25666082 clew-srun -- bash \
+#       $PAPER_SCITEX_CLEW_ROOT/scripts/cohorts/_shared/launcher/spartan_preamble.sh
+#
+#   # Attach an interactive shell to the 2xH100 vLLM holder:
+#   clew-srun --jobid 25666081 --pty -- bash
+#
+#   # One-off probe (curl through the LiteLLM tunnel from a compute
+#   # node):
+#   clew-srun --jobid 25666082 -- curl -sS \
+#       http://127.0.0.1:4000/v1/models
+#
+# Exit codes:
+#   0    srun completed (the wrapped command's exit code is preserved).
+#   1    usage error / missing jobid.
+#   *    the underlying srun's exit code on failure (preserved as-is).
+
+set -euo pipefail
+
+# ----------------------------------------------------------------------
+# Arg parsing
+# ----------------------------------------------------------------------
+
+JOBID="${CLEW_DEFAULT_JOBID:-}"
+USE_PTY=0
+COMMAND=()
+
+usage() {
+    sed -n '2,/^set -euo/p' "$0" | sed '/^set -euo/d; s/^# \?//'
+}
+
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --jobid)
+            if [ $# -lt 2 ]; then
+                echo "clew-srun: --jobid requires an argument" >&2
+                exit 1
+            fi
+            JOBID="$2"
+            shift 2
+            ;;
+        --jobid=*)
+            JOBID="${1#--jobid=}"
+            shift
+            ;;
+        --pty)
+            USE_PTY=1
+            shift
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        --)
+            shift
+            COMMAND=("$@")
+            break
+            ;;
+        --*)
+            echo "clew-srun: unknown option: $1" >&2
+            echo "  run \`clew-srun --help\` for usage" >&2
+            exit 1
+            ;;
+        *)
+            COMMAND=("$@")
+            break
+            ;;
+    esac
+done
+
+if [ -z "${JOBID}" ]; then
+    echo "clew-srun: jobid required (pass --jobid N or export CLEW_DEFAULT_JOBID)" >&2
+    exit 1
+fi
+
+if [ "${#COMMAND[@]}" -eq 0 ]; then
+    echo "clew-srun: no command provided" >&2
+    echo "  use \`clew-srun --jobid N -- <command...>\`" >&2
+    exit 1
+fi
+
+# ----------------------------------------------------------------------
+# Build & exec the srun
+#
+# Join COMMAND into a single string so `bash -lc <string>` evaluates
+# any shell substitutions inside the login shell on the compute node,
+# matching what the operator would type interactively. Using printf
+# %q to quote-protect each arg keeps spaces/special-chars intact.
+# ----------------------------------------------------------------------
+
+CMD_STR=""
+for arg in "${COMMAND[@]}"; do
+    if [ -z "${CMD_STR}" ]; then
+        CMD_STR="$(printf '%q' "${arg}")"
+    else
+        CMD_STR="${CMD_STR} $(printf '%q' "${arg}")"
+    fi
+done
+
+SRUN_BIN="${CLEW_SRUN_BIN:-srun}"
+
+SRUN_FLAGS=(--jobid="${JOBID}" --overlap)
+if [ "${USE_PTY}" -eq 1 ]; then
+    SRUN_FLAGS+=(--pty)
+fi
+
+# bash -lc is the load-bearing decision — closes the entire 2026-06-06
+# retries-2/3/4 chain at the call site instead of relying on operators
+# to remember `-l`. Use `--` to separate srun's flags from the bash
+# args.
+exec "${SRUN_BIN}" "${SRUN_FLAGS[@]}" bash -lc "${CMD_STR}"
+
+# EOF

@@ -1,0 +1,10 @@
+{
+ "purpose": "a @session script reads a data file outside the project root",
+ "externals": {"/home/agent/shared/table.csv": "external/table.csv"},
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "slice": {"required_not_bundled_min": 1}
+ }
+}

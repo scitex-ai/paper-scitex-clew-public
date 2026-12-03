@@ -1,0 +1,75 @@
+# Timestamp: "2026-06-09"
+# File: ./config/SPARTAN.yaml
+#
+# Spartan-specific persistent paths. Sibling to config/PATH.yaml but
+# scoped to the Spartan SLURM launcher fleet (the .sbatch + the bash
+# wrappers under scripts/cohorts/_shared/launcher/). Auto-loaded into
+# CONFIG.SPARTAN spirit by scripts/cohorts/_shared/launcher/_load_spartan_config.py;
+# the bash wrappers `eval` the helper's shell-export lines before they
+# touch any path.
+#
+# Convention mirrors PATH.yaml:
+#   - Top key is the namespace (SPARTAN here, like PATH there).
+#   - f"..." string values are Python f-string templates resolved at
+#     load time with `{user}` substituted from $USER. (PATH.yaml uses
+#     `{capsule_id}`, `{exp_name}`, etc; SPARTAN.yaml only ever needs
+#     `{user}` because Spartan paths are user-namespaced under the
+#     punim0264 project root.)
+#   - Cohort-keyed maps (A/B/C) handle the per-cohort split. The
+#     helper picks the entry matching --cohort.
+#
+# Storage discipline (operator + lead 2026-06-09 — cohort-A v2 results
+# loss):
+#   *** /data/scratch IS BANNED. ***
+#   Spartan periodically purges /data/scratch without notice. Cohort-A
+#   v2 results were lost to it. All persistent paths under this file
+#   MUST resolve to /data/gpfs/projects/punim0264/... (GPFS project
+#   space). The loader raises ValueError if any resolved path starts
+#   with /data/scratch/.
+#
+# Cohort separation (G2/G3 in the SPARTAN-paths PR):
+#   - WORKDIR_EXAMPLE: per-cohort tree the spec emitter binds at
+#     /workdir-example:ro in the SciTeX arm. Cohort A/B/C each have
+#     their own workdir-example/ under their dataset directory.
+#   - SLURM_LOG_DIR: per-cohort dir where slurm/cap-%a.{out,err}
+#     land. spartan_submit_array.sh resolves this and passes it to
+#     sbatch as --output / --error overrides. (#SBATCH directives in
+#     spartan_array.sbatch are evaluated at submit time and DO NOT
+#     see runtime env vars like $COHORT, so a per-cohort override at
+#     submit-time IS the only correct fix — otherwise cohort B/C
+#     arrays overwrite cohort A's slurm logs.)
+
+SPARTAN:
+
+  ## Persistent project roots — single $USER substitution.
+  ## /data/gpfs/... is the ONLY allowed prefix; scratch is banned.
+  ## ----------------------------------------
+  PUNIM_ROOT:      f"/data/gpfs/projects/punim0264/{user}/paper-scitex-clew"
+  RUNS_DIR:        f"/data/gpfs/projects/punim0264/{user}/paper-scitex-clew/runs"
+  SCITEX_HOME:     f"/data/gpfs/projects/punim0264/{user}/paper-scitex-clew/.scitex"
+  SUPERVISOR_PATH: f"/data/gpfs/projects/punim0264/{user}/paper-scitex-clew/runs/supervisor_prod.sh"
+
+  ## Per-cohort workdir-example tree (G2).
+  ## Spec emitter binds at /workdir-example:ro for the SciTeX arm so
+  ## the agent sees the canonical output shape for its cohort.
+  ## Relative paths are resolved against PAPER_SCITEX_CLEW_ROOT at
+  ## consume time by the bash wrappers (no {user} needed here — the
+  ## tree is repo-internal, not user-namespaced).
+  ## ----------------------------------------
+  WORKDIR_EXAMPLE:
+    A: "./data/cohort_a_corebench/workdir-example"
+    B: "./data/cohort_b_bixbench/workdir-example"
+    C: "./data/cohort_c_biomysterybench/workdir-example"
+
+  ## Per-cohort SLURM stdio dir (G3).
+  ## Relative to CWD at sbatch-invoke time (CWD = PAPER_SCITEX_CLEW_ROOT
+  ## per the canonical invocation in spartan_array.sbatch's header).
+  ## spartan_submit_array.sh mkdir's the dir + passes it via
+  ## --output=<dir>/cap-%a.out / --error=<dir>/cap-%a.err to sbatch.
+  ## ----------------------------------------
+  SLURM_LOG_DIR:
+    A: "runs/cohort_a/slurm"
+    B: "runs/cohort_b/slurm"
+    C: "runs/cohort_c/slurm"
+
+# EOF

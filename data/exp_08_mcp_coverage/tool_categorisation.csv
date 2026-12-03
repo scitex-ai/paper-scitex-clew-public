@@ -1,0 +1,312 @@
+tool,domain,workflow_stage
+audio_speak,Audio,Project & Workflow
+browser_save_as_pdf,Browser,Project & Workflow
+capture_screenshot,Browser,Project & Workflow
+clew_chain,Provenance (CLEW),Reproducibility & Provenance
+clew_dag,Provenance (CLEW),Reproducibility & Provenance
+clew_list,Provenance (CLEW),Reproducibility & Provenance
+clew_mermaid,Provenance (CLEW),Reproducibility & Provenance
+clew_rerun_claims,Provenance (CLEW),Reproducibility & Provenance
+clew_rerun_dag,Provenance (CLEW),Reproducibility & Provenance
+clew_run,Provenance (CLEW),Reproducibility & Provenance
+clew_stats,Provenance (CLEW),Reproducibility & Provenance
+clew_status,Provenance (CLEW),Reproducibility & Provenance
+cloud_api_crossref_by_doi,Cloud Platform,Collaboration & Deployment
+cloud_api_crossref_search,Cloud Platform,Collaboration & Deployment
+cloud_api_enrich_bibtex,Cloud Platform,Collaboration & Deployment
+cloud_api_project_commit,Cloud Platform,Collaboration & Deployment
+cloud_api_project_list_files,Cloud Platform,Collaboration & Deployment
+cloud_api_scholar_search,Cloud Platform,Collaboration & Deployment
+cloud_api_status,Cloud Platform,Collaboration & Deployment
+cloud_api_writer_compile,Cloud Platform,Collaboration & Deployment
+cloud_api_writer_list_sections,Cloud Platform,Collaboration & Deployment
+cloud_app_check_deps,Cloud Platform,Collaboration & Deployment
+cloud_app_get_current,Cloud Platform,Collaboration & Deployment
+cloud_app_get_info,Cloud Platform,Collaboration & Deployment
+cloud_app_get_prefs,Cloud Platform,Collaboration & Deployment
+cloud_app_list_all,Cloud Platform,Collaboration & Deployment
+cloud_app_set_prefs,Cloud Platform,Collaboration & Deployment
+cloud_app_switch_to,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_create,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_delete,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_get,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_list,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_search,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_data_update,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_files_delete,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_files_download,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_files_list,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_files_upload,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_jobs_cancel,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_jobs_list,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_jobs_status,Cloud Platform,Collaboration & Deployment
+cloud_cloud_sdk_jobs_submit,Cloud Platform,Collaboration & Deployment
+cloud_onsite_capture_page,Cloud Platform,Collaboration & Deployment
+cloud_onsite_check_permission,Cloud Platform,Collaboration & Deployment
+cloud_onsite_eval_js,Cloud Platform,Collaboration & Deployment
+cloud_onsite_get_context,Cloud Platform,Collaboration & Deployment
+cloud_onsite_get_dev_app_url,Cloud Platform,Collaboration & Deployment
+cloud_onsite_ui_action,Cloud Platform,Collaboration & Deployment
+cloud_project_create,Cloud Platform,Collaboration & Deployment
+cloud_project_delete,Cloud Platform,Collaboration & Deployment
+cloud_project_list,Cloud Platform,Collaboration & Deployment
+cloud_project_rename,Cloud Platform,Collaboration & Deployment
+cloud_project_switch,Cloud Platform,Collaboration & Deployment
+cloud_repo_clone,Cloud Platform,Collaboration & Deployment
+cloud_repo_create,Cloud Platform,Collaboration & Deployment
+cloud_repo_delete,Cloud Platform,Collaboration & Deployment
+cloud_repo_fork,Cloud Platform,Collaboration & Deployment
+cloud_repo_issue_create,Cloud Platform,Collaboration & Deployment
+cloud_repo_issue_list,Cloud Platform,Collaboration & Deployment
+cloud_repo_list,Cloud Platform,Collaboration & Deployment
+cloud_repo_login,Cloud Platform,Collaboration & Deployment
+cloud_repo_pr_create,Cloud Platform,Collaboration & Deployment
+cloud_repo_pr_list,Cloud Platform,Collaboration & Deployment
+cloud_repo_pull,Cloud Platform,Collaboration & Deployment
+cloud_repo_push,Cloud Platform,Collaboration & Deployment
+cloud_repo_search,Cloud Platform,Collaboration & Deployment
+cloud_repo_status,Cloud Platform,Collaboration & Deployment
+crossref_cache_citation_summary,Citations,Literature Review
+crossref_cache_create,Citations,Literature Review
+crossref_cache_export,Citations,Literature Review
+crossref_cache_list,Citations,Literature Review
+crossref_cache_plot_network,Citations,Literature Review
+crossref_cache_plot_scatter,Citations,Literature Review
+crossref_cache_query,Citations,Literature Review
+crossref_cache_stats,Citations,Literature Review
+crossref_cache_top_cited,Citations,Literature Review
+crossref_check_bibtex_file,Citations,Literature Review
+crossref_check_citations,Citations,Literature Review
+crossref_enrich_dois,Citations,Literature Review
+crossref_search,Citations,Literature Review
+crossref_search_by_doi,Citations,Literature Review
+crossref_status,Citations,Literature Review
+dataset_dandi_fetch,Data Acquisition,Data Acquisition
+dataset_db_build,Data Acquisition,Data Acquisition
+dataset_db_search,Data Acquisition,Data Acquisition
+dataset_db_stats,Data Acquisition,Data Acquisition
+dataset_list_sources,Data Acquisition,Data Acquisition
+dataset_openneuro_fetch,Data Acquisition,Data Acquisition
+dataset_physionet_fetch,Data Acquisition,Data Acquisition
+dataset_search,Data Acquisition,Data Acquisition
+dev_bulk_rename,Development,Project & Workflow
+dev_config_show,Development,Project & Workflow
+dev_ecosystem_commit,Development,Project & Workflow
+dev_ecosystem_diff,Development,Project & Workflow
+dev_ecosystem_fix_mismatches,Development,Project & Workflow
+dev_ecosystem_list,Development,Project & Workflow
+dev_ecosystem_pull,Development,Project & Workflow
+dev_ecosystem_sync,Development,Project & Workflow
+dev_ecosystem_sync_local,Development,Project & Workflow
+dev_test_hpc,Development,Project & Workflow
+dev_test_hpc_poll,Development,Project & Workflow
+dev_test_hpc_result,Development,Project & Workflow
+dev_test_local,Development,Project & Workflow
+docs_build,Documentation,Manuscript Preparation
+docs_get,Documentation,Manuscript Preparation
+docs_list,Documentation,Manuscript Preparation
+docs_search,Documentation,Manuscript Preparation
+introspect_api,Introspection,Analysis & Computation
+introspect_call_graph,Introspection,Analysis & Computation
+introspect_class_hierarchy,Introspection,Analysis & Computation
+introspect_dependencies,Introspection,Analysis & Computation
+introspect_dir,Introspection,Analysis & Computation
+introspect_docstring,Introspection,Analysis & Computation
+introspect_examples,Introspection,Analysis & Computation
+introspect_exports,Introspection,Analysis & Computation
+introspect_imports,Introspection,Analysis & Computation
+introspect_signature,Introspection,Analysis & Computation
+introspect_source,Introspection,Analysis & Computation
+introspect_type_hints,Introspection,Analysis & Computation
+io_list_formats,Data I/O,Data Acquisition
+io_load,Data I/O,Data Acquisition
+io_load_configs,Data I/O,Data Acquisition
+io_register_info,Data I/O,Data Acquisition
+io_save,Data I/O,Data Acquisition
+io_skills_get,Data I/O,Data Acquisition
+io_skills_list,Data I/O,Data Acquisition
+linter_check,Code Quality,Reproducibility & Provenance
+linter_check_source,Code Quality,Reproducibility & Provenance
+linter_list_rules,Code Quality,Reproducibility & Provenance
+linter_skills_get,Code Quality,Reproducibility & Provenance
+linter_skills_list,Code Quality,Reproducibility & Provenance
+notification_backends,Notification,Collaboration & Deployment
+notification_call,Notification,Collaboration & Deployment
+notification_config,Notification,Collaboration & Deployment
+notification_send,Notification,Collaboration & Deployment
+notification_sms,Notification,Collaboration & Deployment
+openalex_enrich_ids,Citations,Literature Review
+openalex_search,Citations,Literature Review
+openalex_search_by_id,Citations,Literature Review
+openalex_status,Citations,Literature Review
+plt_acorr,Visualization,Visualization
+plt_angle_spectrum,Visualization,Visualization
+plt_bar,Visualization,Visualization
+plt_barh,Visualization,Visualization
+plt_boxplot,Visualization,Visualization
+plt_cohere,Visualization,Visualization
+plt_compose,Visualization,Visualization
+plt_contour,Visualization,Visualization
+plt_contourf,Visualization,Visualization
+plt_crop,Visualization,Visualization
+plt_csd,Visualization,Visualization
+plt_diagram_compile_graphviz,Visualization,Visualization
+plt_diagram_compile_mermaid,Visualization,Visualization
+plt_diagram_create,Visualization,Visualization
+plt_diagram_get_backends,Visualization,Visualization
+plt_diagram_get_paper_modes,Visualization,Visualization
+plt_diagram_get_preset,Visualization,Visualization
+plt_diagram_list_presets,Visualization,Visualization
+plt_diagram_render,Visualization,Visualization
+plt_diagram_split,Visualization,Visualization
+plt_ecdf,Visualization,Visualization
+plt_errorbar,Visualization,Visualization
+plt_eventplot,Visualization,Visualization
+plt_extract_data,Visualization,Visualization
+plt_fill,Visualization,Visualization
+plt_fill_between,Visualization,Visualization
+plt_fill_betweenx,Visualization,Visualization
+plt_get_plot_types,Visualization,Visualization
+plt_hexbin,Visualization,Visualization
+plt_hist,Visualization,Visualization
+plt_hist2d,Visualization,Visualization
+plt_imshow,Visualization,Visualization
+plt_info,Visualization,Visualization
+plt_line,Visualization,Visualization
+plt_list_styles,Visualization,Visualization
+plt_loglog,Visualization,Visualization
+plt_magnitude_spectrum,Visualization,Visualization
+plt_matshow,Visualization,Visualization
+plt_pcolor,Visualization,Visualization
+plt_pcolormesh,Visualization,Visualization
+plt_phase_spectrum,Visualization,Visualization
+plt_pie,Visualization,Visualization
+plt_plot,Visualization,Visualization
+plt_psd,Visualization,Visualization
+plt_quiver,Visualization,Visualization
+plt_reproduce,Visualization,Visualization
+plt_scatter,Visualization,Visualization
+plt_semilogx,Visualization,Visualization
+plt_semilogy,Visualization,Visualization
+plt_specgram,Visualization,Visualization
+plt_spy,Visualization,Visualization
+plt_stackplot,Visualization,Visualization
+plt_stairs,Visualization,Visualization
+plt_stem,Visualization,Visualization
+plt_step,Visualization,Visualization
+plt_streamplot,Visualization,Visualization
+plt_stx_conf_mat,Visualization,Visualization
+plt_stx_ecdf,Visualization,Visualization
+plt_stx_fillv,Visualization,Visualization
+plt_stx_heatmap,Visualization,Visualization
+plt_stx_image,Visualization,Visualization
+plt_stx_line,Visualization,Visualization
+plt_stx_mean_ci,Visualization,Visualization
+plt_stx_mean_std,Visualization,Visualization
+plt_stx_median_iqr,Visualization,Visualization
+plt_stx_raster,Visualization,Visualization
+plt_stx_rectangle,Visualization,Visualization
+plt_stx_scatter_hist,Visualization,Visualization
+plt_stx_shaded_line,Visualization,Visualization
+plt_stx_violin,Visualization,Visualization
+plt_validate,Visualization,Visualization
+plt_violinplot,Visualization,Visualization
+plt_xcorr,Visualization,Visualization
+project_exec_python,Project Management,Project & Workflow
+project_exec_shell,Project Management,Project & Workflow
+project_list_files,Project Management,Project & Workflow
+project_read_file,Project Management,Project & Workflow
+project_search_files,Project Management,Project & Workflow
+project_write_file,Project Management,Project & Workflow
+scholar_add_papers_to_project,Literature,Literature Review
+scholar_authenticate,Literature,Literature Review
+scholar_cancel_job,Literature,Literature Review
+scholar_check_auth_status,Literature,Literature Review
+scholar_create_project,Literature,Literature Review
+scholar_download_pdfs_batch,Literature,Literature Review
+scholar_enrich_bibtex,Literature,Literature Review
+scholar_export_papers,Literature,Literature Review
+scholar_fetch_papers,Literature,Literature Review
+scholar_get_job_result,Literature,Literature Review
+scholar_get_job_status,Literature,Literature Review
+scholar_get_library_status,Literature,Literature Review
+scholar_list_jobs,Literature,Literature Review
+scholar_list_projects,Literature,Literature Review
+scholar_logout,Literature,Literature Review
+scholar_parse_bibtex,Literature,Literature Review
+scholar_parse_pdf_content,Literature,Literature Review
+scholar_resolve_dois,Literature,Literature Review
+scholar_resolve_openurls,Literature,Literature Review
+scholar_search_papers,Literature,Literature Review
+scholar_start_job,Literature,Literature Review
+scholar_validate_pdfs,Literature,Literature Review
+skills_get,Skills System,Project & Workflow
+skills_list,Skills System,Project & Workflow
+social_delete,Social Media,Collaboration & Deployment
+social_post,Social Media,Collaboration & Deployment
+social_status,Social Media,Collaboration & Deployment
+stats_correct_pvalues,Statistics,Analysis & Computation
+stats_describe,Statistics,Analysis & Computation
+stats_effect_size,Statistics,Analysis & Computation
+stats_format_results,Statistics,Analysis & Computation
+stats_normality_test,Statistics,Analysis & Computation
+stats_p_to_stars,Statistics,Analysis & Computation
+stats_posthoc_test,Statistics,Analysis & Computation
+stats_power_analysis,Statistics,Analysis & Computation
+stats_recommend_tests,Statistics,Analysis & Computation
+stats_run_test,Statistics,Analysis & Computation
+stats_skills_get,Statistics,Analysis & Computation
+stats_skills_list,Statistics,Analysis & Computation
+template_clone_template,Templates,Manuscript Preparation
+template_get_code_template,Templates,Manuscript Preparation
+template_list_code_templates,Templates,Manuscript Preparation
+template_list_git_strategies,Templates,Manuscript Preparation
+tunnel_remove,Networking,Collaboration & Deployment
+tunnel_setup,Networking,Collaboration & Deployment
+tunnel_status,Networking,Collaboration & Deployment
+ui_get_notification_config,UI / Frontend,Project & Workflow
+ui_inspect_element,UI / Frontend,Project & Workflow
+ui_inspect_elements,UI / Frontend,Project & Workflow
+ui_notify,UI / Frontend,Project & Workflow
+usage_list,Usage Tracking,Project & Workflow
+usage_show,Usage Tracking,Project & Workflow
+writer_add_bibentry,Manuscript,Manuscript Preparation
+writer_add_claim,Manuscript,Manuscript Preparation
+writer_add_figure,Manuscript,Manuscript Preparation
+writer_add_table,Manuscript,Manuscript Preparation
+writer_clone_project,Manuscript,Manuscript Preparation
+writer_compile_content,Manuscript,Manuscript Preparation
+writer_compile_manuscript,Manuscript,Manuscript Preparation
+writer_compile_revision,Manuscript,Manuscript Preparation
+writer_compile_supplementary,Manuscript,Manuscript Preparation
+writer_convert_figure,Manuscript,Manuscript Preparation
+writer_csv_to_latex,Manuscript,Manuscript Preparation
+writer_export_manuscript,Manuscript,Manuscript Preparation
+writer_export_overleaf,Manuscript,Manuscript Preparation
+writer_format_claim,Manuscript,Manuscript Preparation
+writer_get_bibentry,Manuscript,Manuscript Preparation
+writer_get_claim,Manuscript,Manuscript Preparation
+writer_get_pdf,Manuscript,Manuscript Preparation
+writer_get_project_info,Manuscript,Manuscript Preparation
+writer_guideline_build,Manuscript,Manuscript Preparation
+writer_guideline_get,Manuscript,Manuscript Preparation
+writer_guideline_list,Manuscript,Manuscript Preparation
+writer_import_overleaf,Manuscript,Manuscript Preparation
+writer_latex_to_csv,Manuscript,Manuscript Preparation
+writer_list_bibentries,Manuscript,Manuscript Preparation
+writer_list_bibfiles,Manuscript,Manuscript Preparation
+writer_list_claims,Manuscript,Manuscript Preparation
+writer_list_document_types,Manuscript,Manuscript Preparation
+writer_list_figures,Manuscript,Manuscript Preparation
+writer_list_tables,Manuscript,Manuscript Preparation
+writer_merge_bibfiles,Manuscript,Manuscript Preparation
+writer_pdf_to_images,Manuscript,Manuscript Preparation
+writer_prompts_asta,Manuscript,Manuscript Preparation
+writer_remove_bibentry,Manuscript,Manuscript Preparation
+writer_remove_claim,Manuscript,Manuscript Preparation
+writer_remove_figure,Manuscript,Manuscript Preparation
+writer_remove_table,Manuscript,Manuscript Preparation
+writer_render_claims,Manuscript,Manuscript Preparation
+writer_skills_get,Manuscript,Manuscript Preparation
+writer_skills_list,Manuscript,Manuscript Preparation
+writer_update_project,Manuscript,Manuscript Preparation

@@ -1,0 +1,5 @@
+# Session parameters (deep-merged into CONFIG by @stx.session).
+# Kept minimal on purpose — this example has one tunable. Magic numbers
+# and thresholds belong here, read as CONFIG.<KEY>, never hard-coded in
+# the script (scitexification stage 2).
+POSITIVE_LABEL: "1"

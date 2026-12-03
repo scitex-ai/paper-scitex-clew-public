@@ -1,0 +1,8 @@
+{
+ "purpose": "a @session started from python -c (no script file)",
+ "steps": [{"command_file": "command.txt", "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true
+ }
+}

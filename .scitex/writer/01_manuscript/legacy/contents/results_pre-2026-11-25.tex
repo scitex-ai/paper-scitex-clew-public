@@ -1,0 +1,132 @@
+%% -*- coding: utf-8 -*-
+%% File: results.tex
+
+\section{Results}
+\label{sec:results}
+
+We evaluate Clew across six subsections: the verification system and its tamper-detection performance, the session and I/O substrate, the data-style-separated figure pipeline, the Merkle-root grouping layer, reference verification, and a meta-demonstration in which this manuscript's own quantitative claims are rendered from session hashes. Raw data and analysis scripts are available in the supplementary materials.
+
+%% ============================================================
+%% Result 1: Clew Verification System
+%% ============================================================
+\subsection{Clew Verification System}
+\label{sec:results_clew}
+
+Clew's verification chain (Figure~\ref{fig:01_clew_dag}A--C) accumulates as a side effect of session-decorated execution: every I/O call appends a row (object class, path, SHA-256, timestamp, parent hash) to the database, and claims are resolved by following parent-hash pointers backward from the claim to its source data. The full object-class and verification-level semantics are specified in Methods.
+
+To evaluate the correctness of this verification chain, we conducted EXP-02 (tamper detection). We position this experiment not as evidence that SHA-256 detects byte-level change---which is true by construction---but as an end-to-end integration test of the full pipeline: session decorator $\to$ SQLite recording $\to$ DAG construction $\to$ backward traversal $\to$ mismatch report. A pipeline generating synthetic data, fitting a statistical model, and producing figures was subjected to six categories of tampering (single-byte data corruption, single-value replacement, file substitution, source code modification, random seed alteration, and environment version change) plus a no-tamper negative control, yielding \vclaim{n_tamper_types} conditions with five repeats each and \vclaim{tamper_total_trials} total trials. Clew correctly classified every trial (accuracy \vclaim{tamper_accuracy}; Table~\ref{tab:01_tamper_results}); the value of the experiment is the absence of pipeline-level regressions across the \vclaim{tamper_total_trials} runs. Mean detection time ranged from 1.47~s (no-tamper verification) to 1.72~s (single-value replacement), with a grand mean of 1.60~s per verification. The table is rendered at build time from the session-hashed CSV \texttt{data/exp\_02\_tamper\_detection/detection\_summary.csv}, so every cell is traceable to the exp\_02 measurement chain rather than typeset from memory.
+
+The perfect classification must be interpreted cautiously: because every tamper category produces a hash change by construction, the experiment tests whether Clew correctly computes and compares hashes, not whether it detects manipulations that somehow preserve them. The sample size (5 repeats per condition, 35 total) also provides limited statistical power for rare failure modes such as race conditions or file-system caching artifacts.
+
+% EXP-01 (Clew session-decorator wall-clock overhead) prose removed
+% 2026-05-24: the v0 timing measurements relied on data/exp_01_clew_overhead/
+% (laptop + spartan-bm198 conditions). Both data root and the Apptainer image
+% they referenced (containers/clew.def) are out-of-scope under the new
+% SAC-from-SAC mechanism. Once the new mechanism produces fresh timing data,
+% rewrite this section from the actual runs.
+
+%% ============================================================
+%% Result 2: Session and I/O Substrate
+%% ============================================================
+\subsection{Session and I/O Substrate}
+\label{sec:results_io_session}
+
+Clew's hash chains are recorded as a side effect of normal script execution. The \texttt{scitex.io} module provides a unified API spanning \vclaim{n_format_exts} unique extensions (\vclaim{n_save_formats} savers, \vclaim{n_load_formats} loaders, \vclaim{n_both_formats} both-direction). A living round-trip experiment confirms that \vclaim{n_roundtrip_pass} of \vclaim{n_roundtrip_total} both-direction extensions pass strict byte-for-byte fidelity; the remainder are asymmetric by design (lossy compression, vector re-rendering, structured-to-text parsing) and documented in Supplementary §S5.
+
+The \texttt{scitex-linter} assists migration from standard Python to verification-compatible code. It implements \vclaim{n_linter_rules} AST-based rules across \vclaim{n_linter_categories} categories (the inventory is queried live from the package at manuscript-build time; any rule added upstream propagates automatically into this report). When run in auto-fix mode, the linter rewrites non-tracked I/O calls (e.g., \texttt{pd.read\_csv()} $\rightarrow$ \texttt{stx.io.load()}, \texttt{plt.savefig()} $\rightarrow$ \texttt{stx.io.save()}) and inserts the \texttt{@scitex.session} decorator where missing. The linter reports the number of violations found and fixed per category, enabling users to assess migration completeness.
+
+The \texttt{@scitex.session} decorator organizes outputs into timestamped directories following a deterministic structure:
+
+\begin{verbatim}
+script_out/
+  FINISHED_SUCCESS/
+    YYYY-MMDD-HHMMSS_<session_id>/
+      data/         # saved data files
+      figures/      # saved figures + CSV exports
+      logs/         # session logs
+      config.yaml   # frozen configuration
+      clew.json     # hash verification records
+\end{verbatim}
+
+\noindent Failed sessions are stored under \texttt{FINISHED\_FAILURE/} with the same structure, preserving partial outputs for debugging. To validate the session decorator's behavior across usage patterns, we tested \vclaim{n_session_patterns} patterns---basic execution, configuration injection, CLI argument parsing, figure generation, error handling, and nested sessions---each run three times (\vclaim{n_session_runs} total runs). Of these, \vclaim{n_session_structure_ok} produced the expected directory structure; any shortfall is reported here directly rather than rounded away, because the claim is rendered from the same session hash that would back a Clew verification audit. This deterministic layout is what allows Clew to locate hash records, reconstruct DAGs, and re-execute sessions in sandboxes without per-project configuration.
+
+%% ============================================================
+%% Result 3: Data-Style Separation for Stable Verification
+%% ============================================================
+\subsection{Data-Style Separation for Stable Verification}
+\label{sec:results_figrecipe}
+
+Figures are frequently restyled during manuscript revision (changing colors, fonts, axis labels, or journal-specific formatting) without any change to the underlying data. Conventional file-level verification flags such cosmetic changes as integrity violations, creating a tension between style polish and reproducibility. To address this, Clew is paired with FigRecipe, which separates figure data (stored as CSV) from presentation style (specified via YAML recipes or Python API parameters), ensuring that only data hashes enter the verification chain (Figure~\ref{fig:02_figrecipe}).
+
+To demonstrate this property experimentally (EXP-06), we rendered the same dataset under three different style presets (styles A, B, and C), producing visually distinct figures. The SHA-256 hash of the exported CSV was identical across all three renderings:
+
+\begin{center}
+\texttt{5cb838f...7feb3} (9{,}751 bytes, verified for all 3 styles)
+\end{center}
+
+\noindent The identity validates that the rendering pipeline does not modify, reorder, or re-export the underlying CSV when style parameters change; \texttt{plt\_validate} confirms this by recomputing the hash against the session record. Figures produced outside FigRecipe (e.g., raw matplotlib without CSV export) bypass this separation and are tracked as opaque artifacts.
+
+%% ============================================================
+%% Result 4: Merkle-Root Grouping for DAG Compression
+%% ============================================================
+\subsection{Merkle-Root Grouping Preserves Verifiability under DAG Compression}
+\label{sec:results_grouper}
+
+Real pipelines emit many files per subject, per fold, or per seizure, turning raw DAGs into unreadable hairballs. Clew's grouping layer (EXP-07) collapses these into a small number of visual nodes without discarding any hash. We generated \vclaim{grouper_n_files} synthetic per-patient files (20 patients $\times$ 3 metrics) and applied \texttt{pattern\_grouper(r"P\textbackslash{}d\{2\}")}, which folds filenames agreeing after the patient-code substitution into one group per metric. The DAG collapsed to \vclaim{grouper_n_nodes} nodes (\vclaim{grouper_compression}$\times$ compression), with \vclaim{grouper_n_files} individual member hashes still accessible within the group structure. Three Merkle-root properties hold in the experiment: (i) the group root is order-independent (shuffling member hashes yields the same root), (ii) modifying any single member file changes the root (tamper detection propagates to group level), and (iii) no information is lost (the group object carries every member hash). The grouping is transparent to backward traversal: Clew still resolves a claim to its specific source file, using the group only as a visualization aid.
+
+%% ============================================================
+%% Result 5: Reference Verification via scitex-scholar
+%% ============================================================
+\subsection{Reference Verification via scitex-scholar}
+\label{sec:results_scholar}
+
+References in scientific manuscripts are a class of claim historically excluded from computational verification chains, yet recent audits have identified high rates of fabricated citations in AI-assisted manuscripts~\citep{Ansari2026_NeurIPSHallucination}, making reference provenance a first-order concern. We therefore integrated Clew with \texttt{scitex-scholar} to extend verification to the bibliography itself.
+
+Each reference is classified into one of three states: \textbf{VERIFIED} (a canonical record is found and the bibliographic entry does not contradict it on DOI, year, first-author family name, title, or venue); \textbf{UNVERIFIABLE} (no record is found---typical for arXiv preprints, editorials, book chapters, and non-English venues that lag the index, and therefore \emph{not} evidence of fabrication); \textbf{CONTRADICTED} (a record is found but the entry actively disagrees with it, indicating a probable error or hallucination). Separating absence from disagreement directs the reader's attention to the CONTRADICTED set.
+
+Lookup currently proceeds against a local CrossRef mirror (\vclaim{crossref_n_records} records); an OpenAlex mirror and arXiv API fallback are planned but not yet wired (see Discussion). Each verified reference is recorded as a Clew Claim, its canonical record hashed with SHA-256, and paired with a snapshot version so that future re-verification is reproducible against the database state at submission time.
+
+Applied to this manuscript's bibliography, \vclaim{refs_verified} of \vclaim{refs_total} references VERIFIED, \vclaim{refs_unverifiable} UNVERIFIABLE (predominantly recent preprints on arXiv and editorials in \emph{Nature} and \emph{Science} that are not yet indexed, plus one foundational 1665 \emph{Philosophical Transactions} item), and \vclaim{refs_contradicted} CONTRADICTED. The zero count on the disagreement axis is the value of the experiment; the non-trivial UNVERIFIABLE count illustrates why a binary verified/fabricated split would mis-classify legitimate sources.
+
+%% ============================================================
+%% Result 6: Per-capsule translation across three cohorts
+%% ============================================================
+\subsection{Translating Published Capsules into Clew-Verifiable Pipelines}
+\label{sec:results_corebench}
+
+To test whether the framework scales beyond our own manuscript, we applied the translation playbook (Methods) to three benchmark cohorts spanning tabular reproducibility, computational biology, and gated open-ended discovery. Cohort A draws \vclaim{cohort_a_n_size}~Python-easy capsules from CORE-Bench~\citep{Siegel2024_CoreBench}, a benchmark of 90 reproducibility-graded research capsules whose evaluation surface (task prompt, verbatim question schema, 95\% prediction interval over three reference reruns) we keep unchanged. Cohort B draws the \vclaim{cohort_b_n_size}~Python+Jupyter capsules from BixBench~\citep{Future2025_BixBench}, exercising the notebook-delta variant of the playbook on executed-notebook evidence files. Cohort C draws \vclaim{cohort_c_n_size}~problems from BioMysteryBench-full, a gated open-ended discovery benchmark; the dataset (\vclaim{cohort_c_dataset_gb}~GB) was released to us on 2026-05-05 and is staged on the Spartan project filesystem for SLURM-array dispatch via sac. The same SciTeX + Clew layer sits underneath all three cohorts.
+
+For each capsule in each cohort, an agent (or human) authors the four-stage SciTeX project specified by the playbook: \texttt{01\_extract.py} parses the capsule's pre-computed evidence (\texttt{results/output.txt}, classification reports, JSON metric exports, executed-notebook HTML); \texttt{02\_build\_answers.py} keys the values to the cohort's verbatim question strings into \texttt{report.json}; \texttt{03\_register\_claims.py} registers each numeric answer as a Clew claim and emits \texttt{claims.json} as the DAG terminus. A separate, plain-Python verifier (\texttt{score.py}, \texttt{render\_dag.py}, \texttt{make\_figure.py}) consumes an oracle that the agent itself never sees, scores the report against the 95\% prediction interval, and renders the publication figure. The agent--verifier split is enforced structurally: the agent receives only \texttt{CAPSULE\_ID}, \texttt{CAPSULE\_PATH}, \texttt{QUESTIONS\_PATH}, and \texttt{WORKDIR}; \texttt{ORACLE\_PATH} is held by a third-party verifier process with a separate identity and never injected into the agent's environment or filesystem view (Methods). Only agent stages are recorded into the Clew DAG, so the rendered \texttt{dag.mmd} contains no oracle nodes and no scoring artefacts.
+
+% Cohort-A v0 headline-numbers paragraph removed 2026-05-24:
+% the v0 fleet ran under honor-system oracle masking (the agent's user
+% identity could reach the oracle path on the same filesystem) and is
+% being entirely re-done under SAC-from-SAC structural isolation. The
+% v0 vclaims (cohortaeasylaunched, cohortaeasycpass, cohortaeasyqpass,
+% cohortaeasyqtotal, cohortamediumattempted, cohortamediumcpass,
+% cohortamediumqpass, cohortamediumqtotal, cohortav0scoredfiles,
+% cohortamediumcattempted) have been removed from claims.json; this
+% paragraph will be re-written once the new mechanism produces results.
+%
+% Note: \vclaim{cohort_a_n_size}, \vclaim{cohort_b_n_size}, \vclaim{cohort_c_n_size},
+% and \vclaim{cohort_c_dataset_gb} (cohort-scope, not v0-pilot) survive in
+% claims.json and remain valid for forthcoming prose.
+
+The translation playbook is published as a reusable scitex skill (\texttt{scitexification}; benchmark-specific adapters are kept with the study harness documentation) rather than a paper-private template, and is structured to operate in either direction: applied to an existing capsule it produces a verifiable claim chain; applied to a new research question it forces the author to expose evidence before claiming. Any downstream project inherits the playbook by declaring it under \texttt{spec.skills.required} on a sac manifest, so the contribution at this layer is a reusable verification protocol rather than a per-cohort prompt. By requiring every claim to back-propagate through a Clew DAG to source data, the framework enforces that agents must produce evidence---claims without a provenance chain fail the validity gate and are rejected---which the per-capsule artefacts (\texttt{claims.json}, \texttt{dag.mmd}, \texttt{figure.png}) make auditable from the file system rather than the prose.
+
+%% §3.1 cohort-A baseline + §3.2 two scientific-intelligence axes
+%% (drafted 2026-06-08 for the arXiv preliminary; integrated as an
+%% \input so the standalone file remains for review-history
+%% transparency, and subsequent revisions edit the included file
+%% directly).
+\input{./01_manuscript/contents/results_cohort_a_draft}
+
+%% ============================================================
+%% Meta-Demonstration
+%% ============================================================
+\subsection{Meta-Demonstration: Abstract Numbers Rendered from Session Hashes}
+\label{sec:results_meta}
+
+This manuscript itself serves as a verification case study. Every numeric claim in the Abstract, Highlights, and Results---format counts, linter rules, tamper accuracy, session overhead, compression ratio---is rendered via \texttt{\textbackslash{}vclaim\{id\}} from \texttt{00\_shared/claims.json}, which is populated by \texttt{sw.claim.add()} with the session identifier and output hash of the experiment that produced each number. Recompiling the manuscript after rerunning any experiment produces a new PDF whose numbers reflect the fresh measurement. The complete Clew verification chain from source data through analysis scripts to the compiled PDF is included in the supplementary materials. We do not claim this demonstrates end-to-end correctness of every argument in the paper; we claim only that every quantitative statement in the abstract is mechanically traceable to a recorded session run.
+
+%%%% EOF

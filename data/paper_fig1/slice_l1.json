@@ -1,0 +1,1357 @@
+{
+    "targets": [
+        "data/paper_e3_faults/e3_claim_states.csv"
+    ],
+    "level": 1,
+    "counts": {
+        "runs": 1,
+        "files": 34,
+        "nodes": 35,
+        "edges": 34
+    },
+    "runs": [
+        "2026Y-12M-01D-12h13m25s_pmIv"
+    ],
+    "files": [
+        {
+            "path": "config/BOOTSTRAP.yaml",
+            "hash": "13393cb6e25f94fbef136ecaf5cfedead3b835a747efb9d6f7c8c39a3e34feb6",
+            "external": false
+        },
+        {
+            "path": "config/DEV_RUNS.yaml",
+            "hash": "462274c3b586518abbec82f5659a1a6948f295b3dcb7e51976bfe3e7ca517812",
+            "external": false
+        },
+        {
+            "path": "config/FIG1.yaml",
+            "hash": "c0b0afb59cf31ea77f2469476044ac9aff30821943277ac41e8686bb5856c2e3",
+            "external": false
+        },
+        {
+            "path": "config/PATH.yaml",
+            "hash": "104ece8b02f1ad9d0b76ff560245b2e924572227f926759c70e2e41be8790e91",
+            "external": false
+        },
+        {
+            "path": "config/SPARTAN.yaml",
+            "hash": "89df23334a99aed1278e8dfb16c0230248cad90c4a46e16f70a4fac76f7bd207",
+            "external": false
+        },
+        {
+            "path": "config/TARGETS.yaml",
+            "hash": "0140cd7ea0066807803a8d30171832838f1e32c9b51d14f8989c76baa87f57ac",
+            "external": false
+        },
+        {
+            "path": "config/enforcement.yaml",
+            "hash": "c740d4322f4a38eabbdadb4629d94bf61b4838debc707d2fc9f76a243cc5555e",
+            "external": false
+        },
+        {
+            "path": "config/evidence_allowlist.yaml",
+            "hash": "0754828206d2f0198585567614438998d5dbfa0ab2d152344b8abfa56ab3a8a1",
+            "external": false
+        },
+        {
+            "path": "data/paper_e3_faults/e3_claim_states.csv",
+            "hash": "2c952c95779f5aa8affd33fd813bd9407eaa4a811621f548c058207e11045c12",
+            "external": false
+        },
+        {
+            "path": "scripts/_batch_eval/__init__.py",
+            "hash": "d26add143675a8a04d5b52fbbef11451c9a6b4fc888464ec0644beaacd7b3b70",
+            "external": false
+        },
+        {
+            "path": "scripts/_batch_eval/_common.py",
+            "hash": "707b930b954cdab3abcb2dd54badfb5322e04e13e60dbba6affeee811bfa2abc",
+            "external": false
+        },
+        {
+            "path": "scripts/_batch_eval/_e2.py",
+            "hash": "ed918a377a6b2acd05c5ef46d690593f66bf41a854c8db866752ce530971c401",
+            "external": false
+        },
+        {
+            "path": "scripts/_batch_eval/_perturb.py",
+            "hash": "2ac28ca1cd006dd0c412c9e269f9f56d7b578cd779fcd26392e7882223ff64cf",
+            "external": false
+        },
+        {
+            "path": "scripts/_batch_eval/_replay_plan.py",
+            "hash": "0339f4a0bc6d0223a3dc52ca23e131ccda364dc443084393be77767eff9d1036",
+            "external": false
+        },
+        {
+            "path": "scripts/_fault_eval/__init__.py",
+            "hash": "baeb8b415453cd19f4b0345c3b31d996785034fb4a8e7776e1ff3eb7838ee995",
+            "external": false
+        },
+        {
+            "path": "scripts/_fault_eval/_claims.py",
+            "hash": "c6f464023538e23e5f43239153a059bcb9a11e9aeeef14a1124f88fda64f8a52",
+            "external": false
+        },
+        {
+            "path": "scripts/_fault_eval/_faults.py",
+            "hash": "f5e2b90a4e533ebc09c67cd822df44e17aabd6b32056bc2705c3cdba9c253e2a",
+            "external": false
+        },
+        {
+            "path": "scripts/_fault_eval/_plantlib.py",
+            "hash": "c80f7b7bdc166c8d282840e1edf6a14ff71cbb2459586a41c775573f46b4e8b8",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/__init__.py",
+            "hash": "367cbd50491078663939c0d78f4ac58184f060a2390a3c1c33152bd1c770135c",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_arms.py",
+            "hash": "6354546c8c62066d7088108ca98117f9a405b3818cf1fe00aea5381f5308b62f",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_check.py",
+            "hash": "5cd66159b5efad21ba4f35f1bcecdf114006aa38821269b762934efb964e9c92",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_egress.py",
+            "hash": "f4164a933022a55107e88422ca89dfed4bba313843ec237e1bfaa4a1ecc0a03c",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_env.py",
+            "hash": "36d71e7477d10f25f13a3ce0dca5dbce62080d348fcf618a1e7c3d1f44dc30d0",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_files.py",
+            "hash": "d9a36b763794565cb9e631604542eba2664bb72e5e412d5df7d5f98796b2527b",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_hermes.py",
+            "hash": "9f8f1f41122643c04d168354eecfdaab87aeb3c585b67d1186bb97fa67c56719",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_keys.py",
+            "hash": "8fc62b4de2db54fa28d29c68eff4e3ee9704560d8976d4a77d7e111060f51547",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_layout.py",
+            "hash": "68633f450f451ba411164547feb9c93d79da3eb20ec16f550e41db4e37a2d6b7",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_run.py",
+            "hash": "9f6caa2c6a57f179a450a58a3ede0b1660384adf175b153a7f3b1a5d47c45e8c",
+            "external": false
+        },
+        {
+            "path": "scripts/_runner/_store.py",
+            "hash": "52057e0740d468a88952fe213060e6722f1ee11294630221f8c5dc341dadbee4",
+            "external": false
+        },
+        {
+            "path": "scripts/_shared/__init__.py",
+            "hash": "8da595fd89bfda4e30fdee83a99f185338dc151a41fa9a747c9ca2fc49deaceb",
+            "external": false
+        },
+        {
+            "path": "scripts/_shared/_paths.py",
+            "hash": "9b2551a46e5ea9e60b520d0fab1e5709220f96853ddf394a4da261d306352295",
+            "external": false
+        },
+        {
+            "path": "scripts/_shared/_subenv.py",
+            "hash": "9f22cf66d4999a26556adbb03f4b6d45647b9bf1f2fe3a207899c804b25a724e",
+            "external": false
+        },
+        {
+            "path": "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/claims_summary.json",
+            "hash": "bac08aaea4b520198e481a915624ae028ca1215e9d12d3a7737dc5164b10e959",
+            "external": true,
+            "via": null
+        },
+        {
+            "path": "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/summary.json",
+            "hash": "6c102bf280242b0950cf724804cf7f81df0798e4df9a72e804ca01ce2186c71a",
+            "external": true,
+            "via": null
+        }
+    ],
+    "required_not_bundled": [
+        {
+            "path": "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/claims_summary.json",
+            "hash": "bac08aaea4b520198e481a915624ae028ca1215e9d12d3a7737dc5164b10e959",
+            "size": 396638,
+            "via": null,
+            "mtime": 1795075181.3781981,
+            "runs": [
+                "2026Y-12M-01D-12h13m25s_pmIv"
+            ],
+            "links": []
+        },
+        {
+            "path": "/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/summary.json",
+            "hash": "6c102bf280242b0950cf724804cf7f81df0798e4df9a72e804ca01ce2186c71a",
+            "size": 9325,
+            "via": null,
+            "mtime": 1795075168.7170599,
+            "runs": [
+                "2026Y-12M-01D-12h13m25s_pmIv"
+            ],
+            "links": []
+        }
+    ],
+    "links": [],
+    "reruns": {},
+    "scripts": {
+        "2026Y-12M-01D-12h13m25s_pmIv": {
+            "path": "scripts/paper/summarise_e3_claims.py",
+            "hash": "d3f98c4545b6998fb6643085dfe39d2a3567f96eb83f7b8f7a14653b84dbb36c",
+            "project_root": "."
+        }
+    },
+    "environment": {
+        "packages": {
+            "PyYAML": "6.0.3",
+            "click": "8.5.1",
+            "cloudpickle": "3.1.2",
+            "cycler": "0.12.1",
+            "figrecipe": "0.45.1",
+            "fonttools": "4.68.0",
+            "greenlet": "3.5.6",
+            "kiwisolver": "1.5.1",
+            "lxml": "6.1.3",
+            "matplotlib": "3.11.2",
+            "natsort": "8.4.0",
+            "numpy": "2.5.5",
+            "packaging": "26.3",
+            "pandas": "3.1.1",
+            "pillow": "13.0.0",
+            "playwright": "1.65.2",
+            "psycopg": "3.3.9",
+            "psycopg-binary": "3.3.9",
+            "pyarrow": "26.0.1",
+            "pyparsing": "3.3.3",
+            "python-dateutil": "2.9.0.post0",
+            "python-docx": "1.2.0",
+            "readchar": "4.2.2",
+            "ruamel.yaml": "0.19.1",
+            "scitex": "2.30.8",
+            "scitex-app": "0.26.1",
+            "scitex-audio": "0.3.0",
+            "scitex-audit": "0.2.0",
+            "scitex-benchmark": "0.1.5",
+            "scitex-browser": "0.1.15",
+            "scitex-clew": "0.38.1",
+            "scitex-compat": "0.1.9",
+            "scitex-config": "0.3.11",
+            "scitex-context": "0.1.5",
+            "scitex-cv": "0.4.0",
+            "scitex-db": "0.2.1",
+            "scitex-decorators": "0.1.12",
+            "scitex-dev": "0.68.1",
+            "scitex-dict": "0.1.8",
+            "scitex-etc": "0.2.1",
+            "scitex-genai": "0.2.1",
+            "scitex-gists": "0.1.8",
+            "scitex-introspect": "0.1.8",
+            "scitex-io": "0.7.0",
+            "scitex-logging": "0.2.5",
+            "scitex-msword": "0.3.2",
+            "scitex-notebook": "0.1.4",
+            "scitex-notification": "0.2.9",
+            "scitex-os": "0.1.9",
+            "scitex-parallel": "0.1.9",
+            "scitex-path": "0.1.7",
+            "scitex-pd": "0.1.6",
+            "scitex-plt": "0.24.6",
+            "scitex-repro": "0.1.7",
+            "scitex-scholar": "1.29.2",
+            "scitex-session": "0.7.0",
+            "scitex-sh": "0.2.0",
+            "scitex-stats": "1.2.0",
+            "scitex-str": "0.1.14",
+            "scitex-tex": "0.1.8",
+            "scitex-types": "0.1.7",
+            "scitex-ui": "0.23.1",
+            "scitex-writer": "2.47.1",
+            "six": "1.17.0",
+            "tqdm": "4.70.1",
+            "typing_extensions": "4.16.0",
+            "xarray": "2026.9.0"
+        },
+        "conflicts": {},
+        "unresolved_imports": {
+            "_virtualenv": "/scratch/ywatanabe/paper-scitex-clew-runs/test-venv/82163ae1396d/lib/python3.12/site-packages/_virtualenv.py"
+        },
+        "runs_without_environment": [],
+        "provenance": {
+            "PyYAML": [
+                {
+                    "fingerprint": "sha256:50bd7149182702651edd0ab2693c5bfe4837b6270cca0df2af7c02f72c697829",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "6.0.3",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "click": [
+                {
+                    "fingerprint": "sha256:a8013555bd5ba03271be7824de782191d4f49b93d7822069846d4fc54a1782d4",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "8.5.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "cloudpickle": [
+                {
+                    "fingerprint": "sha256:54f0cf93465bab6df9e4d4f63a0377364a6af3d6047fb33ada0658f58fc62237",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.1.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "cycler": [
+                {
+                    "fingerprint": "sha256:ee1bed0ef6705aa872bd807b7ff31c62a14050f92ab637755557e673e8bd1ca3",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.12.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "figrecipe": [
+                {
+                    "fingerprint": "sha256:ea55f7cea7fc721f41ab2700318fd28f2e5cb8aa25320f33bb22c76773e00a1d",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.45.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "fonttools": [
+                {
+                    "fingerprint": "sha256:5b7ed7f2e4b516f29a9d66b3a900896620d2b8033750eeb66eec36454baa42b2",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "4.68.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "greenlet": [
+                {
+                    "fingerprint": "sha256:87f6f82ab6c847cc3da3e4776cef14ed37db820e90aa1148f3c6735180eba0c6",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.5.6",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "kiwisolver": [
+                {
+                    "fingerprint": "sha256:c2aa28799f3d518766e0c20b98763d624b0ea2df7ace7aec2ca35dd2e3d5e07a",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.5.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "lxml": [
+                {
+                    "fingerprint": "sha256:adf7059f349613deb9eec4aa33d4dfd47e822cc1491a0f50fb0dea86a0d5d244",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "6.1.3",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "matplotlib": [
+                {
+                    "fingerprint": "sha256:6e7d1b974b021dbcdfb2510003bab23cdd4e67b63be73e9dbd8de8e7ff61f0ef",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.11.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "natsort": [
+                {
+                    "fingerprint": "sha256:8b17945092db07793c03743f7f27cf4d2bb73247e322f4b9d4b8051d301aeea9",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "8.4.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "numpy": [
+                {
+                    "fingerprint": "sha256:1e7a7a69dfe1fa1c0d06d43df7c8caed50536836983036aafa04d62e18851233",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "2.5.5",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "packaging": [
+                {
+                    "fingerprint": "sha256:3f98eadb937e96466da9094b1280623f742d897ed3058655404b1f17b5e92c44",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "26.3",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "pandas": [
+                {
+                    "fingerprint": "sha256:9a2f34e366e488932c360dfd27ebd8c22a74099211571aa83f125409b6239599",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.1.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "pillow": [
+                {
+                    "fingerprint": "sha256:e39d42b245e771ca602573f59d00968aa0d75bafc4e92b15174073fa6ea531fc",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "13.0.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "playwright": [
+                {
+                    "fingerprint": "sha256:8046fcc21365531011b787f59a79af25ee2efa3200f280d01c079f7773a9f7d6",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.65.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "psycopg": [
+                {
+                    "fingerprint": "sha256:c0ed4ef43d8695b5569848f349dcfaa9b3267e4bc21b2edb102f5b18047d6470",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.3.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "psycopg-binary": [
+                {
+                    "fingerprint": "sha256:a84db2992accfa994dd624cd58ff0bfea2927fa39a8c37224c1e523d7a3f5bf4",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.3.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "pyarrow": [
+                {
+                    "fingerprint": "sha256:927574acf4fbdbd42f9ec14029559f77aab5976a8e5032ae202660c3eb227157",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "26.0.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "pyparsing": [
+                {
+                    "fingerprint": "sha256:4d2c3d73768b410ae1cde9fe40be03e5f68c0f2e79958f10afe070201b906a0d",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "3.3.3",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "python-dateutil": [
+                {
+                    "fingerprint": "sha256:a070433e5c7785b2a09fcf2df9d91c15124a42c93c803de1b52e174691b31264",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "2.9.0.post0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "python-docx": [
+                {
+                    "fingerprint": "sha256:47add3b3205b3521beb037e903113fb93fc4c502a19d8c8b4b0e7ddab8be79aa",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.2.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "readchar": [
+                {
+                    "fingerprint": "sha256:4049d1d5607a51b578cb2b0f3186b16f98b9ed1271e634e3fd524385fe0fe4fa",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "4.2.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "ruamel.yaml": [
+                {
+                    "fingerprint": "sha256:4d26decc03392070633648e839df8b19cee79d0a7963e80b1d595a944ca8505d",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.19.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex": [
+                {
+                    "fingerprint": "sha256:2f3c44981bdce9c74504f3bab60a36004371e85649d4229727e37dd44ae8f264",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "2.30.8",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-app": [
+                {
+                    "fingerprint": "sha256:a5b6d30da7cef00ce1aac78def6a983b42b7743bb1f8f7867b4c173b48e9f376",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.26.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-audio": [
+                {
+                    "fingerprint": "sha256:867bcc13d1733175d77d6388390dd0cdd9f75b64cae018ba5656cfe87e83960b",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.3.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-audit": [
+                {
+                    "fingerprint": "sha256:1475d25f7d23c702459a1f2b96a28c722317700d686b0a68cbc0a3ecd6611edb",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-benchmark": [
+                {
+                    "fingerprint": "sha256:84c1da21c37f6fe8f2dc0f6f5024474e3d70ed5270e0cd675623b036ecac32cf",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.5",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-browser": [
+                {
+                    "fingerprint": "sha256:52e428211b2b640dc8026b99c066465b9580c552e8969a3d22f720599ba438bf",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.15",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-clew": [
+                {
+                    "fingerprint": "sha256:bf390fdddc18662c2271f30b1912d524ce938a55a2f62811cbd518dd2fc23196",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.38.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-compat": [
+                {
+                    "fingerprint": "sha256:0ed92355fe570768e49dcab435189dae105c04287ed22e1ca5f252e828758c32",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-config": [
+                {
+                    "fingerprint": "sha256:56ddb78aa4e7f109e9db2f1265db9dcaf1e1162f9d8199e809f18dbacfe37492",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.3.11",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-context": [
+                {
+                    "fingerprint": "sha256:c9729684a6870b38247e079b919e80e162593505d5fb4466d7274c4e3c4b15f0",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.5",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-cv": [
+                {
+                    "fingerprint": "sha256:3978525c2b928aea5a7a15d170311d160113631529f03cfa21288d36081dd9e2",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.4.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-db": [
+                {
+                    "fingerprint": "sha256:3e99b227ee24651a23af65075793ab95a61aa526cb29e05367930b467ddee944",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-decorators": [
+                {
+                    "fingerprint": "sha256:87a1be57fa318d56331cd604b322ff5e5ae94960fc8c52b25e133aaa3933d34f",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.12",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-dev": [
+                {
+                    "fingerprint": "sha256:4bc0c3965dfd2f25c8695916f617f822bc9186e78c780bfa7f3cfe2738505263",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.68.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-dict": [
+                {
+                    "fingerprint": "sha256:562315c5796665a41aa00d0b869e6cda521289d81e44d9dbae94ed7a10182a04",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.8",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-etc": [
+                {
+                    "fingerprint": "sha256:fa958783e1cddc4ee13b9f219f753ec47113ae271de746f3ee247d1f2782a394",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-genai": [
+                {
+                    "fingerprint": "sha256:a872731edfaa3fc6c5123c1120d72beadbb2cda54708d374fb7c9902eefc21ec",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-gists": [
+                {
+                    "fingerprint": "sha256:9015e8c35fc9810f948f68ec5bf79f768c57cbb940d46aca2a77e49ab0d4ed0c",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.8",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-introspect": [
+                {
+                    "fingerprint": "sha256:1e9f0172ecfd99412c0633a6c8c4bf1bc0e2eb5c3554b3e501b6836936e6e154",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.8",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-io": [
+                {
+                    "fingerprint": "sha256:9b4d472c8cf6f1a3c3f882d4577028d58a9f8126529df68738be946f0bdf7d25",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.7.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-logging": [
+                {
+                    "fingerprint": "sha256:cfc87050b9928840e04f380cf220bf97f99530ee7f5d6232a5ee7f0369af966f",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.5",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-msword": [
+                {
+                    "fingerprint": "sha256:f21e86a29d6e3c13537cc5cec1ae0e748a7667ab6d8fd937aa652005d9f9beca",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.3.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-notebook": [
+                {
+                    "fingerprint": "sha256:6b63f457cc4db616e78c58b8252ad85b741d013fd0d5496f4be2c66395d9e7d3",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.4",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-notification": [
+                {
+                    "fingerprint": "sha256:f80f40df31db77f23b328d5131f89771c2a5c4e73acc5ac4468e3c4067368cec",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-os": [
+                {
+                    "fingerprint": "sha256:3e94691892264bc8c3ac3b26749de78708e25fa7cc8d97148fbd58e83df21081",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-parallel": [
+                {
+                    "fingerprint": "sha256:cd88752ed42843c2242ecd16ec9710e2092a2e93fe7873204652efba539f34df",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.9",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-path": [
+                {
+                    "fingerprint": "sha256:2e672386eb8266417e62ed3ac4ae64d470ef3013b16298be70fc9048b7038e84",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.7",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-pd": [
+                {
+                    "fingerprint": "sha256:693ac9e793b5bce6123665b01d14fd788cd1cd18e0da0521126e794ee903cbf2",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.6",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-plt": [
+                {
+                    "fingerprint": "sha256:66ddf20a98e87ba46a4f27132c21f0f4090b8ae81ae565795aff0f4a214d9b37",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.24.6",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-repro": [
+                {
+                    "fingerprint": "sha256:15298ace03952085b597f67aa674be63ed208471e0e82af8220c041b8f3fee65",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.7",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-scholar": [
+                {
+                    "fingerprint": "sha256:9dd7a4a269d57704d0b4567dc21de7dbade3cf3a0d8e889a0499e8a42df85074",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.29.2",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-session": [
+                {
+                    "fingerprint": "sha256:45f9061951eec94e20f039fc9888e5cf784531a9df0be0842246347efca8362f",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.7.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-sh": [
+                {
+                    "fingerprint": "sha256:cfaaf8c60a7df698ba69db18077d9c354e026a791ca5ff1c55fb8afa993c151d",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.2.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-stats": [
+                {
+                    "fingerprint": "sha256:095274cfabd8e0cb7cb11a24d4738aa5d46a26ff9fd942f717a5dfe016a68df6",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.2.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-str": [
+                {
+                    "fingerprint": "sha256:49e76dd50bc81ba0b3528d1f6256856f564dce717c59b6f8a8bf13934e62834a",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.14",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-tex": [
+                {
+                    "fingerprint": "sha256:61391b2137697fb4a7db6e495c6390a65d93b12724f8ac4d30563efdc06b61c4",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.8",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-types": [
+                {
+                    "fingerprint": "sha256:cd32d2adcf23acb7d4f7d0d03383e99abba231b57d45554e6f5816f03d597d90",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.1.7",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-ui": [
+                {
+                    "fingerprint": "sha256:636a95039477534385344f5572c7358de196d223665bc51d84d9938c21a7700a",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "0.23.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "scitex-writer": [
+                {
+                    "fingerprint": "sha256:645eab8488fe31dc34e3441228672421a83126986452fa2d75e1382486dd800e",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "2.47.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "six": [
+                {
+                    "fingerprint": "sha256:fc57ef79eab01e2bb995e0a59e5d107d21d47d7d97ff0d7b20269942217df439",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "1.17.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "tqdm": [
+                {
+                    "fingerprint": "sha256:0887df0fdf36b27c4eab93f1c3b2c4a8a2883684290ecbde6baed17bad7a5813",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "4.70.1",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "typing_extensions": [
+                {
+                    "fingerprint": "sha256:5e2ce3315fae8b4a4b5fbf1e3a77a7dcb78acc3979f181a725145cc628580169",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "4.16.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ],
+            "xarray": [
+                {
+                    "fingerprint": "sha256:14b0e9c4a97dc021e9c0736d864d4513d8965a92d17dc867736b7873cbda765a",
+                    "fingerprint_scheme": "record-sha256-v1",
+                    "installer": "uv",
+                    "modified_files": [],
+                    "source": "index",
+                    "version": "2026.9.0",
+                    "runs": [
+                        "2026Y-12M-01D-12h13m25s_pmIv"
+                    ]
+                }
+            ]
+        },
+        "runs_without_provenance": []
+    },
+    "environment_findings": [],
+    "edges": [
+        {
+            "source": "file:config/BOOTSTRAP.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/DEV_RUNS.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/FIG1.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/PATH.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/SPARTAN.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/TARGETS.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/enforcement.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:config/evidence_allowlist.yaml",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_batch_eval/__init__.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_batch_eval/_common.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_batch_eval/_e2.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_batch_eval/_perturb.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_batch_eval/_replay_plan.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_fault_eval/__init__.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_fault_eval/_claims.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_fault_eval/_faults.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_fault_eval/_plantlib.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/__init__.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_arms.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_check.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_egress.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_env.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_files.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_hermes.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_keys.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_layout.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_run.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_runner/_store.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_shared/__init__.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_shared/_paths.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:scripts/_shared/_subenv.py",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/claims_summary.json",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "file:/scratch/ywatanabe/paper-scitex-clew-runs/e3-faults-clew034/summary.json",
+            "target": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "kind": "input"
+        },
+        {
+            "source": "run:2026Y-12M-01D-12h13m25s_pmIv",
+            "target": "file:data/paper_e3_faults/e3_claim_states.csv",
+            "kind": "output"
+        }
+    ],
+    "unproduced_targets": [],
+    "dropped_inputs": {},
+    "dropped_outputs": {
+        "2026Y-12M-01D-12h13m25s_pmIv": [
+            "data/paper_e3_faults/summary.json"
+        ]
+    },
+    "fallback_runs": {},
+    "unrecorded_declarations": {},
+    "run_scripts": {
+        "2026Y-12M-01D-12h13m25s_pmIv": "scripts/paper/summarise_e3_claims.py"
+    }
+}

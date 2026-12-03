@@ -1,0 +1,29 @@
+# Timestamp: "2026-11-25"
+# File: ./config/TARGETS.yaml
+#
+# The PROPOSED thresholds of the E1-E5 study plan, as config constants, so the
+# manuscript can cite them as claims instead of typing them.
+# Auto-loaded into CONFIG.TARGETS by @stx.session.
+#
+# Source: docs/study-plans/e2-e5-and-evaluation-protocol.md (2026-11-16 draft,
+# sections 2-4). None of these is frozen: thresholds become pre-registered only
+# at the freeze date T (section 6). The development values were seen before any
+# freeze. Fractions are written as fractions (0.95), not percents.
+
+TARGETS:
+
+  E2:
+    SUFFICIENCY_MIN: 0.95      # level-1 slices sufficient for >= 95 % of claims
+    SUFFICIENCY_FALSIFY: 0.80  # falsified if sufficiency < 80 %
+    MINIMALITY_MIN: 0.90       # >= 90 % of slice nodes necessary
+    SIZE_BYTES_MAX: 0.10       # original target, missed: slice <= 10 % of raw bytes
+
+  E3:
+    DETECTION_MIN: 0.95
+    LOCALISATION_MIN: 0.90
+    FALSE_ALARM_MAX: 0.02
+
+  E5:
+    OVERHEAD_WALL_MAX: 0.10    # original target, missed: <= 10 % wall time
+
+# EOF

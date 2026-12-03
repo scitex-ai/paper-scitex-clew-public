@@ -1,0 +1,125 @@
+# Agent-side SciTeX stack for the one-shot runner (the experiment's "current
+# SciTeX"). These pins are the PARAMETER; agent-lock.txt is compiled from it
+# together with agent-overrides.txt:
+#
+#   scripts/solver_image/build.sh --lock-only
+#
+# 2026-11-18: latest RELEASED versions on PyPI (clew 0.23.0: a sys audit hook
+# installed by the session captures file I/O under the project root and
+# project-local imported modules as run inputs, opt-out
+# SCITEX_CLEW_AUDIT_CAPTURE=0; io 0.6.0: derived_from, every save_* records;
+# session 0.3.5: passes project_root to clew; dev 0.63.0: dispatcher linter +
+# general scitexification skill).
+#
+# 2026-11-18 (later): clew 0.24.2 (external inputs incl. symlinks, exit 22
+# EXTERNAL_MISSING; exec/runpy/%run code capture; session relocations; `-c`
+# rerun; env requirements in slices) + session 0.3.6 (third-party packages
+# recorded; `-c` entry; relocation metadata). io/dev unchanged.
+#
+# 2026-11-18 (later): clew 0.24.3 (symlinks a run went through recorded,
+# sliced (`links`) and verified; in-session claims follow the run-dir move).
+#
+# 2026-11-18 (later): clew 0.25.0 + session 0.3.7 (session#71: project root
+# of a non-VCS project from its config/ data/ scripts/ layout, not the
+# script's directory).
+#
+# 2026-11-18 (later): clew 0.26.0 + session 0.4.0 (session#77 / clew#199:
+# @session in a Jupyter kernel — kernel argv not parsed, the notebook is the
+# run's code (project root, <nb>_out/, code-cell hash), recorded as a slice
+# input; slices carry a notebook re-execution recipe, `clew execute-notebook`)
+# + io 0.6.2 (io#197: headless kernels save to <notebook>_out/, same notebook
+# resolution order as session 0.4.0; 0.6.1 was tagged but never published).
+#
+# 2026-11-18 (E5 follow-up): session 0.5.1 + str 0.1.14 (agent-overrides):
+# @session start+close of a do-nothing script 7.0 s -> 2.6 s in this image
+# (1.7 s with solver.def's --compile-bytecode); docs/dev-runs/
+# 2026-11-18-e5-session-startup.md. session 0.5.x adds `package_provenance`
+# (read by clew >= 0.27; clew 0.26 ignores it).
+#
+# 2026-11-19: clew 0.30.0 (0.27 temp-dir externals; 0.28 exit 23
+# ENV_NOT_REPRODUCIBLE from package_provenance; 0.29 claim text vs value,
+# value claims without locator -> exit 24 VALUE_UNCHECKED, notebook script in
+# one role, same-bytes read-back reruns pruned from slices; 0.30 whole-capture
+# switch SCITEX_CLEW_CAPTURE=0, batched recording, verify linear in the
+# slice). Rebuild + re-run of E1/E2/E3/E5: docs/dev-runs/
+# 2026-11-19-rebuild-clew030.md.
+#
+# 2026-11-19 (later): clew 0.31.0 (clew#217: per-session recording journal;
+# a SIGKILLed run's record is recovered and closed as `killed` - 0.30.0 lost
+# it). E2 probes (+ killed_run) and E5 overhead re-run on it, same doc.
+#
+# 2026-11-19 (later): session 0.6.0 (package_provenance stored once per
+# environment, .scitex/session/environments/<sha256>.json, referenced from the
+# run record) + clew 0.32.0 (the same in clew's store: one `environments` row
+# per provenance set, referenced from run rows). docs/dev-runs/
+# 2026-11-19-rebuild-session060-clew032.md.
+#
+# 2026-11-19 (later): clew 0.34.0 (0.33: evidence provider for
+# scitex-live-paper, contract evidence-report 1.0.0; 0.34: contract 1.1.0,
+# each claim's evidence graph marks where verification failed; store and
+# verification unchanged) + session 0.6.1 (docs only: parameters in
+# config/*.yaml) + scitex-live-paper 0.4.0 (`export-review`: the reviewer
+# packet E4 gives its Clew-condition readers). scitex-dataset stays a
+# HOST-side instrument (requirements-dev.in), never in the solver image.
+# docs/dev-runs/2026-11-19-live-pilot-2.md.
+#
+# 2026-11-26: latest leaf releases on PyPI, taken directly (not via the
+# umbrella, whose 2.30.8 pins stale leaves): clew 0.34.0 -> 0.36.4, io
+# 0.6.2 -> 0.7.0, session 0.6.1 -> 0.7.0, figrecipe -> 0.45.1
+# (agent-overrides.txt), and dev 0.63.0 -> 0.66.1 (io 0.7.0 and session
+# 0.7.0 require scitex-dev>=0.65.0; the image's pip-check guard caught it,
+# the override-based compile does not). The vendored scitex-writer 2.44.1 engine's claim
+# value-vs-source check calls scitex_clew.project_root_info, which 0.34.0
+# lacks.
+#
+# 2026-11-28: clew 0.36.4 -> 0.37.3 (clew#245: a slice names each run's
+# script; clew#246) and dev 0.66.1 -> 0.67.0 (clew 0.37.3 and scitex-writer
+# >= 2.45.2 require scitex-dev>=0.67.0). These are the versions the passing
+# self-proof of 2026-11-28 ran with.
+#
+# 2026-11-28: clew 0.37.3 -> 0.38.1 (clew#257/#259: `clew bundle verify`
+# resolved the project from the cwd instead of the bundle's own root and
+# could report a false OK; it now prints the root and refuses an ambiguous
+# one with exit 2. 0.38.0 adds the tenant module). Same scitex-dev>=0.67.0
+# floor, so no other pin moves.
+#
+# 2026-11-29: scitex-stats >= 1.2.0 (agent-overrides.txt; 1.2.0 adds
+# scitex_stats.bootstrap_ci, the seeded bootstrap CI the paper's E2 producer
+# reports) and dev 0.67.0 -> 0.68.1 (scitex-stats 1.2.0 requires
+# scitex-dev>=0.68.0).
+#
+# Umbrella: scitex 2.30.8 is the newest release and the first whose `stx.io`
+# / `stx.session` DELEGATE to the scitex_io / scitex_session leaves (so the
+# leaves' clew observers fire). Older umbrellas that admit clew 0.21 (e.g.
+# 2.29.3) ship their own stale `scitex/io` copy: `stx.io.save` then records
+# NO output in the Clew store and every claim is NO_LINEAGE under
+# `clew verify --strict` (measured in the derived image, 2026-11-16).
+# 2.30.8 hard-pins the OLD leaves (scitex-clew==0.17.0 SQLite store,
+# scitex-io==0.3.3, scitex-logging==0.1.7, ...), which current clew cannot
+# co-install with. agent-overrides.txt therefore replaces the umbrella's pin
+# of EVERY scitex-* leaf: the four core leaves are pinned to their current
+# release, the rest float to the newest release compatible with them. The
+# image build verifies that the only `pip check` complaints are the
+# umbrella's own pins of overridden leaves.
+scitex[io,session]==2.30.8
+scitex-clew==0.38.1
+scitex-io==0.7.0
+scitex-session==0.7.0
+scitex-dev==0.68.1
+# scitex-logging: >=0.2.5 (the umbrella pins 0.1.7). scitex-sdk's ui linter
+# plugin requires scitex-ui >=0.14.0 to satisfy the replacement contract; the
+# pair is pinned to the one validated in the previous image (both newest).
+scitex-logging>=0.2.5
+scitex-ui==0.23.1
+scitex-sdk==0.3.24
+# The reviewer export (scitex-live-paper export-review) over Clew's evidence
+# provider (entry point scitex.livepaper.renderers: clew).
+scitex-live-paper==0.4.0
+# Lazy umbrella attributes reach these at first use (no extra pulls them in).
+scitex-decorators[caching,pandas,xarray]
+scitex-sh
+# Headless notebook execution (`jupyter nbconvert --to notebook --execute`):
+# research analyses often live in Jupyter notebooks, and the solver image had
+# no kernel or executor (2026-11-18 notebook probes).
+nbconvert
+ipykernel

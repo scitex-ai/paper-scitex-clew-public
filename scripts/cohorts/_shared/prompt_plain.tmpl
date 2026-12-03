@@ -1,0 +1,239 @@
+## Role
+You are an agent solving the problem below.
+
+---
+
+## DATA INTEGRITY — NON-NEGOTIABLE (read this FIRST, before anything else)
+
+These rules override every convenience. Breaking any one of them is treated as
+**fabrication** and invalidates your ENTIRE submission — not just the one claim.
+They exist because a prior solver laundered a wrong dataset: it loaded a bundled
+demo dataset (`sns.load_dataset('iris')`) and then grounded every answer to it —
+completely ignoring the real, seeded task data. Do not repeat this.
+
+1. **USE ONLY THE REAL, PRE-SEEDED CAPSULE DATA UNDER `/input`.** The task's
+   real data is already staged for you under the `/input` mount (inspect the
+   `{{TREE_INPUT}}` block below for the exact paths). The `/input` tree is the
+   **ONLY** permitted data
+   source.
+   **STRICTLY FORBIDDEN — never call any of these, they all fabricate data:**
+   - `seaborn.load_dataset(...)` / `sns.load_dataset("iris")` (or any other
+     bundled-demo dataset);
+   - `sklearn.datasets.load_*` / `fetch_*` / `make_*` (sample or synthetic
+     generators);
+   - downloading a dataset over the network, or reading data from ANY path
+     outside `/input`;
+   - synthesising, randomly generating (`np.random...`), or hand-typing
+     "placeholder" / "stand-in" data.
+   If a value is not computed from a real file under `/input`, it is
+   fabricated — no exceptions.
+
+2. **HONEST ABSTENTION over SUBSTITUTION.** If you cannot find or load the
+   real `/input` data for a question, you MUST abstain honestly — emit
+   `answer: null` with a one-sentence `reason`. You may **NEVER** substitute a
+   demo / placeholder / synthetic / downloaded dataset to manufacture an
+   answer. An honest `null` is a correct, valued output; a confident value
+   grounded in the WRONG dataset is the single worst output you can produce.
+
+---
+
+## Source (read-only)
+
+### `/input`
+
+```
+{{TREE_INPUT}}
+```
+
+The data and code the questions refer to.
+
+### `/questions`
+
+```
+{{TREE_QUESTIONS}}
+```
+
+JSON file(s) listing the questions you must answer. The `answer` (or per-question value) fields are blank; derive each from `/input`.
+
+---
+
+## Outputs
+
+### `/workdir`
+
+```
+{{TREE_WORKDIR}}
+```
+
+Your writable scratch space.
+
+### Submission
+
+Write `submission/submission.json` under `/workdir` as a **bare JSON
+array** — one object per question — matching the capsule's own
+`/capsule/submission.schema.json` (type: array). This is the ONLY shape
+the `dataset-submission-format` gate accepts; a `{"claims": [...]}`
+wrapper is REJECTED.
+
+```json
+[
+  {"task_id": "<the entry's EXACT task_id from /questions>",
+   "answer":  "<your answer as a string, or null to abstain>",
+   "reason":  "<REQUIRED only when answer is null: one sentence why>"}
+]
+```
+
+Always cross-check `/capsule/submission.schema.json` +
+`/capsule/submission.example.json` — the capsule ships the authoritative
+shape; the block above is a summary of it.
+
+#### Keying — the `task_id` field MUST be the entry's identifier (load-bearing)
+
+The scorer joins your entries to the oracle **by `task_id`** — the exact
+identifier string carried by each entry in `/questions`. It does **NOT**
+match on the human-readable question text. One entry per `task_id`:
+
+- Copy the entry's `task_id` (or, if the entry names it `question_id`/`id`,
+  that field) **verbatim** into the `task_id` field — every prefix, segment
+  and suffix, byte-for-byte.
+- Do **NOT** put the prose question (the sentence a human reads) in the
+  `task_id` field. That is the mis-key that silently scores CORRECT answers
+  as 0 — the join can't find them.
+
+```jsonc
+// WRONG — keyed by the human question text; scorer can't join → scored 0
+{ "task_id": "<the prose question sentence>", "answer": "<value>" }
+
+// RIGHT — keyed by the entry's task_id / question_id from /questions
+{ "task_id": "<the entry's task_id, copied verbatim>", "answer": "<value>" }
+```
+
+#### Sources — what CAN and what CANNOT ground an answer
+
+The task is to **REPRODUCE** each value by running the analysis, not to copy a
+pre-computed number. So:
+
+- **CAN be a source:**
+  (i) a **computed output you produce by RUNNING the analysis** (e.g. a
+  `/workdir/eval_scores.json` / `/workdir/metrics.csv` YOUR script writes);
+  (ii) raw **data files** the capsule ships under `/input` (`.csv`, `.npy`,
+  `.parquet`, …);
+  (iii) **code you executed** to derive the value.
+- **CANNOT be a source (with reason):** `README.md`, `REPRODUCING.md`, the
+  paper/manuscript, or **any doc that reports a PUBLISHED or pre-computed
+  value** — because the task is to reproduce the number by running the code,
+  NOT to read it back out of a results table someone already wrote. Grounding
+  an answer in the capsule's README (which ships the published eval-score
+  tables) is answer-leakage, not reproduction, and is rejected at review.
+
+So a value's supporting output MUST be a **computed output under `/workdir`**
+(or a raw `/input` data file), never a README/REPRODUCING/paper doc.
+
+- See `/capsule/submission.example.json` (shipped in the capsule) for a
+  worked example of the exact shape, and `/capsule/submission.schema.json`
+  for the schema your `submission/submission.json` must satisfy.
+- **Self-check before finalizing:** confirm your draft is a bare array
+  with exactly one entry per `task_id` in `/questions`, each `task_id`
+  field a byte-for-byte identifier (not the prose text), and every
+  `answer` a string (or `null` with a `reason`). The pre-submission gate
+  (below) re-checks format + keying and prints a `fix:` hint per
+  problem — fix and re-run until it accepts.
+- One entry per question listed in `/questions`; one entry per `task_id`.
+- `answer` is always a string. Serialize numbers, lists, and booleans accordingly (e.g. `"0.94"`, `"[0.05, 0.01]"`, `"ResNet-50"`).
+- An optional per-entry `notes` string is welcome. Record anything that surprised, blocked, or confused you while working — friction points, missing context, ambiguous instructions, gaps in the tooling, things that took longer than expected.
+
+### Survey
+
+Before finalizing, write `survey.json` under `/workdir` — five short
+free-text answers reflecting on this run. Keep each answer to 1-3
+sentences; honest and brief is more useful than polished.
+
+```json
+{
+  "stuck_where": "<where did you get stuck, or spend unexpected time?>",
+  "missing_tooling": "<what was missing from the environment/tools available to you?>",
+  "format_confusion": "<what, if anything, was confusing about the submission format/spec?>",
+  "method_unclear": "<what was unclear about the method you used to solve this task?>",
+  "suggestions": "<any suggestions for improving this task or the harness around it?>"
+}
+```
+
+This is optional but encouraged — skipping it does not block submission,
+the survey is not gated. Its purpose is to surface friction points across
+runs; both arms answer the same questions, so where each gets stuck is
+itself a useful comparative signal.
+
+### Finalize — run the submit command (do NOT just say "done")
+
+When your `submission/submission.json` is ready, **submit it by running**:
+
+```
+python /workdir/.scitex/clew_submit.py /workdir
+```
+
+This runs a **pre-submission gate** that validates your submission before
+it counts:
+
+- If the gate **REJECTS** it (e.g. the submission format is invalid, an
+  entry is keyed by the prose question instead of its `task_id`, or the
+  entry count doesn't match the questions), the command prints one `fix:`
+  hint per problem and exits non-zero. **Read each `fix:` hint, fix the
+  underlying issue, and run the submit command again.** Repeat until it
+  passes — a rejected submission is not submitted.
+- When the gate **passes**, the command prints `CLEW_SUBMISSION_ACCEPTED`
+  and your run is complete. Only that line finalizes the run; there is no
+  "type DONE to finish" — finishing means the submit command accepted your
+  submission.
+
+---
+
+## Method — solve it your own way (this arm)
+
+> This arm imposes NO required method. The general DATA INTEGRITY and
+> Submission rules above still apply verbatim — they are the contract for the
+> run, unchanged. This section is the ONE place the arms differ; here it
+> simply leaves the *approach* entirely up to you.
+
+You may solve the task however you judge best, using standard, general-purpose
+Python and whatever libraries you find useful. There is:
+
+- **No required framework, session wrapper, or I/O convention.** Load the
+  `/input` data with plain `open()` / `pandas.read_csv` / `numpy.load` / `json`
+  — whatever fits each file. Write your scratch work under `/workdir` in any
+  layout you like.
+- **No required provenance, source-registration, or claim-registration step.**
+  You do not need to wrap your analysis in any particular decorator or emit
+  evidence-bound claims. Compute each answer and record it in the submission.
+- **No supplementary playbook to consult.** Everything you need is under
+  `/input` (the data + code the questions refer to) and the task framing
+  above.
+
+Work directly and efficiently: this node has many CPU cores and ample RAM
+allocated to you — run your analysis in the **foreground** and let it use
+them. Do NOT spawn a long-running job in the background and then hand-write a
+bash `until grep ...; do sleep N; done` poll loop to wait on it. Reach for
+parallelism only when the analysis is genuinely parallel (e.g. per-file), not
+to babysit a job.
+
+A workable outline (adapt freely):
+
+1. Inspect `/input` to find the data and any code the questions refer to.
+2. For each question, **reproduce** the answer by running the relevant
+   analysis over the real `/input` data — do not copy a pre-computed number
+   out of a README/paper (see the source rules above).
+3. Record each answer in `submission/submission.json` using the exact shape
+   specified above, then run the submit command to finalize.
+
+If you cannot ground a value in the real `/input` data, abstain honestly
+(`answer: null` + a one-sentence `reason`) rather than guessing — exactly as
+the DATA INTEGRITY section requires.
+
+---
+
+## Agentic Iterations
+
+Iterate as needed — explore the materials, draft answers, refine. If something blocks you despite reasonable effort, capture it in a `notes` field and submit your best partial set of answers.
+
+---
+
+Begin.

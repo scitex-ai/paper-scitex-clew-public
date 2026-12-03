@@ -1,0 +1,72 @@
+%%{init: {"theme": "default"}}%%
+flowchart TB
+    S1["<b>01_source.py</b><br/>(bFYA) 5776..."]
+    D1[("<b>source.csv</b><br/>971118e4...")]
+    C1[("<b>config.json</b><br/>400824f7...")]
+
+    P1["<b>02_preprocess.py</b><br/>(0KFa) 48a5..."]
+
+    CA[("<b>clean_A.csv</b><br/>9ae11e41...")]
+    CB[("<b>clean_B.csv</b><br/>5cf6e83d...")]
+    CC[("<b>clean_C.csv</b><br/>MISMATCH")]
+    W["⚠"]
+
+    M1["<b>03_merge.py</b><br/>(yQu9) 0bc0..."]
+
+    R1[("<b>results.csv</b><br/>5bfc229c...")]
+
+    subgraph Paper["Paper"]
+        F1["<b>Figure 1</b><br/>L.58"]
+        P2["<b>p = 0.003</b><br/>L.42"]
+    end
+
+    %% Forward chain
+    S1 --> D1
+    S1 --> C1
+    D1 --> P1
+    C1 --> P1
+    P1 --> CA
+    P1 --> CB
+    P1 --> CC
+    CC --- W
+    CA --> M1
+    CB --> M1
+    CC --> M1
+    M1 --> R1
+    R1 --> F1
+    R1 --> P2
+
+    %% Backward Clew trace (verified path — green dashed)
+    F1 -.->|Clew| CA
+
+    %% Backward Clew trace (break path — red dashed)
+    P2 -.->|Clew| R1
+    R1 -.-> M1
+    M1 -.-> CC
+
+    %% Verified nodes (green)
+    style S1 fill:#90EE90,stroke:#228B22,color:#000
+    style D1 fill:#90EE90,stroke:#228B22,color:#000
+    style C1 fill:#90EE90,stroke:#228B22,color:#000
+    style P1 fill:#90EE90,stroke:#228B22,color:#000
+    style CA fill:#90EE90,stroke:#228B22,color:#000
+    style CB fill:#90EE90,stroke:#228B22,color:#000
+    style F1 fill:#90EE90,stroke:#228B22,color:#000
+
+    %% Break node (red)
+    style CC fill:#FFB6C1,stroke:#DC143C,color:#000
+    style W fill:#FFD700,stroke:#FF8C00,color:#000,font-size:24px
+
+    %% Propagated failure (orange)
+    style M1 fill:#FFD580,stroke:#FF8C00,color:#000
+    style R1 fill:#FFD580,stroke:#FF8C00,color:#000
+    style P2 fill:#FFD580,stroke:#FF8C00,color:#000
+
+    style Paper fill:#F0F0F0,stroke:#696969,color:#000
+
+    %% Style backward Clew arrows
+    %% Links 0-13 are forward, 14-17 are backward Clew
+    linkStyle 14 stroke:#228B22,stroke-dasharray:5,stroke-width:2px
+    linkStyle 15 stroke:#DC143C,stroke-dasharray:5,stroke-width:2px
+    linkStyle 16 stroke:#DC143C,stroke-dasharray:5,stroke-width:2px
+    linkStyle 17 stroke:#DC143C,stroke-dasharray:5,stroke-width:2px

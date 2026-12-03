@@ -1,0 +1,32 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#2ecc71', 'secondaryColor': '#e74c3c', 'tertiaryColor': '#f39c12', 'primaryTextColor': '#2c3e50', 'lineColor': '#34495e'}}}%%
+graph TD
+    subgraph "Forward Chain: Building Verification"
+        A["Raw Data<br/><small>SHA-256: a3f2...</small>"] -->|"scitex.io.load()"| B["@scitex.session<br/>Analysis Script<br/><small>Code AST hash: 7b1c...</small>"]
+        B -->|"scitex.io.save()"| C["Results CSV<br/><small>SHA-256: d4e8...</small>"]
+        B -->|"stx.plt (FigRecipe)"| D["Figure + Recipe<br/><small>Data hash: 9f3a...<br/>Style hash: 2c7d...</small>"]
+        C -->|"scitex.io.load()"| E["@scitex.session<br/>Statistical Test<br/><small>Code AST hash: 5e2f...</small>"]
+        E -->|"sw.claim.add()"| F["Manuscript Claim<br/><small>session_id + output_hash</small>"]
+    end
+
+    subgraph "Backward Trace: Clew Verification"
+        F -.->|"clew.chain()"| E
+        E -.->|"trace input"| C
+        C -.->|"trace producer"| B
+        B -.->|"trace input"| A
+    end
+
+    subgraph "Verification Levels"
+        L1["L1: By Cache<br/><small>Compare stored hashes</small>"]
+        L2["L2: By Re-run<br/><small>Re-execute + compare</small>"]
+        L3["L3: By Registry<br/><small>Server-side timestamp</small>"]
+    end
+
+    style A fill:#2ecc71,stroke:#27ae60,color:#fff
+    style B fill:#2ecc71,stroke:#27ae60,color:#fff
+    style C fill:#2ecc71,stroke:#27ae60,color:#fff
+    style D fill:#2ecc71,stroke:#27ae60,color:#fff
+    style E fill:#2ecc71,stroke:#27ae60,color:#fff
+    style F fill:#3498db,stroke:#2980b9,color:#fff
+    style L1 fill:#3498db,stroke:#2980b9,color:#fff
+    style L2 fill:#f39c12,stroke:#e67e22,color:#fff
+    style L3 fill:#2ecc71,stroke:#27ae60,color:#fff

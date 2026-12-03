@@ -1,0 +1,11 @@
+{
+ "purpose": "a non-VCS project (config/ data/ scripts/ layout, no .git): root detection, in-project capture, sufficiency",
+ "vcs": false,
+ "steps": [{"argv": ["scripts/run.py"], "cwd": "/work/project"}],
+ "expect": {
+  "verify_strict_rc": 0,
+  "sufficient": true,
+  "project_root": "/work/project",
+  "slice": {"files_include": ["config/PARAMS.yaml", "data/x.csv"], "required_not_bundled_max": 0}
+ }
+}
