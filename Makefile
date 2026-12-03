@@ -342,6 +342,7 @@ check-leaks: stage-skills  ## pre-launch: solver-facing text must carry no bench
 
 # ---- Public mirror ---------------------------------------------------------
 # One-way export of origin/develop to the public mirror declared in
+# (scitex-git >= 0.4.2; each export lands through a merged PR, push_via: pr)
 # .scitex/git/publish.yaml (README "Public mirror"). `scitex-git mirror export`
 # refuses to commit on any scan finding. PAPER_PYTHON is passed through for
 # the config's leak check (make check-leaks inside the exported tree).

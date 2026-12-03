@@ -1,0 +1,26 @@
+{
+  "_comment": "Project-owned scitex-arm harness baseline (scripts/harness/to_home). The _shared/to_home SAC baseline symlinks here; SAC deep-merges this settings.local.json across the baseline + per-agent layers. Two harness hooks, BOTH env-gated (SCITEX_CLEW_VERIFY_GATE=1, set only by scitex-arm specs) so the plain arm + non-solver agents sharing the baseline stay inert: (1) Stop = honest-grounding gate (clew verify --strict); (2) PostToolUse Write|Edit = scitex I/O linter nudging solvers off raw open()/json.dump toward scitex_io.save/load (STX-PA002, STX-IO006, ...) so I/O is provenance-tracked and clew lineage records.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/stop/clew_verify_gate.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/hooks/post-tool-use/run_lint.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
