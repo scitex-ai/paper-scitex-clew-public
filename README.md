@@ -9,7 +9,17 @@ checks recorded integrity and provenance; it does not establish that a
 scientific conclusion is correct. This repository contains a draft manuscript
 and experiment records. Its claims are not all verified.
 
+## Read the paper
+
+- [Manuscript (PDF)](.scitex/writer/01_manuscript/manuscript.pdf)
+- [Supplementary material (PDF)](.scitex/writer/02_supplementary/supplementary.pdf)
+
+Both are compiled from the sources in this repository (`make compile`). They
+are a draft; no preprint has been posted.
+
 ## This is a mirror
+
+> This is an exported mirror; development happens privately; issues welcome.
 
 This repository is a **read-only, one-way mirror**. Development happens in a
 private repository; each commit here is one export of a private `develop`
@@ -48,6 +58,25 @@ tag is not a preprint; no preprint has been posted.
 | `.scitex/clew/` | Retained Clew artifacts, including historical SQLite state |
 | `docs/` | Research contracts, design notes, and decision records |
 | `_skills/` | Project workflow guidance |
+
+## How to cite
+
+No preprint or DOI exists yet. Cite this repository at its tagged version;
+[`CITATION.cff`](CITATION.cff) holds the same record (GitHub's "Cite this
+repository" button reads it).
+
+```bibtex
+@software{watanabe_grayden_2026_record_forward_verify_backward,
+  author  = {Watanabe, Yusuke and Grayden, David B.},
+  title   = {Record Forward, Verify Backward: automatic provenance capture
+             and claim-level verification for computational research},
+  year    = {2026},
+  month   = dec,
+  version = {paper-v0.1},
+  url     = {https://github.com/scitex-ai/paper-scitex-clew-public},
+  license = {AGPL-3.0-only AND CC-BY-4.0}
+}
+```
 
 ## License
 
